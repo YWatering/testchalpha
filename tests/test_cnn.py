@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from datetime import date, timedelta
@@ -24,7 +25,7 @@ from kline_retrieval.config import ProjectConfig  # noqa: E402
 from kline_retrieval.market_data import MarketData  # noqa: E402
 from kline_retrieval.offline_index import OfflineFeatureIndex, build_colproj_index  # noqa: E402
 from kline_retrieval.sqlite_store import write_snapshot  # noqa: E402
-from kline_retrieval.cnn_index import build_cnn_shard  # noqa: E402
+from kline_retrieval.cnn_index import build_cnn_shard, build_manifest  # noqa: E402
 from kline_retrieval.api import create_app  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -99,8 +100,9 @@ class CNNTests(unittest.TestCase):
             root = Path(directory)
             database = root / "market.sqlite3"
             colproj = root / "colproj.sqlite3"
-            cnn_path = root / "cnn.sqlite3"
             checkpoint = root / "cnn.pt"
+            colproj_manifest = root / "colproj.json"
+            cnn_manifest = root / "cnn.json"
             write_snapshot(database, rows, source_hash="test-market-v1", manifest={})
             torch.save(
                 {
@@ -112,18 +114,28 @@ class CNNTests(unittest.TestCase):
                 checkpoint,
             )
             build_colproj_index(database, colproj, config=config)
+            colproj_manifest.write_text(
+                json.dumps({"indexes": [colproj.name]}), encoding="utf-8"
+            )
 
-            first = build_cnn_shard(
-                database, colproj, checkpoint, cnn_path,
+            first = build_manifest(
+                database, colproj_manifest, checkpoint, root / "cnn_indices", cnn_manifest,
+                batch_id=colproj.stem,
                 config=config, batch_size=16, device="cpu",
             )
+            cnn_shard = root / "cnn_indices" / f"{colproj.stem}.sqlite3"
             second = build_cnn_shard(
-                database, colproj, checkpoint, cnn_path,
+                database, colproj, checkpoint, cnn_shard,
                 config=config, batch_size=16, device="cpu",
             )
 
-            index = OfflineFeatureIndex(cnn_path)
+            index = OfflineFeatureIndex(cnn_shard)
+            manifest_payload = json.loads(cnn_manifest.read_text(encoding="utf-8"))
             self.assertEqual(first["status"], "ready")
+            self.assertEqual(first["ready_shards"], 1)
+            self.assertEqual(
+                manifest_payload["config"]["source_config"]["price_basis"], "raw"
+            )
             self.assertEqual(index.model, "cnn")
             self.assertEqual(index.dimension, 128)
             self.assertTrue(index.is_compatible("test-market-v1", config))
@@ -142,7 +154,7 @@ class CNNTests(unittest.TestCase):
                         chart_width=64,
                         chart_height=64,
                         index_path=colproj,
-                        cnn_index_path=cnn_path,
+                        cnn_index_path=cnn_manifest,
                         cnn_checkpoint_path=checkpoint,
                     ),
                 )

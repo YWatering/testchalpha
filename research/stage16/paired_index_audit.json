@@ -1,0 +1,558 @@
+{
+  "format": "stage16-paired-index-audit-v1",
+  "audited_at_utc": "2026-11-30T12:43:56.314508+00:00",
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "checkpoint_sha256": "759071bdb434b3b8142a72bf10a77086c3df94bb0364e7dfef495b65cdc8973d",
+  "status": "complete",
+  "total_batches": 28,
+  "verified_batches": 28,
+  "universe_symbols": 5561,
+  "expected_effective_symbols": 5298,
+  "expected_samples": 7183147,
+  "configured_symbols": 5561,
+  "effective_symbols": 5298,
+  "sample_count_per_model": 7183147,
+  "remaining_batches": [],
+  "checks": [
+    "sqlite_integrity",
+    "snapshot_and_configuration",
+    "per_symbol_sample_counts",
+    "vector_lengths",
+    "sample_label_key_coverage",
+    "exact_paired_return_labels"
+  ],
+  "batches": [
+    {
+      "batch_id": "a-share-0001",
+      "configured_symbols": 200,
+      "effective_symbols": 197,
+      "sample_count": 326832,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-dbc0c74c1393ce42",
+          "sample_count": 326832,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0001",
+          "sample_count": 326832,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0002",
+      "configured_symbols": 200,
+      "effective_symbols": 197,
+      "sample_count": 332126,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-7500e01cf1cff0fa",
+          "sample_count": 332126,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0002",
+          "sample_count": 332126,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0003",
+      "configured_symbols": 200,
+      "effective_symbols": 175,
+      "sample_count": 192879,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-34b9b790c1c34516",
+          "sample_count": 192879,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0003",
+          "sample_count": 192879,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0004",
+      "configured_symbols": 200,
+      "effective_symbols": 197,
+      "sample_count": 334241,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-8146343f34a22775",
+          "sample_count": 334241,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0004",
+          "sample_count": 334241,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0005",
+      "configured_symbols": 200,
+      "effective_symbols": 198,
+      "sample_count": 334243,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-ca7b1dde66385e0c",
+          "sample_count": 334243,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0005",
+          "sample_count": 334243,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0006",
+      "configured_symbols": 200,
+      "effective_symbols": 198,
+      "sample_count": 334846,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-573a7242faa08127",
+          "sample_count": 334846,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0006",
+          "sample_count": 334846,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0007",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 338008,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-09e7f78b71c1d6ac",
+          "sample_count": 338008,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0007",
+          "sample_count": 338008,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0008",
+      "configured_symbols": 200,
+      "effective_symbols": 198,
+      "sample_count": 286093,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-cfca4b61ebf72756",
+          "sample_count": 286093,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0008",
+          "sample_count": 286093,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0009",
+      "configured_symbols": 200,
+      "effective_symbols": 199,
+      "sample_count": 331831,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-92ca391d815570bf",
+          "sample_count": 331831,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0009",
+          "sample_count": 331831,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0010",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 338331,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-f99a67256caad13e",
+          "sample_count": 338331,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0010",
+          "sample_count": 338331,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0011",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 335935,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-d8a5df2c86cedb35",
+          "sample_count": 335935,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0011",
+          "sample_count": 335935,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0012",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 216115,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-fb265d57f960ed1d",
+          "sample_count": 216115,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0012",
+          "sample_count": 216115,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0013",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 156448,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-cf9e1860c5e75148",
+          "sample_count": 156448,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0013",
+          "sample_count": 156448,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0014",
+      "configured_symbols": 200,
+      "effective_symbols": 192,
+      "sample_count": 97680,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-2f8393dfd60b4d4e",
+          "sample_count": 97680,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0014",
+          "sample_count": 97680,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0015",
+      "configured_symbols": 200,
+      "effective_symbols": 157,
+      "sample_count": 188305,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-ec76f3a4ae658853",
+          "sample_count": 188305,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0015",
+          "sample_count": 188305,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0016",
+      "configured_symbols": 200,
+      "effective_symbols": 198,
+      "sample_count": 328418,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-95e5c5d565e19478",
+          "sample_count": 328418,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0016",
+          "sample_count": 328418,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0017",
+      "configured_symbols": 200,
+      "effective_symbols": 199,
+      "sample_count": 336965,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-1098dfd827c612c8",
+          "sample_count": 336965,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0017",
+          "sample_count": 336965,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0018",
+      "configured_symbols": 200,
+      "effective_symbols": 199,
+      "sample_count": 323289,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-7b0325d082ab9128",
+          "sample_count": 323289,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0018",
+          "sample_count": 323289,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0019",
+      "configured_symbols": 200,
+      "effective_symbols": 194,
+      "sample_count": 302434,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-a807e21ec545bc3b",
+          "sample_count": 302434,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0019",
+          "sample_count": 302434,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0020",
+      "configured_symbols": 200,
+      "effective_symbols": 195,
+      "sample_count": 291812,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-ddacf7a63e9ac1f3",
+          "sample_count": 291812,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0020",
+          "sample_count": 291812,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0021",
+      "configured_symbols": 200,
+      "effective_symbols": 184,
+      "sample_count": 239833,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-12ba8a389448588b",
+          "sample_count": 239833,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0021",
+          "sample_count": 239833,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0022",
+      "configured_symbols": 200,
+      "effective_symbols": 193,
+      "sample_count": 318486,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-855df6faeeec69f2",
+          "sample_count": 318486,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0022",
+          "sample_count": 318486,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0023",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 253547,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-d806a715fcb00039",
+          "sample_count": 253547,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0023",
+          "sample_count": 253547,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0024",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 194426,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-1064fbc8656b2ba3",
+          "sample_count": 194426,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0024",
+          "sample_count": 194426,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0025",
+      "configured_symbols": 200,
+      "effective_symbols": 200,
+      "sample_count": 163721,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-16a185a1077986c9",
+          "sample_count": 163721,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0025",
+          "sample_count": 163721,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0026",
+      "configured_symbols": 200,
+      "effective_symbols": 165,
+      "sample_count": 124163,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-8fa675dcbb8f4528",
+          "sample_count": 124163,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0026",
+          "sample_count": 124163,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0027",
+      "configured_symbols": 200,
+      "effective_symbols": 102,
+      "sample_count": 61194,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-e53d4e4f5396a9b3",
+          "sample_count": 61194,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0027",
+          "sample_count": 61194,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    },
+    {
+      "batch_id": "a-share-0028",
+      "configured_symbols": 161,
+      "effective_symbols": 161,
+      "sample_count": 100946,
+      "models": {
+        "colproj": {
+          "version_id": "colproj-3fcfcfa0693e6f7d",
+          "sample_count": 100946,
+          "integrity": "ok"
+        },
+        "cnn": {
+          "version_id": "cnn-759071bdb434-06a0618728-a-share-0028",
+          "sample_count": 100946,
+          "integrity": "ok"
+        }
+      },
+      "paired_labels_identical": true
+    }
+  ]
+}

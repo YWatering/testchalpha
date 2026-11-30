@@ -1,0 +1,90 @@
+{
+  "audited_at_utc": "2026-11-30T12:43:19.358653+00:00",
+  "environment": "candidate_only_testclient_not_formal_publication",
+  "universe_symbols": 5561,
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "health": {
+    "colproj": {
+      "available": true,
+      "mode": "offline_colproj_sharded",
+      "version_id": "composite-e5681456cbb0f6e4",
+      "sample_count": 7183147,
+      "indexed_symbols": 5561,
+      "model": "colproj",
+      "dimension": 64,
+      "model_version": "colproj"
+    },
+    "cnn": {
+      "available": true,
+      "mode": "offline_cnn_sharded",
+      "version_id": "composite-9eb8fe0c04ed42cb",
+      "sample_count": 7183147,
+      "indexed_symbols": 5561,
+      "model": "cnn",
+      "dimension": 128,
+      "model_version": "cnn-stage11-v1"
+    }
+  },
+  "queries": [
+    {
+      "model": "colproj",
+      "symbol": "000001",
+      "date": "2026-10-30",
+      "matches": 3,
+      "price_basis": "reconstructed",
+      "model_version": {
+        "name": "colproj",
+        "model_version": "colproj",
+        "index_version": "composite-e5681456cbb0f6e4",
+        "checkpoint_sha256": null
+      },
+      "cold_performance": {
+        "index_candidate_count": 7178014,
+        "index_shard_count": 28,
+        "index_shard_ms": 185618.508,
+        "index_ms": 47272.17,
+        "result_cache_hit": 0,
+        "search_mode": "offline_colproj",
+        "request_ms": 47462.221
+      },
+      "warm_performance": {
+        "result_cache_hit": 1,
+        "search_mode": "materialized_colproj",
+        "index_candidate_count": 0,
+        "index_ms": 0.0,
+        "request_ms": 176.446
+      },
+      "cached_matches_identical": true
+    },
+    {
+      "model": "cnn",
+      "symbol": "000001",
+      "date": "2026-10-30",
+      "matches": 3,
+      "price_basis": "reconstructed",
+      "model_version": {
+        "name": "cnn",
+        "model_version": "cnn-stage11-v1",
+        "index_version": "composite-9eb8fe0c04ed42cb",
+        "checkpoint_sha256": "759071bdb434b3b8142a72bf10a77086c3df94bb0364e7dfef495b65cdc8973d"
+      },
+      "cold_performance": {
+        "index_candidate_count": 7178014,
+        "index_shard_count": 28,
+        "index_shard_ms": 266215.772,
+        "index_ms": 67644.921,
+        "result_cache_hit": 0,
+        "search_mode": "offline_cnn",
+        "request_ms": 68266.59
+      },
+      "warm_performance": {
+        "result_cache_hit": 1,
+        "search_mode": "materialized_cnn",
+        "index_candidate_count": 0,
+        "index_ms": 0.0,
+        "request_ms": 240.478
+      },
+      "cached_matches_identical": true
+    }
+  ]
+}

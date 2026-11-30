@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-29T15:26:02.864740+00:00",
+  "source_files": [
+    {
+      "file": "最新数据/日个股回报率文件194549574/TRD_Dalyr.xlsx",
+      "sha256": "122c24fe3e718a48a5cdb9ec38f4b9473093a52657562a1635398d72a58216ba",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件194549574/TRD_Dalyr1.xlsx",
+      "sha256": "6c8221a5f2963cef8683ae95eac44357b86f8b717712019f909c94512292edd5",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件194549574/TRD_Dalyr2.xlsx",
+      "sha256": "2634576d9cac1359812285a8876bddf9aaede72b43f12c43cdd40e7d0e468c1c",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件194549574/TRD_Dalyr3.xlsx",
+      "sha256": "b6488652606cb7958906a0bc4f3d7357b80e76adcf7ec7c085ca2c49078d40c0",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件194549574/TRD_Dalyr4.xlsx",
+      "sha256": "3177c115614cd9689614d6bb62c7a9b05c36bb37bf7d9d0481bdf49732b9e02e",
+      "xml_dimension_max_row": 696531
+    },
+    {
+      "file": "最新数据/日个股回报率文件195447876/TRD_Dalyr.xlsx",
+      "sha256": "dc9315f11c9fe34e1a5f656b88c5abaf9e52c250c013d639ac7ed3c263babbd2",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件195447876/TRD_Dalyr1.xlsx",
+      "sha256": "639529319bfebb346756021e91b56e16ecc570caa1f5aa21fec8de388ec0427e",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件195447876/TRD_Dalyr2.xlsx",
+      "sha256": "109d3740a49dd3a7ee0d29c36c498b01e358e58ec1a817efecbb28aa1edf8e87",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件195447876/TRD_Dalyr3.xlsx",
+      "sha256": "1feb07503d5404dac99d5b7273db7696d0ab681f7634e62c866955965c244aa1",
+      "xml_dimension_max_row": 1000003
+    },
+    {
+      "file": "最新数据/日个股回报率文件195447876/TRD_Dalyr4.xlsx",
+      "sha256": "51507744921dd399751601dec9b802661befed16973f7371ad5fc51ebfc2af21",
+      "xml_dimension_max_row": 934231
+    }
+  ],
+  "source_row_count_including_repeats": 9630756,
+  "valid_unique_rows": 9630756,
+  "unique_symbols": 5654,
+  "date_range": [
+    "2018-01-02",
+    "2026-11-27"
+  ],
+  "duplicate_keys": 0,
+  "conflicting_duplicate_keys": 0,
+  "invalid_rows": 0,
+  "symbols_in_source": 5654,
+  "source_symbols_already_in_current_database": 5423,
+  "source_a_share_rows_excluding_b_shares": 9454621,
+  "source_a_share_symbols_excluding_b_shares": 5561,
+  "source_b_share_rows_to_exclude": 176135,
+  "source_b_share_symbols_to_exclude": 93,
+  "current_key_comparison": {
+    "source_unique_keys": 9630756,
+    "source_keys_not_in_current": 566759,
+    "source_keys_already_in_current": 9063997,
+    "matching_keys_with_field_differences": 0,
+    "current_keys_not_in_source": 10436,
+    "source_only_through_current_latest_date": 430423,
+    "source_only_after_current_latest_date": 136336
+  },
+  "return_rate_diagnostics_not_used_as_rejection_rule": {
+    "abs_difference_from_raw_close_over_exchange_preclose_gt_0_01pct": 32995,
+    "abs_difference_gt_0_1pct": 32072,
+    "max_abs_difference": 4.330623732685298,
+    "min_daily_return": -0.964431,
+    "max_daily_return": 19.425806,
+    "note": "Dretnd is the supplied return series for reconstruction; raw close/pre-close equality is diagnostic only and may differ around corporate actions or adjustment conventions."
+  },
+  "staging_database": "tmp/stage16_audit.sqlite3",
+  "formal_database_modified": false
+}

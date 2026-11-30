@@ -200,6 +200,14 @@ def build_manifest(
         batch_size=batch_size,
         device=device,
     )
+    with sqlite3.connect(source_path) as connection:
+        row = connection.execute(
+            "SELECT config_json FROM feature_versions "
+            "WHERE status='ready' ORDER BY updated_at_utc DESC LIMIT 1"
+        ).fetchone()
+    if row is None:
+        raise ValueError(f"ColProj 分片没有 ready 配置: {source_path}")
+    source_config = json.loads(row[0])
 
     manifest_file = Path(manifest_path)
     with _manifest_lock(manifest_file):
@@ -228,7 +236,7 @@ def build_manifest(
                 "chart_size": list(config.chart_size),
                 "future_horizons": list(config.future_horizons),
                 "dimension": CNNEmbedder.dimension,
-                "source_config": _index_config(config, price_basis=market.price_basis),
+                "source_config": source_config,
             },
             "indexes": shards,
             "updated_at_utc": datetime.now(timezone.utc).isoformat(),

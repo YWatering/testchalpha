@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -116,9 +117,34 @@ def fetch_cninfo_names(*, page_size: int = 0, timeout: float = 20.0) -> dict[str
     )
     try:
         with urlopen(request, timeout=timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except (OSError, ValueError, UnicodeDecodeError) as exc:
-        raise OSError(f"无法获取中国信息披露网股票名称列表: {exc}") from exc
+            response_body = response.read()
+    except OSError as urllib_error:
+        # Some macOS Python builds do not use the system certificate store.
+        # Fall back to curl without disabling its normal TLS verification.
+        try:
+            response = subprocess.run(
+                [
+                    "curl", "--fail", "--silent", "--show-error", "--location",
+                    "--max-time", str(timeout),
+                    "-H", "Accept: application/json, text/plain, */*",
+                    "-H", "Referer: https://www.cninfo.com.cn/",
+                    "-H", "User-Agent: Mozilla/5.0 kline-retrieval/0.1",
+                    CNINFO_ENDPOINT,
+                ],
+                check=True,
+                capture_output=True,
+                timeout=timeout + 2,
+            )
+            response_body = response.stdout
+        except (OSError, subprocess.SubprocessError) as curl_error:
+            raise OSError(
+                f"无法获取中国信息披露网股票名称列表: urllib={urllib_error}; curl={curl_error}"
+            ) from curl_error
+
+    try:
+        payload = json.loads(response_body.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise OSError(f"中国信息披露网股票名称列表格式异常: {exc}") from exc
 
     stock_list = payload.get("stockList") or []
     if not isinstance(stock_list, list):

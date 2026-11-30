@@ -12,3 +12,7 @@ data/processed/cnn_stage11/
 *.sqlite3-shm
 *.sqlite3-wal
 *.retrieval-cache.sqlite3*
+tmp/
+最新数据/
+日个股回报率文件（1）/
+日个股回报率文件（2）/
