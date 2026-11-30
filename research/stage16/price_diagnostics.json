@@ -1,0 +1,51 @@
+{
+  "format": "stage16-price-diagnostics-v1",
+  "audited_at_utc": "2026-11-30T13:36:25.774657+00:00",
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+  "symbol_count": 5561,
+  "counts": {
+    "rows": 9454621,
+    "return_comparisons": 9454621,
+    "return_gap_over_1bp": 32452,
+    "pre_close_differs_from_previous_raw_close": 32584,
+    "gap_with_changed_pre_close": 32427,
+    "gap_without_changed_pre_close": 0,
+    "gap_at_first_available_row": 25,
+    "recurrence_comparisons": 9449060,
+    "invalid_return_rows": 0,
+    "invalid_raw_price_rows": 0,
+    "invalid_reconstructed_price_rows": 0,
+    "recurrence_failures": 0,
+    "scale_identity_failures": 0,
+    "extreme_scale_rows": 390,
+    "extreme_rows_with_valid_recurrence": 388
+  },
+  "extreme_scale_symbols": [
+    {
+      "symbol": "300738",
+      "count": 311,
+      "start_date": "2018-01-19",
+      "end_date": "2019-05-07",
+      "scale_min": 0.08405206921464169,
+      "scale_max": 0.08405247767733508
+    },
+    {
+      "symbol": "603871",
+      "count": 79,
+      "start_date": "2018-02-06",
+      "end_date": "2018-06-07",
+      "scale_min": 0.07297242895766512,
+      "scale_max": 0.07297279390595601
+    }
+  ],
+  "comparison_tolerance": {
+    "return_gap_decimal": 0.0001,
+    "recurrence_relative": 1e-10
+  },
+  "limitations": [
+    "A discrepancy is not proof of a corporate action or incorrect return data.",
+    "Bundled short field descriptions do not provide the detailed return formula or point-in-time ST history.",
+    "This report checks numerical consistency, not source semantics or investment validity."
+  ]
+}

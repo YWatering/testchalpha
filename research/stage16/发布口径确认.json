@@ -1,0 +1,11 @@
+{
+  "format": "stage16-source-review-v1",
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "checks": {
+    "st_filter": {"status": "pending", "evidence": "", "required": "CSMAR导出筛选条件或历史ST状态说明，明确筛选时点"},
+    "return_rate": {"status": "pending", "evidence": "", "required": "Dretnd收益率定义、单位、现金分红及公司行为处理说明"},
+    "raw_prices": {"status": "pending", "evidence": "", "required": "原始OHLC及PreClosePrice的字段说明和复权口径"},
+    "extreme_scales": {"status": "pending", "evidence": "", "required": "300738和603871早期价格基准差异的来源说明；数值一致性检查不能代替原因确认"},
+    "old_only_symbols": {"status": "pending", "evidence": "", "required": "明确000820、000892、000972、300500、300670按新快照排除或另行保留的依据"}
+  }
+}

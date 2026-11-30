@@ -1,0 +1,17 @@
+{
+  "format": "stage16-release-preflight-v1",
+  "audited_at_utc": "2026-11-30T13:37:46.825418+00:00",
+  "status": "blocked",
+  "blockers": [
+    "st_filter",
+    "return_rate",
+    "raw_prices",
+    "extreme_scales",
+    "old_only_symbols"
+  ],
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "fingerprinted_files": 62,
+  "verified_batches": 28,
+  "sample_count_per_model": 7183147,
+  "activation_performed_by_check": false
+}
