@@ -105,10 +105,18 @@ def create_app(
         }
         if resolved_data_path.suffix.lower() in {".sqlite", ".sqlite3", ".db"}:
             try:
-                stored_manifest = read_metadata(resolved_data_path).get("manifest")
+                metadata = read_metadata(resolved_data_path)
+                stored_manifest = metadata.get("manifest")
                 if stored_manifest:
                     manifest = json.loads(stored_manifest)
-                    if manifest.get("sha256") == market_data.source_hash:
+                    expected_hashes = {market_data.source_hash}
+                    if (
+                        market_data.price_basis == "reconstructed"
+                        and metadata.get("reconstructed_source_hash") == market_data.source_hash
+                    ):
+                        expected_hashes.add(metadata.get("source_hash"))
+                    manifest_hash = manifest.get("sha256") or manifest.get("source_hash")
+                    if manifest_hash and manifest_hash in expected_hashes:
                         dataset = manifest
             except (OSError, json.JSONDecodeError):
                 pass
@@ -143,6 +151,9 @@ def create_app(
                 if app.state.offline_index is not None
                 else 0,
                 "indexed_symbols": len(app.state.offline_index.symbols)
+                if app.state.offline_index is not None
+                else 0,
+                "effective_indexed_symbols": len(app.state.offline_index.sample_symbols)
                 if app.state.offline_index is not None
                 else 0,
             },
@@ -186,16 +197,18 @@ def create_app(
             instruments = [{"symbol": symbol, "name": symbol} for symbol in loaded_symbols[offset : offset + limit]]
             total = len(loaded_symbols)
         indexed_symbols = (
-            set(app.state.offline_index.symbols)
+            set(app.state.offline_index.sample_symbols)
             if app.state.offline_index is not None
             else set()
         )
         cnn_symbols = (
-            set(app.state.cnn_index.symbols)
+            set(app.state.cnn_index.sample_symbols)
             if app.state.cnn_index is not None and app.state.cnn_embedder is not None
             else set()
         )
         for item in instruments:
+            if item.get("valid_sample_count") == 0 and item.get("status") != "failed":
+                item["status"] = "insufficient_history"
             if item.get("status") == "ready" and indexed_symbols and item["symbol"] not in indexed_symbols:
                 item["status"] = "index_pending"
             item["colproj_indexed"] = item["symbol"] in indexed_symbols
@@ -232,6 +245,9 @@ def create_app(
             "dates": [item.isoformat() for item in dates],
             "required_history": history_count,
             "required_future": future_count,
+            "status": "ready" if dates else "insufficient_history",
+            "latest_trading_date": available_dates[-1].isoformat() if available_dates else None,
+            "latest_valid_date": dates[-1].isoformat() if dates else None,
         }
 
     @app.get("/api/retrieval/config")
@@ -668,6 +684,7 @@ def _model_health(index: OfflineFeatureIndex | CompositeOfflineFeatureIndex | No
         "version_id": index.version_id if index is not None else None,
         "sample_count": index.sample_count if index is not None else 0,
         "indexed_symbols": len(index.symbols) if index is not None else 0,
+        "effective_indexed_symbols": len(index.sample_symbols) if index is not None else 0,
         "model": getattr(index, "model", None),
         "dimension": getattr(index, "dimension", None),
         "model_version": getattr(index, "model_version", None),

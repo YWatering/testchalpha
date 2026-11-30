@@ -7,6 +7,9 @@ const state = {
   instruments: [],
   availableModels: ['colproj'],
   cnnSymbols: new Set(),
+  datesReady: false,
+  searching: false,
+  dateRequestId: 0,
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -24,6 +27,7 @@ const statusLabel = {
   pending: '数据不足',
   failed: '同步失败',
   index_pending: '待建立索引',
+  insufficient_history: '历史长度不足',
 };
 
 const symbolName = (symbol) => {
@@ -113,7 +117,8 @@ function renderResults(result) {
   const modelName = model.name === 'cnn' ? 'CNN · 实验版' : 'ColProj';
   const modelVersion = model.model_version || '版本未知';
   const indexVersion = model.index_version || '索引版本未知';
-  $('#query-meta').textContent = `${modelName} · 模型 ${modelVersion} · 索引 ${indexVersion}`;
+  const basisLabel = state.priceBasis === 'reconstructed' ? '收益率重建价格' : '原始 OHLC';
+  $('#query-meta').textContent = `${modelName} · ${basisLabel} · 模型 ${modelVersion} · 索引 ${indexVersion}`;
   $('#result-count').textContent = `${matches.length} 个样本`;
   if (!matches.length) {
     $('#results-table-body').innerHTML = '<tr><td colspan="7" class="table-empty">没有符合条件的历史样本。</td></tr>';
@@ -139,12 +144,44 @@ function updateWeights() {
 }
 
 async function loadDates(symbol, keepCurrent = false) {
+  const requestId = ++state.dateRequestId;
+  state.datesReady = false;
+  $('#date-input').disabled = true;
+  updateSearchAvailability();
+  setNotice(`${symbolName(symbol)} · 正在读取可检索日期`);
   const payload = await api(`/api/valid-dates?symbol=${encodeURIComponent(symbol)}`);
+  if (requestId !== state.dateRequestId || $('#symbol-input').value !== symbol) return;
   const dates = payload.dates || [];
   const dateInput = $('#date-input');
   dateInput.min = dates[0] || '';
   dateInput.max = dates[dates.length - 1] || '';
   if (!keepCurrent || !dates.includes(dateInput.value)) dateInput.value = dates[dates.length - 1] || '';
+  state.datesReady = dates.length > 0;
+  dateInput.disabled = !state.datesReady;
+  updateSearchAvailability();
+  if (!state.datesReady) {
+    setNotice(`${symbolName(symbol)} 暂无可检索日期：需要 ${payload.required_history} 个历史交易日及 ${payload.required_future} 个后续交易日。`);
+  } else {
+    setNotice(`${symbolName(symbol)} · 行情截止 ${payload.latest_trading_date || dates[dates.length - 1]} · 可评估日期 ${dates[0]} 至 ${dates[dates.length - 1]}`);
+  }
+}
+
+function updateSearchAvailability() {
+  $('#search-button').disabled = state.searching || !state.datesReady;
+}
+
+function clearResult() {
+  state.result = null;
+  $('#query-title').textContent = '当前样本';
+  $('#query-meta').textContent = '等待查询';
+  $('#query-charts').innerHTML = '<div class="empty-state">暂无查询图</div>';
+  $('#stats-grid').innerHTML = ['加权平均收益', '简单平均收益', '加权标准差', '稳定性得分', '有效样本数', '95%区间下界']
+    .map((label) => `<div class="stat-card"><span>${label}</span><strong>—</strong></div>`).join('');
+  $('#distribution-chart').innerHTML = '<div class="empty-state">暂无分布数据</div>';
+  $('#distribution-caption').textContent = '暂无分布数据';
+  $('#result-count').textContent = '0 个样本';
+  $('#results-table-body').innerHTML = '<tr><td colspan="7" class="table-empty">暂无查询结果</td></tr>';
+  $('#result-cards').innerHTML = '';
 }
 
 function renderSymbolOptions(keepCurrent = true) {
@@ -165,16 +202,20 @@ function updateModelAvailability() {
   const cnnOption = $('#model-input').querySelector('option[value="cnn"]');
   if (!cnnOption) return;
   const symbol = $('#symbol-input').value;
+  const instrument = state.instruments.find((item) => item.symbol === symbol);
+  const insufficient = instrument?.status === 'insufficient_history';
   const supported = state.availableModels.includes('cnn') && state.cnnSymbols.has(symbol);
   cnnOption.disabled = !supported;
-  cnnOption.textContent = supported ? 'CNN · 128D（实验版）' : 'CNN · 当前股票索引待建';
+  cnnOption.textContent = supported ? 'CNN · 128D（实验版）' : insufficient ? 'CNN · 历史长度不足' : 'CNN · 当前股票索引待建';
   if (!supported && $('#model-input').value === 'cnn') {
     $('#model-input').value = 'colproj';
-    setNotice(`${symbolName(symbol)} 尚未建立 CNN 索引，已切换为 ColProj。`);
+    setNotice(`${symbolName(symbol)} ${insufficient ? '历史长度不足' : '尚未建立 CNN 索引'}，已切换为 ColProj。`);
   }
 }
 
 async function bootstrap() {
+  clearResult();
+  updateSearchAvailability();
   try {
     const [health, symbols, config] = await Promise.all([api('/api/health'), api('/api/symbols?limit=20000'), api('/api/retrieval/config')]);
     $('#health-label').textContent = '数据服务在线';
@@ -182,16 +223,17 @@ async function bootstrap() {
     const dataset = health.dataset || {};
     state.sourceHash = health.source_hash;
     const endpointName = dataset.endpoint === 'sina' ? 'Sina' : dataset.endpoint === 'eastmoney' ? 'Eastmoney' : '';
-    const sourceName = dataset.provider === 'akshare' ? `AKShare${endpointName ? ` · ${endpointName}` : ''}` : dataset.provider === 'synthetic' ? '合成演示' : '本地文件';
+    const sourceName = dataset.provider === 'akshare' ? `AKShare${endpointName ? ` · ${endpointName}` : ''}` : dataset.provider === 'synthetic' ? '合成演示' : dataset.provider === 'csmar_local_xlsx' ? 'CSMAR 导入快照' : '本地文件';
     const adjustName = dataset.adjust ? ` · ${dataset.adjust}` : '';
-    const storageName = health.storage === 'sqlite' ? ' · SQLite 自动刷新' : '';
+    const storageName = health.storage === 'sqlite' ? ' · SQLite' : '';
     const indexName = health.models?.colproj?.available ? ' · ColProj 索引' : '';
     const cnnName = health.models?.cnn?.available ? ' · CNN 索引' : '';
     const priceName = health.price_basis === 'reconstructed' ? ' · 收益率重建价格' : ' · 原始 OHLC';
     const indexCoverage = health.index?.indexed_symbols
-      ? ` · 索引 ${health.index.indexed_symbols}/${symbols.total ?? health.symbols}`
+      ? ` · 有效索引 ${health.index.effective_indexed_symbols ?? health.index.indexed_symbols}/${symbols.total ?? health.symbols}`
       : '';
-    $('#data-chip').textContent = `${symbols.total ?? health.symbols} 只股票${indexCoverage} · ${sourceName}${adjustName}${storageName}${priceName}${indexName}${cnnName}`;
+    const latestDate = dataset.data_end_date || health.coverage?.latest_trading_date;
+    $('#data-chip').textContent = `${symbols.total ?? health.symbols} 只股票${indexCoverage} · ${sourceName}${adjustName}${storageName}${priceName}${indexName}${cnnName}${latestDate ? ` · 截止 ${latestDate}` : ''}`;
     $('#data-chip').title = dataset.data_start_date && dataset.data_end_date
       ? `行情区间 ${dataset.data_start_date} 至 ${dataset.data_end_date} · SHA-256 ${dataset.sha256 || health.source_hash}`
       : `数据文件 SHA-256 ${health.source_hash}`;
@@ -217,8 +259,12 @@ async function bootstrap() {
 
 async function runSearch(event) {
   event.preventDefault();
+  if (!state.datesReady || state.searching) return;
+  state.searching = true;
   const button = $('#search-button');
-  button.disabled = true;
+  updateSearchAvailability();
+  const queryControls = ['#symbol-input', '#date-input', '#model-input'];
+  queryControls.forEach((selector) => { $(selector).disabled = true; });
   button.textContent = '检索中…';
   const modelLabel = $('#model-input').value === 'cnn' ? 'CNN' : 'ColProj';
   setNotice(`正在使用 ${modelLabel} 扫描历史候选并计算未来收益。`);
@@ -241,19 +287,28 @@ async function runSearch(event) {
     renderResults(result);
     renderStats(Number($('#horizon-input').value));
     const perf = result.performance || {};
-    setNotice(`${modelLabel} 检索完成：${result.matches.length}/${perf.index_candidate_count ?? perf.candidate_count ?? '—'} 个候选 · 索引 ${perf.index_ms ?? perf.total_ms ?? '—'} ms / 请求 ${perf.request_ms ?? '—'} ms`, 'success');
+    const summary = perf.result_cache_hit
+      ? `缓存命中 · ${result.matches.length} 个样本`
+      : `${result.matches.length}/${perf.index_candidate_count ?? perf.candidate_count ?? '—'} 个候选 · 索引 ${perf.index_ms ?? perf.total_ms ?? '—'} ms`;
+    setNotice(`${modelLabel} 检索完成：${summary} · 请求 ${perf.request_ms ?? '—'} ms`, 'success');
   } catch (error) {
     setNotice(error.message, 'error');
   } finally {
-    button.disabled = false;
+    state.searching = false;
+    queryControls.forEach((selector) => { $(selector).disabled = false; });
+    $('#date-input').disabled = !state.datesReady;
+    updateSearchAvailability();
     button.innerHTML = '开始检索 <span>→</span>';
   }
 }
 
 $('#symbol-input').addEventListener('change', () => {
+  clearResult();
   updateModelAvailability();
   loadDates($('#symbol-input').value).catch((error) => setNotice(error.message, 'error'));
 });
+$('#model-input').addEventListener('change', clearResult);
+$('#date-input').addEventListener('change', clearResult);
 $('#month-weight').addEventListener('input', updateWeights);
 $('#week-weight').addEventListener('input', updateWeights);
 $('#horizon-input').addEventListener('change', () => renderStats(Number($('#horizon-input').value)));

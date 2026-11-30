@@ -1,0 +1,104 @@
+{
+  "format": "stage16-expanded-api-audit-v1",
+  "status": "passed",
+  "audited_at_utc": "2026-11-30T13:09:25.550611+00:00",
+  "environment": "candidate_only_not_formal_publication",
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "universe_symbols": 5561,
+  "effective_symbols": 5298,
+  "short_history_symbols": 263,
+  "date_cases": {
+    "000001": {
+      "status": "ready",
+      "required_history": 400,
+      "required_future": 20,
+      "latest_trading_date": "2026-11-27",
+      "latest_valid_date": "2026-10-30",
+      "date_count": 1741
+    },
+    "000166": {
+      "status": "ready",
+      "required_history": 400,
+      "required_future": 20,
+      "latest_trading_date": "2026-11-27",
+      "latest_valid_date": "2026-10-30",
+      "date_count": 1741
+    },
+    "000022": {
+      "status": "insufficient_history",
+      "required_history": 400,
+      "required_future": 20,
+      "latest_trading_date": "2018-12-20",
+      "latest_valid_date": null,
+      "date_count": 0
+    },
+    "600381": {
+      "status": "ready",
+      "required_history": 400,
+      "required_future": 20,
+      "latest_trading_date": "2026-11-26",
+      "latest_valid_date": "2026-10-29",
+      "date_count": 1738
+    },
+    "603871": {
+      "status": "ready",
+      "required_history": 400,
+      "required_future": 20,
+      "latest_trading_date": "2026-11-27",
+      "latest_valid_date": "2026-10-30",
+      "date_count": 1716
+    }
+  },
+  "queries": [
+    {
+      "symbol": "000166",
+      "date": "2026-10-30",
+      "model": "colproj",
+      "top_k": 3,
+      "embargo_trading_days": 3,
+      "match_count": 3,
+      "first_performance": {
+        "index_candidate_count": 7178014,
+        "index_shard_count": 28,
+        "index_shard_ms": 179631.735,
+        "index_ms": 45807.291,
+        "result_cache_hit": 0,
+        "search_mode": "offline_colproj",
+        "request_ms": 46033.725
+      },
+      "repeat_performance": {
+        "result_cache_hit": 1,
+        "search_mode": "materialized_colproj",
+        "index_candidate_count": 0,
+        "index_ms": 0.0,
+        "request_ms": 212.828
+      },
+      "cached_matches_identical": true
+    },
+    {
+      "symbol": "000166",
+      "date": "2026-10-30",
+      "model": "cnn",
+      "top_k": 3,
+      "embargo_trading_days": 3,
+      "match_count": 3,
+      "first_performance": {
+        "index_candidate_count": 7178014,
+        "index_shard_count": 28,
+        "index_shard_ms": 216315.401,
+        "index_ms": 55000.748,
+        "result_cache_hit": 0,
+        "search_mode": "offline_cnn",
+        "request_ms": 55522.979
+      },
+      "repeat_performance": {
+        "result_cache_hit": 1,
+        "search_mode": "materialized_cnn",
+        "index_candidate_count": 0,
+        "index_ms": 0.0,
+        "request_ms": 173.64
+      },
+      "cached_matches_identical": true
+    }
+  ]
+}

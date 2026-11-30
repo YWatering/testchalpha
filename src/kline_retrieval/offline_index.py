@@ -8,6 +8,7 @@ import struct
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+from functools import cached_property
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
@@ -275,6 +276,18 @@ class OfflineFeatureIndex:
         self.model_version = str(self.config.get("model_version", self.model))
         self.checkpoint_sha256 = self.config.get("checkpoint_sha256")
 
+    @cached_property
+    def sample_symbols(self) -> tuple[str, ...]:
+        """Exclude configured symbols that have no usable samples in this version."""
+        with sqlite3.connect(self.path) as connection:
+            return tuple(
+                symbol for symbol in self.symbols
+                if connection.execute(
+                    "SELECT 1 FROM samples WHERE version_id = ? AND symbol = ? LIMIT 1",
+                    (self.version_id, symbol),
+                ).fetchone() is not None
+            )
+
     def is_compatible(
         self,
         source_hash: str | None,
@@ -422,6 +435,10 @@ class CompositeOfflineFeatureIndex:
         self.source_hash = first.source_hash
         self.symbols = tuple(sorted({symbol for index in self.indexes for symbol in index.symbols}))
         self.sample_count = sum(index.sample_count for index in self.indexes)
+
+    @cached_property
+    def sample_symbols(self) -> tuple[str, ...]:
+        return tuple(sorted({symbol for index in self.indexes for symbol in index.sample_symbols}))
 
     def is_compatible(
         self,

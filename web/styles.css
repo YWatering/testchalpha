@@ -54,11 +54,12 @@ button, select, input { -webkit-tap-highlight-color: transparent; }
 .compact-heading { margin-bottom: 17px; }
 .eyebrow { margin: 0 0 7px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 h1, h2, h3, p { margin-top: 0; }
-h1 { margin-bottom: 0; font-size: clamp(24px, 3vw, 36px); line-height: 1.08; letter-spacing: -.02em; }
+h1 { margin-bottom: 0; font-size: 32px; line-height: 1.2; letter-spacing: 0; }
 h2 { margin-bottom: 0; font-size: 22px; line-height: 1.15; }
 h3 { margin: 0; font-size: 15px; }
 .data-chip, .result-count, .query-meta { color: var(--muted); font-size: 12px; }
-.data-chip { padding: 8px 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; }
+.data-chip { max-width: 65%; padding: 8px 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; overflow-wrap: anywhere; }
+.query-meta { overflow-wrap: anywhere; }
 
 .query-form { display: grid; grid-template-columns: minmax(150px, 1.2fr) minmax(165px, 1fr) minmax(150px, 1fr) 88px auto; gap: 12px; align-items: end; margin-top: 28px; }
 .field, .range-field, .embargo-field { display: grid; gap: 7px; min-width: 0; }
@@ -149,6 +150,8 @@ select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px r
 }
 
 @media (max-width: 560px) {
+  h1 { font-size: 26px; }
+  .data-chip { max-width: 100%; }
   .topbar { padding: 0 5vw; }
   .app-shell { width: 92vw; margin-top: 22px; }
   .query-panel { padding: 20px 17px 17px; }

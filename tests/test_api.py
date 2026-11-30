@@ -2,6 +2,7 @@ import sys
 import hashlib
 import json
 import shutil
+import sqlite3
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -17,6 +18,8 @@ from kline_retrieval.api import _ann_cache_identity, app as configured_app, crea
 from kline_retrieval.config import ProjectConfig  # noqa: E402
 from kline_retrieval.sqlite_store import write_snapshot  # noqa: E402
 from kline_retrieval.universe import prepare_universe_batches  # noqa: E402
+from kline_retrieval.offline_index import build_colproj_index, OfflineFeatureIndex, CompositeOfflineFeatureIndex  # noqa: E402
+from kline_retrieval.price_reconstruction import materialize_reconstructed_prices  # noqa: E402
 
 
 class ApiTests(unittest.TestCase):
@@ -189,6 +192,75 @@ class ApiTests(unittest.TestCase):
             [(row["symbol"], row["date"], row["distance"]) for row in second["matches"]],
         )
         self.assertEqual(second["performance"]["cache_misses"], 0)
+
+    def test_stage16_reports_effective_coverage_and_short_history_dates(self) -> None:
+        rows = []
+        start = date(2024, 1, 2)
+        for symbol, count in (("000001", 30), ("000002", 5)):
+            for offset in range(count):
+                rows.append({
+                    "symbol": symbol, "date": (start + timedelta(days=offset)).isoformat(),
+                    "open": 10, "high": 11, "low": 9, "close": 10,
+                    "return_rate": 0,
+                })
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            database, index_path = root / "market.sqlite3", root / "index.sqlite3"
+            write_snapshot(
+                database, rows, source_hash="raw-fixture", manifest={
+                    "provider": "csmar_local_xlsx", "source_hash": "raw-fixture",
+                    "data_start_date": "2024-01-02", "data_end_date": "2024-01-31",
+                }, instruments=[
+                    {"symbol": "000001", "name": "甲", "exchange": "SZSE", "board": "MAIN"},
+                    {"symbol": "000002", "name": "乙", "exchange": "SZSE", "board": "MAIN"},
+                ],
+            )
+            with sqlite3.connect(database) as connection:
+                connection.execute("UPDATE daily_bars SET return_rate = 0")
+            materialize_reconstructed_prices(database)
+            config = ProjectConfig(
+                data_path=database, index_path=index_path, price_basis="reconstructed",
+                monthly_period=1, weekly_period=1, daily_window=2,
+                active_symbols=("000001",),
+            )
+            prepare_universe_batches(database, config=config)
+            build_colproj_index(database, index_path, config=config, symbols=("000001", "000002"))
+            index = OfflineFeatureIndex(index_path)
+            self.assertEqual(set(index.symbols), {"000001", "000002"})
+            self.assertEqual(index.sample_symbols, ("000001",))
+            self.assertEqual(CompositeOfflineFeatureIndex([index_path]).sample_symbols, ("000001",))
+            client = TestClient(create_app(config=config))
+            health = client.get("/api/health").json()
+            self.assertEqual(health["dataset"]["provider"], "csmar_local_xlsx")
+            self.assertEqual(health["dataset"]["data_end_date"], "2024-01-31")
+            self.assertEqual(health["index"]["indexed_symbols"], 2)
+            self.assertEqual(health["index"]["effective_indexed_symbols"], 1)
+            self.assertEqual(health["models"]["colproj"]["effective_indexed_symbols"], 1)
+            instruments = client.get("/api/symbols").json()["instruments"]
+            self.assertTrue(instruments[0]["colproj_indexed"])
+            self.assertFalse(instruments[1]["colproj_indexed"])
+            self.assertFalse(instruments[1]["cnn_indexed"])
+            self.assertEqual(instruments[1]["status"], "insufficient_history")
+            dates = client.get("/api/valid-dates", params={"symbol": "000002"}).json()
+            self.assertEqual(dates["dates"], [])
+            self.assertEqual(dates["status"], "insufficient_history")
+            self.assertIsNone(dates["latest_valid_date"])
+            dates = client.get("/api/valid-dates", params={"symbol": "000001"}).json()
+            self.assertEqual(dates["status"], "ready")
+            self.assertEqual(dates["latest_trading_date"], "2024-01-31")
+            self.assertEqual(dates["latest_valid_date"], "2024-01-11")
+
+    def test_health_rejects_unrelated_sqlite_manifest(self) -> None:
+        with TemporaryDirectory() as directory:
+            database = Path(directory) / "market.sqlite3"
+            write_snapshot(database, [{
+                "symbol": "000001", "date": "2024-01-02",
+                "open": 10, "high": 11, "low": 9, "close": 10,
+            }], source_hash="actual", manifest={
+                "provider": "csmar_local_xlsx", "source_hash": "unrelated",
+            })
+            health = TestClient(create_app(database)).get("/api/health").json()
+            self.assertEqual(health["dataset"]["provider"], "local_file")
 
     def test_search_endpoint_rejects_non_fixed_day_weight(self) -> None:
         response = self.client.post(
