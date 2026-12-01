@@ -1,5 +1,5 @@
 {
-  "status": "calendar_prepared_membership_pending",
+  "status": "historical_membership_verified_market_coverage_pending",
   "database": "tmp/stage16_candidate.sqlite3",
   "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
   "reconstructed_source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
@@ -9,7 +9,7 @@
   "complete_five_session_weeks": 149,
   "last_signal_date": "2026-11-27",
   "last_complete_signal_date": "2026-11-20",
-  "research_interval_finalized": false,
+  "research_interval_finalized": true,
   "backtest_performed": false,
   "label_and_next_execution_overlaps": 25,
   "overlap_cases": [
@@ -168,5 +168,7 @@
   "limitations": [
     "Calendar coverage is not historical membership or model-time eligibility.",
     "Incomplete terminal labels are marked, not silently assigned zero returns."
-  ]
+  ],
+  "historical_pool_accepted": true,
+  "membership_validation": "research/stage17/membership_validation.json"
 }

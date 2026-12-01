@@ -168,6 +168,9 @@ def verify_complete_journal(journal, members, identity):
 
 def write_complete_report(root, result, provenance, coverage, *, prediction_only_dates,
                           unlimited=None, etf=None, diagnostics=None):
+    validation_path = root / 'research/stage17/membership_validation.json'
+    membership_validation = json.loads(validation_path.read_text()) if validation_path.exists() else {}
+    historical_pool_accepted = membership_validation.get('historical_pool_accepted') is True
     replay = write_outputs(root, result, provenance)
     folder = root / 'data/processed/stage17' / f"continuous-preview-{provenance['start']}_{provenance['end']}"
     for name, rows in [('full_weekly_coverage', coverage['weekly']), ('full_prediction_unavailable', coverage['unavailable'])]:
@@ -176,16 +179,19 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                 writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
                 writer.writeheader()
                 writer.writerows(rows)
-    manifest = {'format': 'stage17-full-preview-report-v1', 'status': 'full_candidate_preview_only',
+    manifest = {'format': 'stage17-full-preview-report-v1',
+                'status': ('full_verified_membership_preview_formal_execution_pending'
+                           if historical_pool_accepted else 'full_candidate_preview_only'),
                 'full_candidate_prediction_completed': True, 'formal_stage17_accepted': False,
-                'historical_pool_accepted': False, 'formal_backtest_performed': False,
+                'historical_pool_accepted': historical_pool_accepted,
+                'formal_backtest_performed': False,
                 'prediction_only_dates': prediction_only_dates, 'coverage': coverage,
                 'provenance': provenance, 'replay_report': str(replay.relative_to(root)),
                 'local_ledgers': str(folder.relative_to(root)),
+                'membership_validation': (str(validation_path.relative_to(root))
+                                          if historical_pool_accepted else None),
                 'small_selection_cases': allocation_cases(result['runs']),
-                'unresolved': ['independent historical starting and intermediate member lists',
-                               'announcement completeness and attachment vintage',
-                               'ST-filter survivorship and missing member 600745',
+                'unresolved': ['ST-filter survivorship and missing member 600745',
                                'share adjustments and cash-dividend total returns',
                                'historical trading status and board-specific order rules',
                                'old-pool isolated comparison'],
@@ -213,7 +219,7 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                     writer.writerows(records)
     target = root / 'research/stage17/阶段十七全区间预览报告.md'
     content = ['# 阶段十七全区间预览报告', '',
-               '**全区间候选池计算完成不等于正式阶段十七验收。历史成员独立核验及公司行为等问题尚未解决，以下不是正式可投资回测结论。**', '',
+               '**全区间计算和历史成员交叉核验已完成，但公司行为、历史ST覆盖和成交规则仍未验收。以下不是正式可投资回测结论。**', '',
                '## 范围与结论', '',
                f"- 预测共{coverage['signal_week_count']}周、{coverage['recorded_stock_weeks']:,}个股票—周，全部成员均保留记录。",
                f"- 预测状态：{coverage['status_counts']}；不可预测不是零收益，不从成员分母删除。",
@@ -223,7 +229,7 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                '- 六档阈值是同区间敏感性比较，不能据全样本排名宣称最优阈值或独立样本外有效。', '',
                f"- 预测参数：`{provenance['identity'].get('parameters', {})}`。以形态距离的指数归一化权重计算历史交易5日收益均值，不额外设置稳定性入选门槛。近似均值区间不是已校准的未来收益预测保证。", '',
                '## 数据和来源限制', '',
-               '- 历史成份池来自当前官方锚和调整公告反推，仍缺独立起点及中间完整名单交叉核验；每周300只和正反向一致不构成独立验收。',
+               '- 历史成份池以官方调整公告为主链，并由2024年1月独立归档起点、7个中间/末端快照及2026年11月官方锚交叉核验；150周正式名单与此前预测使用名单完全一致。起点归档的上游为WGLH二级来源，已在核验文件中单独披露。',
                '- 行情导出剔除ST，无法保证历史成员无生存者偏差；600745完全缺行情。缺失成员仍留在预测覆盖与同池基准候选中。',
                '- 收益标签为下一交易日原始开盘至市场第5交易日原始收盘；历史标签在查询时必须已可见。查询自身未来收益不参与入选。',
                '- 1,205个可绘图查询缺旧索引键，可现场生成查询特征；但历史相似候选仍受既有索引未来20日可得门槛限制，本轮未重建索引消除此限制。',
@@ -314,9 +320,18 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                     '| --- | --- | --- | --- | --- |'])
     content.extend(f"| {row['signal_date']} | {row['member_count']} | {row['preview_ok']} | "
                    f"{row['query_unavailable']} | {row['insufficient_eligible_matches']} |" for row in coverage['weekly'])
-    content.extend(['', '## 连续账户完整对照', '', *replay.read_text(encoding='utf-8').splitlines()[1:],
+    replay_lines = replay.read_text(encoding='utf-8').splitlines()[1:]
+    if historical_pool_accepted:
+        replacements = {
+            '- 历史池为公告反推候选，独立起点和调整完整性尚未验收；ST筛选、历史交易状态、公司行为及分红总回报仍有限制。':
+                '- 历史成员区间已由独立起点和7个中间/末端快照交叉核验；起点为同期二级归档，ST筛选、历史交易状态、公司行为及分红总回报仍有限制。',
+            '- 正式阶段17仍需完成历史池、公司行为及成交约束复核；全量计算状态须另按完整研究日历和全部预测记录核验，不能仅根据本报告有收益就认定完成。':
+                '- 历史池核验已经完成；正式阶段17仍需完成公司行为、现金分红、历史交易状态及成交约束复核，不能仅根据本报告有收益就认定完成。',
+        }
+        replay_lines = [replacements.get(line, line) for line in replay_lines]
+    content.extend(['', '## 连续账户完整对照', '', *replay_lines,
                     '', '## 尚未满足的正式验收项', '',
-                    '- 历史名单独立核验、公告完整性和附件修订时点；未取得资料时不能改成已验证。',
+                    '- 历史成员区间已完成交叉核验；起点快照为同期二级归档，需在论文或正式报告中披露来源层级。',
                     '- 公司行为与现金分红、历史ST及停复牌、板块申报规则；不得用收益率重建图像代替持仓股数处理。',
                     '- 旧50只池与新历史池的模型、价格版本及标签存在变化，未完成只改变股票池的隔离对照，不能将旧报告与本报告的收益差全部归因于换池。',
                     '- 当前产物是一份全区间候选预览，正式阶段十七继续标为未验收。', '',
@@ -338,10 +353,17 @@ def main():
     if not journal.is_relative_to(root / 'data/processed/stage17') or not journal.is_file():
         parser.error('requires an existing local stage17 journal')
     audit = json.loads((root / 'research/stage17/candidate_membership_audit.json').read_text())
-    pool = root / audit['weekly_pool_file']
-    if (not pool.resolve().is_relative_to(root / 'data/processed/stage17')
-            or hashlib.sha256(pool.read_bytes()).hexdigest() != audit['weekly_pool_sha256']):
-        raise ValueError('candidate pool changed')
+    validation_path = root / 'research/stage17/membership_validation.json'
+    validation = json.loads(validation_path.read_text()) if validation_path.exists() else {}
+    if validation.get('historical_pool_accepted') is True:
+        pool = root / 'research/stage17/membership/weekly_pool.csv'
+        if hashlib.sha256(pool.read_bytes()).hexdigest() != validation['formal_weekly_pool_sha256']:
+            raise ValueError('verified historical pool changed')
+    else:
+        pool = root / audit['weekly_pool_file']
+        if (not pool.resolve().is_relative_to(root / 'data/processed/stage17')
+                or hashlib.sha256(pool.read_bytes()).hexdigest() != audit['weekly_pool_sha256']):
+            raise ValueError('candidate pool changed')
     with pool.open(encoding='utf-8-sig', newline='') as handle:
         members = list(csv.DictReader(handle))
     days = sorted({date.fromisoformat(row['signal_date']) for row in members})
@@ -401,7 +423,16 @@ def main():
     report = write_complete_report(root, result, provenance, coverage,
                                    prediction_only_dates=[str(week.signal_date) for week in calendar if not week.label_complete],
                                    unlimited=unlimited, etf=etf, diagnostics=diagnostics)
-    config['status'] = 'full_candidate_preview_completed_formal_acceptance_pending'
+    config['status'] = ('full_verified_membership_preview_completed_formal_execution_pending'
+                        if validation.get('historical_pool_accepted') is True
+                        else 'full_candidate_preview_completed_formal_acceptance_pending')
+    config['membership_validation'] = {
+        'historical_pool_accepted': validation.get('historical_pool_accepted') is True,
+        'formal_backtest_performed': False,
+        'report': str(validation_path.relative_to(root)) if validation else None,
+        'formal_weekly_pool': ('research/stage17/membership/weekly_pool.csv'
+                               if validation.get('historical_pool_accepted') is True else None),
+    }
     config['batch_preview'].update(
         status='full_candidate_preview_completed_not_a_formal_backtest',
         signal_dates_completed=[row['signal_date'] for row in coverage['weekly']],
@@ -416,7 +447,7 @@ def main():
         continuous_preview_formal_acceptance=False)
     (root / 'research/stage17/research_config.json').write_text(
         json.dumps(config, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
-    print(f'Full candidate preview only: {report}', flush=True)
+    print(f'Verified-membership preview; formal execution pending: {report}', flush=True)
 
 
 if __name__ == '__main__':

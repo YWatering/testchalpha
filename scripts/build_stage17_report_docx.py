@@ -180,7 +180,7 @@ def build(manifest, output, *, node, sharp):
     title = doc.add_paragraph(style='Title')
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     font(title.add_run('阶段十七全区间候选预览报告'), bold=True)
-    paragraph(doc, '本报告汇总更新后网站的ColProj周频预测和100万元连续账户模拟，比较收益阈值、仓位上限及基准。全区间计算完成，但历史成份独立核验、公司行为和历史成交规则仍有限制，不能视为正式可投资回测或最优阈值证明。')
+    paragraph(doc, '本报告汇总更新后网站的ColProj周频预测和100万元连续账户模拟，比较收益阈值、仓位上限及基准。全区间计算和历史成份交叉核验已经完成，但公司行为、历史ST覆盖和历史成交规则仍有限制，不能视为正式可投资回测或最优阈值证明。')
     paragraph(doc, '一 研究范围和预测口径', heading=True)
     paragraph(doc, f"预测覆盖{coverage['signal_week_count']}周、{coverage['recorded_stock_weeks']:,}个股票—周。"
               f"有效预测{coverage['status_counts'].get('preview_ok', 0):,}条；查询不可用{coverage['status_counts'].get('query_unavailable', 0):,}条；"
@@ -192,7 +192,7 @@ def build(manifest, output, *, node, sharp):
               f"取最近{params['top_k']}个合格历史样本，形态距离经温度{params['similarity_temperature']:g}的指数函数转换并归一化为相似权重。"
               '预测为历史交易5日收益的相似度加权均值。本轮不额外以稳定性指标筛选股票；稳定性和近似均值区间不等于已校准的未来收益置信保证。')
     paragraph(doc, '二 股票池与覆盖', heading=True)
-    paragraph(doc, '每周使用由官方锚和调整公告反推的300只候选成员，不把当前名单直接倒填历史。但独立起点和中间完整名单尚未核验；正反向一致也不能证明公告完整。最新行情剔除ST，600745缺行情，历史池存在覆盖及生存者偏差风险。')
+    paragraph(doc, '每周使用按时点生效的300只历史成员，不把当前名单直接倒填历史。官方调整公告链已与2024年1月独立归档起点、7个中间或末端快照及2026年11月官方锚交叉核验，150周正式名单与预测使用名单完全一致。起点归档上游为WGLH二级来源，需要披露；最新行情剔除ST且600745缺行情，价格覆盖仍存在生存者偏差风险。')
     paragraph(doc, '覆盖审计中1,205个可绘图查询没有旧索引键，网页可现场生成查询特征，因此不直接判为不可预测。但既有索引构建要求未来20日数据可得，而本轮交易标签仅需5日；历史相似候选范围仍受该旧门槛限制，本轮未重建索引消除此限制。')
     year_rows = []
     for year in sorted({row['signal_date'][:4] for row in coverage['weekly']}):
@@ -279,7 +279,7 @@ def build(manifest, output, *, node, sharp):
             doc.add_picture(str(image), width=Cm(16.5))
     paragraph(doc, '七 尚未通过的验收和解读边界', heading=True)
     for text in (
-        '历史成员起点和中间完整名单、调整完整性以及附件修订时点尚待独立核验，不能自动将候选池改为正式历史池。',
+        '历史成员区间已经完成独立快照交叉核验；起点使用同期二级归档而非中证官方历史文件，正式论文需要披露来源层级。',
         '原始股数尚未处理送转，未纳入现金分红，历史ST、停复牌及板块申报规则仍有限制。收益率重建图像不能代替持仓股数和公司行为处理。',
         '目前的沪深300候选池与旧50只池在价格版本及标签等方面存在差异，未完成只改变股票池的隔离比较，不能把收益差全部归因于换池。',
         '本报告不进行阈值事后最优的有效性宣称，也不把全样本比较称为独立样本外选参；累计收益高不等于多数周稳定占优。',

@@ -1,0 +1,305 @@
+{
+  "format": "stage17-membership-validation-v1",
+  "status": "historical_membership_verified_secondary_baseline_market_coverage_pending",
+  "baseline_verified": true,
+  "regular_and_temporary_changes_verified": true,
+  "historical_pool_accepted": true,
+  "formal_backtest_performed": false,
+  "baseline_snapshot_date": "2024-01-01",
+  "baseline_commit": "0589ba4234c4ec97916fd620c15e831e921489dd",
+  "official_anchor_date": "2026-11-30",
+  "independent_snapshot_checks": [
+    {
+      "source": "yfiua",
+      "repository": "yfiua/index-constituents",
+      "path": "docs/2024/01/constituents-csi300.csv",
+      "snapshot_date": "2024-01-01",
+      "commit_sha": "0589ba4234c4ec97916fd620c15e831e921489dd",
+      "committed_at": "2024-01-01T12:12:19+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/yfiua/index-constituents/commits?path=docs/2024/01/constituents-csi300.csv&per_page=5",
+        "sha256": "73230af68cf1171d8e98a3d8fde195fd85d91df5a5742bc09475a39e8a807009",
+        "bytes": 3468,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-910a34fb28e9-constituents-csi300.csv.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/0589ba4234c4ec97916fd620c15e831e921489dd/docs/2024/01/constituents-csi300.csv",
+        "sha256": "afdc6a8e65f37c1b6d6ad517341ad4d694dacfde9ccb40a9287389f00b482b63",
+        "bytes": 6829,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-0589ba4234c4-constituents-csi300.csv"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/0589ba4234c4ec97916fd620c15e831e921489dd/get-constituents.py",
+        "sha256": "984b6199f6d1dc4488f18496f040cd4cc5f7aa673500995d771e4aacfdf9a4b4",
+        "bytes": 8820,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-0589ba4234c4-get-constituents.py"
+      },
+      "collector_upstream": "wglh_secondary_csi300",
+      "upstream_is_official": false,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "d33c07da762f9473782eba25feb50686398d2e4457ee5314bc40cf6df230c4ab",
+      "observed_symbols_sha256": "d33c07da762f9473782eba25feb50686398d2e4457ee5314bc40cf6df230c4ab"
+    },
+    {
+      "source": "yfiua",
+      "repository": "yfiua/index-constituents",
+      "path": "docs/2025/04/constituents-csi300.csv",
+      "snapshot_date": "2025-04-20",
+      "commit_sha": "3738d46f1d25e4cb8f0b95256bff1cb3e3f166c9",
+      "committed_at": "2025-04-19T21:23:07+00:00",
+      "path_commit_count": 2,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/yfiua/index-constituents/commits?path=docs/2025/04/constituents-csi300.csv&per_page=5",
+        "sha256": "3ff6443332f8618bd0d1a2c1737a270db4911b240bbd43d7f775a38df3a70017",
+        "bytes": 6935,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-137d5de5367c-constituents-csi300.csv.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/3738d46f1d25e4cb8f0b95256bff1cb3e3f166c9/docs/2025/04/constituents-csi300.csv",
+        "sha256": "2e35a911e23cac1c4720c51fdfe491130347d5b20985ab38a5c7ba76acb1808c",
+        "bytes": 6831,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-3738d46f1d25-constituents-csi300.csv"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/3738d46f1d25e4cb8f0b95256bff1cb3e3f166c9/get-constituents.py",
+        "sha256": "71e861e07c924b3b3e08c5a6394a6150dff19d1959e093c5e46b358e8cf6d046",
+        "bytes": 9853,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-3738d46f1d25-get-constituents.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "11c770d8193d04be53c2175038504bfd42f54b12822364d1ca4246c2d8f8bf26",
+      "observed_symbols_sha256": "11c770d8193d04be53c2175038504bfd42f54b12822364d1ca4246c2d8f8bf26"
+    },
+    {
+      "source": "yfiua",
+      "repository": "yfiua/index-constituents",
+      "path": "docs/2025/07/constituents-csi300.csv",
+      "snapshot_date": "2025-07-01",
+      "commit_sha": "5ef2834af3e10838bd57ff687ac97e72b869dbb0",
+      "committed_at": "2025-07-01T12:21:01+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/yfiua/index-constituents/commits?path=docs/2025/07/constituents-csi300.csv&per_page=5",
+        "sha256": "7e9bd44efc4f17b650e541d95721f7945471c2e5a33dc67904f63d275ca52dce",
+        "bytes": 4112,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-aaad5c53c5dd-constituents-csi300.csv.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/5ef2834af3e10838bd57ff687ac97e72b869dbb0/docs/2025/07/constituents-csi300.csv",
+        "sha256": "0364d75e6a61f145b2ac058052099b29ec156ab585c0673d6ac2e1c231a2e1c2",
+        "bytes": 6831,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-5ef2834af3e1-constituents-csi300.csv"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/5ef2834af3e10838bd57ff687ac97e72b869dbb0/get-constituents.py",
+        "sha256": "71e861e07c924b3b3e08c5a6394a6150dff19d1959e093c5e46b358e8cf6d046",
+        "bytes": 9853,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-5ef2834af3e1-get-constituents.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "5e11915b075a71970931236a9af87946ae7bd92457264a280dd80d2c5db72413",
+      "observed_symbols_sha256": "5e11915b075a71970931236a9af87946ae7bd92457264a280dd80d2c5db72413"
+    },
+    {
+      "source": "yfiua",
+      "repository": "yfiua/index-constituents",
+      "path": "docs/2025/10/constituents-csi300.csv",
+      "snapshot_date": "2025-10-01",
+      "commit_sha": "98dd8ec5e1042d27ca4b78e967cc20b73c97e63d",
+      "committed_at": "2025-10-01T12:22:55+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/yfiua/index-constituents/commits?path=docs/2025/10/constituents-csi300.csv&per_page=5",
+        "sha256": "f0eb24ff6423f1b5ab46d4be1dc3043c893a2f4aed6da9a5497e6ccb91d94065",
+        "bytes": 4112,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-f2de84383df3-constituents-csi300.csv.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/98dd8ec5e1042d27ca4b78e967cc20b73c97e63d/docs/2025/10/constituents-csi300.csv",
+        "sha256": "a978ba452b45e72f6e2eb02ffc3ab275eaafe0b4c9a0f0c676b9cf539acd6c72",
+        "bytes": 6828,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-98dd8ec5e104-constituents-csi300.csv"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/98dd8ec5e1042d27ca4b78e967cc20b73c97e63d/get-constituents.py",
+        "sha256": "ed2178aa131142bdd7f80752c1ad13c8b293236588102da4ca9429f460121384",
+        "bytes": 11001,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-98dd8ec5e104-get-constituents.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "a0b19c15e72ca5d06ba301f14b58c58da652bb923b43a28939d253802e0f568e",
+      "observed_symbols_sha256": "a0b19c15e72ca5d06ba301f14b58c58da652bb923b43a28939d253802e0f568e"
+    },
+    {
+      "source": "yfiua",
+      "repository": "yfiua/index-constituents",
+      "path": "docs/2026/01/constituents-csi300.csv",
+      "snapshot_date": "2026-01-01",
+      "commit_sha": "720dea31db20cc04d335abe57e9593b6ac59f18e",
+      "committed_at": "2026-01-01T12:24:52+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/yfiua/index-constituents/commits?path=docs/2026/01/constituents-csi300.csv&per_page=5",
+        "sha256": "4d33a6145a433577482bce0107fdd4ed081fe6752be68ba4c20a5822b88e38de",
+        "bytes": 4112,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-84ab7e6b3055-constituents-csi300.csv.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/720dea31db20cc04d335abe57e9593b6ac59f18e/docs/2026/01/constituents-csi300.csv",
+        "sha256": "ecc949682e9d63b8efd10c98111f8087dcbf1ead3975ac8a5f3cdedfbe097930",
+        "bytes": 6834,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-720dea31db20-constituents-csi300.csv"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/yfiua/index-constituents/720dea31db20cc04d335abe57e9593b6ac59f18e/get-constituents.py",
+        "sha256": "5dd69438318527442af32fd1d2323ef35b5070e2d3c45a183b0115a90d81f5ad",
+        "bytes": 10992,
+        "local_file": "data/raw/stage17/membership_archive/yfiua-720dea31db20-get-constituents.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "b93ca1eb5fd1a47e91b3d85e94e0e6697c2d043eccb84fa0b9477468919407fb",
+      "observed_symbols_sha256": "b93ca1eb5fd1a47e91b3d85e94e0e6697c2d043eccb84fa0b9477468919407fb"
+    },
+    {
+      "source": "shansb",
+      "repository": "shansb/cn-market-data-archive",
+      "path": "00300-沪深300/archive/20260506.xlsx",
+      "snapshot_date": "2026-04-30",
+      "commit_sha": "ad6429af8a17a4a2126578f3a463ef8aab864958",
+      "committed_at": "2026-05-06T04:34:35+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/shansb/cn-market-data-archive/commits?path=00300-%E6%B2%AA%E6%B7%B1300/archive/20260506.xlsx&per_page=5",
+        "sha256": "eb614f1cfde486895793a28b58f6fd76ec5e9025c99822f4985d308d90ad71a3",
+        "bytes": 3747,
+        "local_file": "data/raw/stage17/membership_archive/shansb-764eeb5bd14b-20260506.xlsx.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/shansb/cn-market-data-archive/ad6429af8a17a4a2126578f3a463ef8aab864958/00300-%E6%B2%AA%E6%B7%B1300/archive/20260506.xlsx",
+        "sha256": "868cf4d117cf373861b0be37e1a3d5a841bf62e86d1270e76e955129f166a9fa",
+        "bytes": 67072,
+        "local_file": "data/raw/stage17/membership_archive/shansb-ad6429af8a17-20260506.xlsx"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/shansb/cn-market-data-archive/ad6429af8a17a4a2126578f3a463ef8aab864958/scripts/update_hs300_cons.py",
+        "sha256": "976b5a05893565fad729adfb742bd8ab1c6c50b6ac29005cf4d9a5b862032d33",
+        "bytes": 4931,
+        "local_file": "data/raw/stage17/membership_archive/shansb-ad6429af8a17-update_hs300_cons.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "b93ca1eb5fd1a47e91b3d85e94e0e6697c2d043eccb84fa0b9477468919407fb",
+      "observed_symbols_sha256": "b93ca1eb5fd1a47e91b3d85e94e0e6697c2d043eccb84fa0b9477468919407fb"
+    },
+    {
+      "source": "shansb",
+      "repository": "shansb/cn-market-data-archive",
+      "path": "00300-沪深300/archive/20260616.xlsx",
+      "snapshot_date": "2026-06-15",
+      "commit_sha": "b7d9617d8139c0e25add2b1d83fec8e75c167a31",
+      "committed_at": "2026-06-16T06:34:09+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/shansb/cn-market-data-archive/commits?path=00300-%E6%B2%AA%E6%B7%B1300/archive/20260616.xlsx&per_page=5",
+        "sha256": "49164fa6353de481c8c30a906110416587540ffa9880bdd74891116070364e40",
+        "bytes": 3747,
+        "local_file": "data/raw/stage17/membership_archive/shansb-d10699b1ba9e-20260616.xlsx.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/shansb/cn-market-data-archive/b7d9617d8139c0e25add2b1d83fec8e75c167a31/00300-%E6%B2%AA%E6%B7%B1300/archive/20260616.xlsx",
+        "sha256": "e979569a29318764c74bbe015f9a30b06014e86a4062ee4f9dc27cc2323ba344",
+        "bytes": 67072,
+        "local_file": "data/raw/stage17/membership_archive/shansb-b7d9617d8139-20260616.xlsx"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/shansb/cn-market-data-archive/b7d9617d8139c0e25add2b1d83fec8e75c167a31/scripts/update_hs300_cons.py",
+        "sha256": "ca201156fa6134d302fc0820784d74f894f2864185d682b83b305b54d2749f78",
+        "bytes": 5226,
+        "local_file": "data/raw/stage17/membership_archive/shansb-b7d9617d8139-update_hs300_cons.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "15ff98c1fb00594c6687e4a967ecfe1ac03014c1f87a8c2041519a1730623f35",
+      "observed_symbols_sha256": "15ff98c1fb00594c6687e4a967ecfe1ac03014c1f87a8c2041519a1730623f35"
+    },
+    {
+      "source": "shansb",
+      "repository": "shansb/cn-market-data-archive",
+      "path": "00300-沪深300/archive/20261020.xlsx",
+      "snapshot_date": "2026-10-19",
+      "commit_sha": "bb7228ea92d7b6baee851f79dce6032b47ebd660",
+      "committed_at": "2026-10-20T05:42:30+00:00",
+      "path_commit_count": 1,
+      "metadata_evidence": {
+        "url": "https://api.github.com/repos/shansb/cn-market-data-archive/commits?path=00300-%E6%B2%AA%E6%B7%B1300/archive/20261020.xlsx&per_page=5",
+        "sha256": "42c122d1437df183c03bcfdc9aac7243cab18177f56f4e8d232a46eb1d5a3cae",
+        "bytes": 3747,
+        "local_file": "data/raw/stage17/membership_archive/shansb-a0a69ea7fbc6-20261020.xlsx.commits.json"
+      },
+      "content_evidence": {
+        "url": "https://raw.githubusercontent.com/shansb/cn-market-data-archive/bb7228ea92d7b6baee851f79dce6032b47ebd660/00300-%E6%B2%AA%E6%B7%B1300/archive/20261020.xlsx",
+        "sha256": "25ef515205586babfbc590b1a21671582e75aec4da863cafa0c38e508bc5b8ec",
+        "bytes": 67072,
+        "local_file": "data/raw/stage17/membership_archive/shansb-bb7228ea92d7-20261020.xlsx"
+      },
+      "collector_source_evidence": {
+        "url": "https://raw.githubusercontent.com/shansb/cn-market-data-archive/bb7228ea92d7b6baee851f79dce6032b47ebd660/scripts/update_hs300_cons.py",
+        "sha256": "ea007bc665c5bf78ade21dc45c45768c07f5d4e6c9bd730f41d4be0f72c3c74a",
+        "bytes": 5552,
+        "local_file": "data/raw/stage17/membership_archive/shansb-bb7228ea92d7-update_hs300_cons.py"
+      },
+      "collector_upstream": "csindex_official_000300cons",
+      "upstream_is_official": true,
+      "member_count": 300,
+      "exact_symbol_match": true,
+      "expected_symbols_sha256": "a77ab33c87224fce44b6b270d2531580b9cd7c07bf2fa8349c547489ac807815",
+      "observed_symbols_sha256": "a77ab33c87224fce44b6b270d2531580b9cd7c07bf2fa8349c547489ac807815"
+    }
+  ],
+  "independent_snapshot_count": 8,
+  "official_event_count": 9,
+  "interval_count": 368,
+  "limitations": [
+    "Archived copies are independent cross-checks, while official CSI announcements remain the event authority.",
+    "The January 2024 independent baseline was contemporaneously archived from the secondary WGLH source, not directly from an official CSI file.",
+    "The wider monthly archive contains known stale months and is not treated as an authoritative historical series.",
+    "Membership verification does not repair missing OHLC data for 600745 or add dividend and share-adjustment total returns.",
+    "Formal strategy acceptance remains pending market coverage, corporate actions and historical execution rules."
+  ],
+  "formal_weekly_pool_sha256": "88053b6eca162be4f3cbaf903f131ef987d3cff7d5abdd5abc59b2c2addeb921",
+  "candidate_preview_membership_comparison": {
+    "candidate_rows": 45000,
+    "formal_rows": 45000,
+    "missing_candidate_keys": 0,
+    "extra_candidate_keys": 0,
+    "entry_date_presence_mismatches": 0,
+    "eligibility_mismatches": 0,
+    "terminal_pending_rows": 300,
+    "exact_match": true,
+    "examples": {
+      "missing": [],
+      "extra": [],
+      "entry": [],
+      "eligibility": []
+    }
+  },
+  "validation_sha256_before_self_reference": "d237d0f6752879a8fb014de3bb0e8248b8c1bb3c6dbe66a982c895353a1f6e15"
+}

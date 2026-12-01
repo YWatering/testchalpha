@@ -1,0 +1,17 @@
+{
+  "format": "stage17-membership-provenance-v1",
+  "index_code": "000300",
+  "status": "verified_historical_intervals",
+  "coverage_start": "2024-01-05",
+  "coverage_end": "2026-11-27",
+  "baseline_verified": true,
+  "regular_and_temporary_changes_verified": true,
+  "intervals_sha256": "4c6f2987729c44f439a7459179567e7354d43ab655c68cb3d5967206f6b497ed",
+  "source_evidence": [
+    "research/stage17/official_membership_evidence.json",
+    "research/stage17/official_all_topics_evidence.json",
+    "research/stage17/official_change_ledger.json",
+    "research/stage17/membership_validation.json"
+  ],
+  "formal_backtest_performed": false
+}

@@ -1,9 +1,9 @@
 {
   "format": "stage17-full-preview-report-v1",
-  "status": "full_candidate_preview_only",
+  "status": "full_verified_membership_preview_formal_execution_pending",
   "full_candidate_prediction_completed": true,
   "formal_stage17_accepted": false,
-  "historical_pool_accepted": false,
+  "historical_pool_accepted": true,
   "formal_backtest_performed": false,
   "prediction_only_dates": [
     "2026-11-27"
@@ -1304,6 +1304,7 @@
   },
   "replay_report": "research/stage17/连续账户联调预览-2024-01-05_2026-11-20.md",
   "local_ledgers": "data/processed/stage17/continuous-preview-2024-01-05_2026-11-20",
+  "membership_validation": "research/stage17/membership_validation.json",
   "small_selection_cases": [
     {
       "total_weight": 0.9,
@@ -1487,8 +1488,6 @@
     }
   ],
   "unresolved": [
-    "independent historical starting and intermediate member lists",
-    "announcement completeness and attachment vintage",
     "ST-filter survivorship and missing member 600745",
     "share adjustments and cash-dividend total returns",
     "historical trading status and board-specific order rules",

@@ -1,0 +1,777 @@
+{
+  "weeks": 150,
+  "stock_week_rows": 45000,
+  "coverage": [
+    {
+      "signal_date": "2024-01-05",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-01-12",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-01-19",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-01-26",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-02-02",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-02-08",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-02-23",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-03-01",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-03-08",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-03-15",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-03-22",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-03-29",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-04-03",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-04-12",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-04-19",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-04-26",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-04-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-05-10",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-05-17",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-05-24",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-05-31",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-06-07",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-06-14",
+      "official_member_count": 300,
+      "eligible_for_entry": 288
+    },
+    {
+      "signal_date": "2024-06-21",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-06-28",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-07-05",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-07-12",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-07-19",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-07-26",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-08-02",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-08-09",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-08-16",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-08-23",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-08-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-09-06",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-09-13",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-09-20",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-09-27",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-09-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-10-11",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-10-18",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-10-25",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-11-01",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-11-08",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-11-15",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-11-22",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-11-29",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-12-06",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-12-13",
+      "official_member_count": 300,
+      "eligible_for_entry": 284
+    },
+    {
+      "signal_date": "2024-12-20",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2024-12-27",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-01-03",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-01-10",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-01-17",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-01-24",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-01-27",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-02-07",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-02-14",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-02-21",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-02-28",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-03-07",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-03-14",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-03-21",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-03-28",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-04-03",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-04-11",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-04-18",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-04-25",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-04-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-05-09",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-05-16",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-05-23",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-05-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-06-06",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-06-13",
+      "official_member_count": 300,
+      "eligible_for_entry": 293
+    },
+    {
+      "signal_date": "2025-06-20",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-06-27",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-07-04",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-07-11",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-07-18",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-07-25",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-08-01",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-08-08",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-08-15",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-08-22",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-08-29",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-09-05",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-09-12",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-09-19",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-09-26",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-09-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-10-10",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-10-17",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-10-24",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-10-31",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-11-07",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-11-14",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-11-21",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-11-28",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-12-05",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-12-12",
+      "official_member_count": 300,
+      "eligible_for_entry": 289
+    },
+    {
+      "signal_date": "2025-12-19",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-12-26",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2025-12-31",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-01-09",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-01-16",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-01-23",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-01-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-02-06",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-02-13",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-02-27",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-03-06",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-03-13",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-03-20",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-03-27",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-04-03",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-04-10",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-04-17",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-04-24",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-04-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-05-08",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-05-15",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-05-22",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-05-29",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-06-05",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-06-12",
+      "official_member_count": 300,
+      "eligible_for_entry": 281
+    },
+    {
+      "signal_date": "2026-06-18",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-06-26",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-07-03",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-07-10",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-07-17",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-07-24",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-07-31",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-08-07",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-08-14",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-08-21",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-08-28",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-09-04",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-09-11",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-09-18",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-09-24",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-09-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-10-09",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-10-16",
+      "official_member_count": 300,
+      "eligible_for_entry": 299
+    },
+    {
+      "signal_date": "2026-10-23",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-10-30",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-11-06",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-11-13",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-11-20",
+      "official_member_count": 300,
+      "eligible_for_entry": 300
+    },
+    {
+      "signal_date": "2026-11-27",
+      "official_member_count": 300,
+      "eligible_for_entry": null
+    }
+  ],
+  "weekly_pool_sha256": "88053b6eca162be4f3cbaf903f131ef987d3cff7d5abdd5abc59b2c2addeb921",
+  "format": "stage17-weekly-membership-v1",
+  "historical_pool_accepted": true,
+  "market_data_and_prediction_coverage_checked": false,
+  "backtest_performed": false,
+  "candidate_preview_membership_comparison": {
+    "candidate_rows": 45000,
+    "formal_rows": 45000,
+    "missing_candidate_keys": 0,
+    "extra_candidate_keys": 0,
+    "entry_date_presence_mismatches": 0,
+    "eligibility_mismatches": 0,
+    "terminal_pending_rows": 300,
+    "exact_match": true,
+    "examples": {
+      "missing": [],
+      "extra": [],
+      "entry": [],
+      "eligibility": []
+    }
+  }
+}

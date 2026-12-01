@@ -1,6 +1,6 @@
 {
   "format": "stage17-research-config-v1",
-  "status": "full_candidate_preview_completed_formal_acceptance_pending",
+  "status": "full_verified_membership_preview_completed_formal_execution_pending",
   "input_contract": "research/stage17/input_contract.json",
   "initial_capital": 1000000,
   "max_position_weight": 0.1,
@@ -236,5 +236,11 @@
     "point-in-time active-model eligibility; no CNN checkpoint required for ColProj",
     "market, image and prediction coverage audit",
     "stage16 source semantics and corporate-action limitations disclosed"
-  ]
+  ],
+  "membership_validation": {
+    "historical_pool_accepted": true,
+    "formal_backtest_performed": false,
+    "report": "research/stage17/membership_validation.json",
+    "formal_weekly_pool": "research/stage17/membership/weekly_pool.csv"
+  }
 }
