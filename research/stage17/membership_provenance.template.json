@@ -1,0 +1,11 @@
+{
+  "format": "stage17-membership-provenance-v1",
+  "index_code": "000300",
+  "status": "pending_source_verification",
+  "coverage_start": "2024-01-01",
+  "coverage_end": "2026-11-27",
+  "baseline_verified": false,
+  "regular_and_temporary_changes_verified": false,
+  "intervals_sha256": "",
+  "source_evidence": []
+}

@@ -1,0 +1,56 @@
+{
+  "format": "stage17-cold-batch-parity-v1",
+  "status": "preview_only",
+  "identity": {
+    "format": "stage17-preview-batch-v1",
+    "index_version": "composite-e5681456cbb0f6e4",
+    "parameters": {
+      "day_weight": 1,
+      "embargo_trading_days": 3,
+      "model": "colproj",
+      "month_weight": 1,
+      "prediction_label": "next_open_to_fifth_session_close",
+      "retrieval_engine": "stage17-weekly-exact-preview-v1",
+      "similarity_temperature": 0.25,
+      "top_k": 20,
+      "week_weight": 1
+    },
+    "research": {
+      "formal_backtest_allowed": false,
+      "historical_pool_accepted": false,
+      "membership_sha256": "5e6e3ae9e73c59f4ea6f595083b84b0fd13eaa4a824fbd80761dbbfda7f2d2d5",
+      "prediction_label": "next_open_to_fifth_session_close",
+      "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+      "retrieval_engine": "stage17-weekly-exact-preview-v1",
+      "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5"
+    }
+  },
+  "queries": [
+    {
+      "symbol": "000001",
+      "date": "2025-01-10",
+      "identical": true,
+      "single_performance": {
+        "result_cache_hit": 0,
+        "search_mode": "stage17-weekly-exact-preview-v1",
+        "index_candidate_count": 1046757,
+        "index_shard_count": 28,
+        "index_shard_ms": 130473.737,
+        "index_ms": 33168.272,
+        "prediction_ms": 33181.694
+      },
+      "batch_performance": {
+        "index_candidate_count": 1046757,
+        "index_ms": 37780.356,
+        "index_shard_count": 28,
+        "prediction_ms": 38834.595,
+        "result_cache_hit": 0,
+        "search_mode": "stage17-weekly-exact-preview-v1",
+        "shared_scan_queries": 296
+      },
+      "match_trace_sha256": "e8990f0542fe628496ea0f3b45b4c80e8a76ea9b5d0ef2522195d2eb812a95d8"
+    }
+  ],
+  "formal_backtest_performed": false,
+  "cache_disabled_for_single_recomputation": true
+}

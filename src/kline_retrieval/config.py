@@ -57,9 +57,12 @@ class ProjectConfig:
     default_top_k: int = 20
     active_symbols: tuple[str, ...] = ()
     price_basis: str = "active"
+    stage17_config_path: Path | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "data_path", Path(self.data_path))
+        if self.stage17_config_path is not None:
+            object.__setattr__(self, "stage17_config_path", Path(self.stage17_config_path))
         if self.index_path is not None:
             object.__setattr__(self, "index_path", Path(self.index_path))
         if self.cnn_index_path is not None:
@@ -145,6 +148,7 @@ class ProjectConfig:
                 if symbol.strip()
             ),
             price_basis=env.get("KLINE_PRICE_BASIS", defaults.price_basis),
+            stage17_config_path=env.get("KLINE_STAGE17_CONFIG_PATH") or None,
         )
 
     @property
@@ -154,6 +158,7 @@ class ProjectConfig:
     def as_dict(self) -> dict[str, object]:
         values = asdict(self)
         values["data_path"] = str(self.data_path)
+        values["stage17_config_path"] = str(self.stage17_config_path) if self.stage17_config_path else None
         values["index_path"] = str(self.index_path) if self.index_path else None
         values["cnn_index_path"] = str(self.cnn_index_path) if self.cnn_index_path else None
         values["cnn_checkpoint_path"] = (

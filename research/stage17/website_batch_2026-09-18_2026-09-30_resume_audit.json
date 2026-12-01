@@ -1,0 +1,74 @@
+{
+  "format": "stage17-website-batch-audit-v1",
+  "status": "preview_only",
+  "selection": {
+    "start": "2026-09-18",
+    "end": "2026-09-30"
+  },
+  "identity": {
+    "format": "stage17-preview-batch-v1",
+    "research": {
+      "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+      "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+      "membership_sha256": "5e6e3ae9e73c59f4ea6f595083b84b0fd13eaa4a824fbd80761dbbfda7f2d2d5",
+      "prediction_label": "next_open_to_fifth_session_close",
+      "retrieval_engine": "stage17-weekly-exact-preview-v1",
+      "historical_pool_accepted": false,
+      "formal_backtest_allowed": false
+    },
+    "index_version": "composite-e5681456cbb0f6e4",
+    "parameters": {
+      "model": "colproj",
+      "month_weight": 1,
+      "week_weight": 1,
+      "top_k": 20,
+      "embargo_trading_days": 3,
+      "retrieval_engine": "stage17-weekly-exact-preview-v1",
+      "day_weight": 1,
+      "prediction_label": "next_open_to_fifth_session_close",
+      "similarity_temperature": 0.25
+    }
+  },
+  "target_stock_weeks": 900,
+  "recorded_stock_weeks": 900,
+  "remaining_stock_weeks": 0,
+  "status_counts": {
+    "preview_ok": 885,
+    "query_unavailable": 15
+  },
+  "already_recorded_stock_weeks": 900,
+  "newly_recorded_stock_weeks": 0,
+  "elapsed_seconds": 3.596,
+  "parity_samples": [
+    {
+      "date": "2026-09-18",
+      "symbol": "000001",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "6d4807fe31bffc5bcc532769b9c18075dbab0434af27914d7c480be72f84dfda"
+    },
+    {
+      "date": "2026-09-18",
+      "symbol": "000002",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "b24b08b3ac448e08de443a0648195747f145cf0a5ae2aaf4352621e252dd7e08"
+    },
+    {
+      "date": "2026-09-18",
+      "symbol": "000063",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "6f40166e4416ca8bdf354698febc8cc1450a806b7ec8405d4b1cdaa4e7f8849b"
+    }
+  ],
+  "parity_scope": "website_cache_roundtrip_and_synthetic_cold_scan_tests",
+  "formal_backtest_performed": false,
+  "strategy_returns_generated": false,
+  "local_journal": "data/processed/stage17/colproj-preview-batch.sqlite3",
+  "warnings": [
+    "候选历史成份池尚未独立验收，仅供联调预览，不是正式回测。",
+    "本轮研究仅使用ColProj，CNN对照暂缓。",
+    "ST筛选、公司行为及总回报口径仍有未决限制。"
+  ]
+}

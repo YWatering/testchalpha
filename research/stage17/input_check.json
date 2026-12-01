@@ -1,0 +1,28 @@
+{
+  "format": "stage17-input-check-v1",
+  "status": "input_metadata_verified",
+  "database": "tmp/stage16_candidate.sqlite3",
+  "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+  "reconstructed_source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "rows": 9454621,
+  "symbols": 5561,
+  "data_start_date": "2018-01-02",
+  "data_end_date": "2026-11-27",
+  "indexes": {
+    "colproj": {
+      "verified_shard_metadata": 28,
+      "samples": 7183147
+    },
+    "cnn": {
+      "verified_shard_metadata": 28,
+      "samples": 7183147
+    }
+  },
+  "formal_website_modified": false,
+  "backtest_performed": false,
+  "limitations": [
+    "Stage16 source semantics remain under review; numerical checks are not semantic acceptance.",
+    "Latest bars include financial stocks; historical ST exclusion and missing-member coverage require audit.",
+    "Input verification is not full index integrity validation or a completed backtest."
+  ]
+}

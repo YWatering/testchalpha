@@ -1,0 +1,109 @@
+{
+  "format": "stage17-model-audit-v1",
+  "formal_backtest_performed": false,
+  "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+  "reconstructed_source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "status": "saved_artifacts_consistent_time_acceptance_pending",
+  "manifest_hash": "3aec0f76abd35da7f96a62a9027bcf521bbf480542d61294c1d5e6a7639b2ce7",
+  "training_source_hash": "173b465f311686a7cfba51e6057364c9ead10b2ca08dd9be8476476bc938d291",
+  "model_version": "cnn-stage11-v1",
+  "splits": {
+    "train": {
+      "sample_count": 96,
+      "symbol_count": 6,
+      "symbols": [
+        "000002",
+        "000333",
+        "300750",
+        "600519",
+        "688981",
+        "920885"
+      ],
+      "first_date": "2019-08-22",
+      "last_date": "2023-11-20"
+    },
+    "validation": {
+      "sample_count": 96,
+      "symbol_count": 6,
+      "symbols": [
+        "000002",
+        "000333",
+        "300750",
+        "600519",
+        "688981",
+        "920885"
+      ],
+      "first_date": "2023-11-21",
+      "last_date": "2025-04-22"
+    },
+    "test": {
+      "sample_count": 96,
+      "symbol_count": 6,
+      "symbols": [
+        "000002",
+        "000333",
+        "300750",
+        "600519",
+        "688981",
+        "920885"
+      ],
+      "first_date": "2025-04-23",
+      "last_date": "2026-09-17"
+    }
+  },
+  "saved_epochs": 3,
+  "training_config": {
+    "image_size": [
+      64,
+      64
+    ],
+    "embedding_dim": 128,
+    "batch_size": 8,
+    "epochs": 3,
+    "learning_rate": 0.001,
+    "temperature": 0.2,
+    "seed": 20261026,
+    "device": "auto"
+  },
+  "current_training_code": {
+    "gradient_split": "train_only",
+    "uses_validation_for_early_stopping": false,
+    "selection": "final_fixed_epoch_checkpoint",
+    "evidence_scope": "current_source_inspection_not_attested_historical_execution"
+  },
+  "old_evaluation": {
+    "query_count": 12,
+    "match_date_counts": {
+      "colproj": {
+        "matches": 60,
+        "same_or_later_date": 58,
+        "strictly_later_date": 46
+      },
+      "cnn": {
+        "matches": 60,
+        "same_or_later_date": 57,
+        "strictly_later_date": 43
+      }
+    },
+    "predictive_oos_evidence": false,
+    "reason": "same_or_future_candidates_and_no_label_availability_audit"
+  },
+  "formal_time_qualification_accepted": false,
+  "limitations": [
+    "Split construction required future-20 observations and used the full date universe for cutoffs.",
+    "Only train keys enter the current gradient loop; validation end date is not training end date.",
+    "Historical run commit, model selection timing and pre-study freeze are not attested.",
+    "The reused checkpoint was not retrained on the latest reconstructed-price source.",
+    "No new split validation or retraining was performed by this audit."
+  ],
+  "checkpoint_sha256": "759071bdb434b3b8142a72bf10a77086c3df94bb0364e7dfef495b65cdc8973d",
+  "artifact_sha256": {
+    "splits": "27ec75a795c26488b01642c26e4c20c054977a60f778511bec2b3ae34210d002",
+    "training": "6e7352e8dedad0fc017446ecced864bb5d8bb6d5ee43761531b3a51da09f14f0",
+    "evaluation": "355ea7be16f83f45126dbc4a4145a38405cc10287b18134ae9797c2c3f4a94f8"
+  },
+  "current_training_code_sha256": "5bf47ea0706247acf57a814f12ec283bf94738b3c76a78bb4c7152a9b3c0dc3d",
+  "verified_cnn_shard_checkpoint_count": 28,
+  "latest_index_checkpoint_matches": true,
+  "latest_source_equals_training_source": false
+}

@@ -7,6 +7,7 @@ import csv
 import json
 import math
 import sqlite3
+from bisect import bisect_right
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
@@ -335,9 +336,13 @@ def simulate_portfolio(
     costs: CostConfig,
     rebalance: bool = True,
     max_position_weight: float = 0.10,
+    max_total_weight: float | None = None,
+    open_only_execution: bool = False,
+    weekly_schedule: dict[date, tuple[date, date]] | None = None,
+    valuation_dates: dict[date, date] | None = None,
 ) -> dict[str, object]:
     if costs.lot_size <= 0 or any(
-        value < 0
+        not math.isfinite(value) or value < 0
         for value in (
             costs.commission_rate,
             costs.stamp_duty_rate,
@@ -348,16 +353,49 @@ def simulate_portfolio(
         raise ValueError("交易成本参数不能为负，lot_size 必须为正")
     if not 0 < max_position_weight <= 1:
         raise ValueError("max_position_weight 必须在 (0, 1] 区间")
+    if max_total_weight is not None and not 0 < max_total_weight <= 1:
+        raise ValueError("max_total_weight 必须在 (0, 1] 区间")
+    if not math.isfinite(initial_capital) or initial_capital <= 0:
+        raise ValueError("initial_capital 必须为正的有限数")
     sessions = set(market_dates)
+    history: dict[str, list[date]] = {}
+    for symbol, session in bars:
+        history.setdefault(symbol, []).append(session)
+    for dates in history.values():
+        dates.sort()
+
+    def mark_bar(symbol: str, session: date) -> RawBar | None:
+        dates = history.get(symbol, ())
+        position = bisect_right(dates, session) - 1
+        return bars[(symbol, dates[position])] if position >= 0 else None
+
+    def mark_open(symbol: str, session: date) -> float:
+        current = bars.get((symbol, session))
+        previous = mark_bar(symbol, session)
+        return current.open if current else previous.close if previous else 0.0
+
     holdings: dict[str, int] = {}
     cash = float(initial_capital)
     weekly: list[dict[str, object]] = []
     trades: list[Trade] = []
+    positions: list[dict[str, object]] = []
     previous_close_value = float(initial_capital)
     for signal_date in sorted(predictions):
         rows = predictions[signal_date]
-        entry_date = _single_date(rows, "entry_date")
-        exit_date = _single_date(rows, "exit_date")
+        if rows:
+            entry_date = _single_date(rows, "entry_date")
+            exit_date = _single_date(rows, "exit_date")
+            if weekly_schedule is not None and (entry_date, exit_date) != weekly_schedule[signal_date]:
+                raise ValueError("prediction dates disagree with the market schedule")
+        elif weekly_schedule is not None:
+            entry_date, exit_date = weekly_schedule[signal_date]
+        else:
+            raise ValueError("empty prediction week requires an explicit market schedule")
+        label_exit_date = exit_date
+        if valuation_dates is not None:
+            exit_date = valuation_dates[signal_date]
+            if not signal_date < entry_date <= exit_date:
+                raise ValueError("valuation must follow entry and signal")
         if entry_date not in sessions or exit_date not in sessions:
             continue
         entry_bars = {symbol: bars.get((symbol, entry_date)) for symbol in set(holdings) | {str(row["symbol"]) for row in rows}}
@@ -373,16 +411,19 @@ def simulate_portfolio(
         ]
         selected_symbols = tuple(sorted({str(row["symbol"]) for row in selected}))
         pre_trade_equity = cash + sum(
-            quantity * _mark_price_at_open(symbol, entry_date, bars)
+            quantity * mark_open(symbol, entry_date)
             for symbol, quantity in holdings.items()
-            if _mark_bar(symbol, entry_date, bars) is not None
+            if mark_bar(symbol, entry_date) is not None
         )
+        pre_trade_quantities = dict(holdings)
+        target_weight = 0.0
         unavailable_entries: list[tuple[str, str]] = []
         if weekly and not rebalance:
             desired = dict(holdings)
         else:
             target_weight = (
-                min(1.0 / len(selected_symbols), max_position_weight)
+                min((max_total_weight if max_total_weight is not None else 1.0)
+                    / len(selected_symbols), max_position_weight)
                 if selected_symbols
                 else 0.0
             )
@@ -434,7 +475,8 @@ def simulate_portfolio(
                 blocked += 1
                 period_trades.append(_blocked_trade(signal_date, entry_date, symbol, "sell", quantity, "missing_entry_bar"))
                 continue
-            if _is_limit_down(bar, boards.get(symbol, "")):
+            if (_opening_at_limit(bar, boards.get(symbol, ""), -1)
+                    if open_only_execution else _is_limit_down(bar, boards.get(symbol, ""))):
                 blocked += 1
                 period_trades.append(_blocked_trade(signal_date, entry_date, symbol, "sell", quantity, "opening_limit_down"))
                 continue
@@ -451,10 +493,26 @@ def simulate_portfolio(
                 blocked += 1
                 period_trades.append(_blocked_trade(signal_date, entry_date, symbol, "buy", quantity, "missing_entry_bar"))
                 continue
-            if _is_limit_up(bar, boards.get(symbol, "")):
+            if (_opening_at_limit(bar, boards.get(symbol, ""), 1)
+                    if open_only_execution else _is_limit_up(bar, boards.get(symbol, ""))):
                 blocked += 1
                 period_trades.append(_blocked_trade(signal_date, entry_date, symbol, "buy", quantity, "opening_limit_up"))
                 continue
+            if max_total_weight is not None:
+                # Unsold positions consume exposure even when cash is still available.
+                exposure = sum(qty * mark_open(sym, entry_date)
+                               for sym, qty in holdings.items())
+                remaining = max(0.0, pre_trade_equity * max_total_weight - exposure)
+                cap_quantity = _floor_lot(remaining / bar.open, costs.lot_size)
+                if cap_quantity < quantity:
+                    blocked += 1
+                    period_trades.append(_blocked_trade(
+                        signal_date, entry_date, symbol, "buy", quantity - cap_quantity,
+                        "total_weight_budget",
+                    ))
+                    quantity = cap_quantity
+                if quantity <= 0:
+                    continue
             quantity = _affordable_buy_quantity(quantity, bar.open * (1 + costs.slippage_rate), cash, costs)
             if quantity <= 0:
                 blocked += 1
@@ -464,7 +522,7 @@ def simulate_portfolio(
             holdings[symbol] = current + quantity
             period_trades.append(trade)
         trades.extend(period_trades)
-        exit_bars = {symbol: _mark_bar(symbol, exit_date, bars) for symbol in holdings}
+        exit_bars = {symbol: mark_bar(symbol, exit_date) for symbol in holdings}
         end_value = cash + sum(
             quantity * exit_bars[symbol].close
             for symbol, quantity in holdings.items()
@@ -472,11 +530,29 @@ def simulate_portfolio(
         )
         if end_value <= 0:
             raise ValueError("组合期末权益必须大于0")
+        post_open_exposure = sum(qty * mark_open(sym, entry_date)
+                                 for sym, qty in holdings.items())
+        post_open_equity = cash + post_open_exposure
+        for symbol in sorted(set(pre_trade_quantities) | set(desired) | set(selected_symbols)):
+            open_price = mark_open(symbol, entry_date)
+            end_bar = exit_bars.get(symbol)
+            end_notional = holdings.get(symbol, 0) * end_bar.close if end_bar else 0.0
+            positions.append({
+                "signal_date": signal_date.isoformat(), "symbol": symbol,
+                "pre_trade_quantity": pre_trade_quantities.get(symbol, 0),
+                "target_quantity": desired.get(symbol, 0),
+                "post_trade_quantity": holdings.get(symbol, 0),
+                "pre_trade_weight": pre_trade_quantities.get(symbol, 0) * open_price / pre_trade_equity,
+                "target_weight": target_weight if symbol in selected_symbols else 0.0,
+                "post_trade_weight": holdings.get(symbol, 0) * open_price / post_open_equity,
+                "end_weight": end_notional / end_value,
+            })
         weekly.append(
             {
                 "signal_date": signal_date.isoformat(),
                 "entry_date": entry_date.isoformat(),
                 "exit_date": exit_date.isoformat(),
+                "label_exit_date": label_exit_date.isoformat(),
                 "candidate_count": len(rows),
                 "selected_count": len(selected_symbols),
                 "executed_trade_count": sum(item.quantity > 0 and item.price is not None for item in period_trades),
@@ -485,6 +561,14 @@ def simulate_portfolio(
                 "end_value": end_value,
                 "net_return": end_value / previous_close_value - 1,
                 "cash_end": cash,
+                "pre_trade_equity": pre_trade_equity,
+                "target_total_weight": len(selected_symbols) * target_weight,
+                "post_trade_total_weight": post_open_exposure / post_open_equity,
+                "post_trade_exposure_on_pre_equity": post_open_exposure / pre_trade_equity,
+                "end_total_weight": 1 - cash / end_value,
+                "max_end_position_weight": max(
+                    (qty * exit_bars[sym].close / end_value
+                     for sym, qty in holdings.items() if exit_bars.get(sym)), default=0.0),
                 "holding_count": sum(quantity > 0 for quantity in holdings.values()),
                 "turnover": sum(item.notional for item in period_trades if item.price is not None) / pre_trade_equity,
                 "transaction_cost": sum(item.commission + item.stamp_duty + item.slippage for item in period_trades),
@@ -495,6 +579,7 @@ def simulate_portfolio(
     return {
         "weekly": weekly,
         "trades": trades,
+        "positions": positions,
         "metrics": metrics,
         "parameters": {
             "threshold": threshold,
@@ -503,6 +588,8 @@ def simulate_portfolio(
             "costs": asdict(costs),
             "rebalance": rebalance,
             "max_position_weight": max_position_weight,
+            "max_total_weight": max_total_weight,
+            "open_only_execution": open_only_execution,
         },
     }
 
@@ -794,6 +881,14 @@ def _blocked_trade(signal_date: date, entry_date: date, symbol: str, action: str
 def _limit_price(pre_close: float, ratio: float, direction: int) -> float:
     value = Decimal(str(pre_close)) * (Decimal("1") + Decimal(str(ratio)) * direction)
     return float(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def _opening_at_limit(bar: RawBar, board: str, direction: int) -> bool:
+    """Conservative open-time proxy; never consult the later daily high/low/close."""
+    if bar.pre_close is None or not board:
+        return False
+    limit = _limit_price(bar.pre_close, _limit_ratio(board), direction)
+    return (bar.open >= limit - 0.005 if direction > 0 else bar.open <= limit + 0.005)
 
 
 def _is_limit_up(bar: RawBar, board: str) -> bool:

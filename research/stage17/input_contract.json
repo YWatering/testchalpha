@@ -1,0 +1,26 @@
+{
+  "format": "stage17-input-contract-v1",
+  "database": "tmp/stage16_candidate.sqlite3",
+  "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+  "reconstructed_source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "price_basis": "return_reconstructed_v1",
+  "expected_rows": 9454621,
+  "expected_symbols": 5561,
+  "data_start_date": "2018-01-02",
+  "data_end_date": "2026-11-27",
+  "index_manifests": {
+    "colproj": "data/processed/stage16_colproj.json",
+    "cnn": "data/processed/stage16_cnn.json"
+  },
+  "expected_batches_per_model": 28,
+  "expected_samples_per_model": 7183147,
+  "execution_price_basis": "raw_open_and_raw_close",
+  "old_database_fallback_allowed": false,
+  "membership_status": "pending_historical_sources",
+  "research_period_status": "pending_membership_and_model_time_audit",
+  "limitations": [
+    "Stage16 source semantics remain under review; numerical checks are not semantic acceptance.",
+    "Latest bars include financial stocks; historical ST exclusion and missing-member coverage require audit.",
+    "Input verification is not full index integrity validation or a completed backtest."
+  ]
+}

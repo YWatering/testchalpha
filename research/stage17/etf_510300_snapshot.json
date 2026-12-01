@@ -1,0 +1,15 @@
+{
+  "schema_version": "stage15-etf-snapshot-v1",
+  "symbol": "510300",
+  "name": "沪深300ETF",
+  "provider": "akshare",
+  "provider_version": "1.19.1",
+  "endpoint": "fund_etf_hist_sina",
+  "adjust": "raw",
+  "requested_start": "2023-12-29",
+  "requested_end": "2026-11-27",
+  "actual_start": "2023-12-29",
+  "actual_end": "2026-11-27",
+  "row_count": 704,
+  "sha256": "8254076bd08e998c8219b8305df47429be50731f183c74ccb3c5296b43491a63"
+}

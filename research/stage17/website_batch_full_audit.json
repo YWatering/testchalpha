@@ -1,0 +1,123 @@
+{
+  "format": "stage17-website-batch-audit-v1",
+  "status": "preview_only",
+  "selection": {
+    "start": "2024-01-05",
+    "end": "2026-11-27"
+  },
+  "identity": {
+    "format": "stage17-preview-batch-v1",
+    "research": {
+      "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+      "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+      "membership_sha256": "5e6e3ae9e73c59f4ea6f595083b84b0fd13eaa4a824fbd80761dbbfda7f2d2d5",
+      "prediction_label": "next_open_to_fifth_session_close",
+      "retrieval_engine": "stage17-weekly-exact-preview-v1",
+      "historical_pool_accepted": false,
+      "formal_backtest_allowed": false
+    },
+    "index_version": "composite-e5681456cbb0f6e4",
+    "parameters": {
+      "model": "colproj",
+      "month_weight": 1,
+      "week_weight": 1,
+      "top_k": 20,
+      "embargo_trading_days": 3,
+      "retrieval_engine": "stage17-weekly-exact-preview-v1",
+      "day_weight": 1,
+      "prediction_label": "next_open_to_fifth_session_close",
+      "similarity_temperature": 0.25
+    }
+  },
+  "target_stock_weeks": 45000,
+  "recorded_stock_weeks": 45000,
+  "remaining_stock_weeks": 0,
+  "status_counts": {
+    "preview_ok": 44531,
+    "query_unavailable": 469
+  },
+  "already_recorded_stock_weeks": 22200,
+  "newly_recorded_stock_weeks": 22800,
+  "elapsed_seconds": 3197.047,
+  "parity_samples": [
+    {
+      "date": "2024-01-05",
+      "symbol": "000001",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "650d25860a0c72308a77e20724a73697d9bc558ae4cc912ae78ad7d7ab66ada3"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000002",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "858b01dfd3674490f913f410b14cfe9329b07df2779da99419e2192233c77ad4"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000063",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "bc3c1b3878041e3da457eb85af9fb433ca301e67fd3434f132545cd83fb3e4e3"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000069",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "9ad8de561985d1bf98084f333cef15ea16c74c2e52c113adbdb62e6425e30f0e"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000100",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "073eba2a0384f1fb18902f28fd4827fe27e75fb8b39c71c34dc379e450c512da"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000157",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "0badb8a66c6ae5cf142b2d21a81438e21833a61f5e7601f3735e7d1a71870ca3"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000166",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "3d32ff8bc642c2c5a747c013964438bc2c1a911449892ec17c517cd95227e7ab"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000301",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "58b582df0c1ddb724f352769ea401ff3ccb4f0902e3580bb4687199b94812b13"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000333",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "3ce5f885cb3bee90fc51816eff7a7b82e47deadd20643471eab28880e4bdb9b9"
+    },
+    {
+      "date": "2024-01-05",
+      "symbol": "000338",
+      "identical": true,
+      "website_cache_hit": 1,
+      "match_trace_sha256": "beb55f60e5ec2b91d3d219ebbeb36c4e2211aa65c350ae05a8422c7f34022ab6"
+    }
+  ],
+  "parity_scope": "website_cache_roundtrip_and_synthetic_cold_scan_tests",
+  "formal_backtest_performed": false,
+  "strategy_returns_generated": false,
+  "local_journal": "data/processed/stage17/colproj-preview-batch.sqlite3",
+  "warnings": [
+    "候选历史成份池尚未独立验收，仅供联调预览，不是正式回测。",
+    "本轮研究仅使用ColProj，CNN对照暂缓。",
+    "ST筛选、公司行为及总回报口径仍有未决限制。"
+  ]
+}

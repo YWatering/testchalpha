@@ -1,0 +1,34 @@
+{
+  "format": "stage17-colproj-only-browser-smoke-v1",
+  "status": "bounded_colproj_preview_passed_not_formal_acceptance",
+  "base_url": "http://127.0.0.1:8017",
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "query": {"symbol": "000166", "signal_date": "2026-11-27", "model": "colproj", "top_k": 20},
+  "checks": {
+    "ordinary_cnn_to_research_forces_colproj": true,
+    "research_cnn_option_hidden_and_disabled": true,
+    "ordinary_cnn_option_restored": true,
+    "research_cnn_api_http_status": 409,
+    "colproj_query_http_status": 200,
+    "match_count": 20,
+    "active_models": ["colproj"],
+    "entry_qualification": "pending_market_calendar",
+    "eligible_for_entry": null,
+    "unknown_calendar_not_mislabeled_known_removal": true,
+    "query_chart_count": 3,
+    "query_chart_dimensions": [64, 64],
+    "all_query_images_loaded": true,
+    "research_headers": ["排名", "样本", "距离", "交易 5D"],
+    "javascript_page_errors": [],
+    "desktop": {"width": 1440, "height": 1000, "scroll_width": 1440},
+    "mobile": {"width": 390, "height": 844, "scroll_width": 390}
+  },
+  "local_screenshots": ["tmp/stage17_colproj_only_desktop.png", "tmp/stage17_colproj_only_mobile.png"],
+  "screenshots_are_local_only": true,
+  "historical_pool_accepted": false,
+  "formal_backtest_performed": false,
+  "limitations": [
+    "Single real-data stock/date UI smoke check, not full research prediction acceptance.",
+    "CNN retained for ordinary retrieval only; no CNN research inference requested in this check."
+  ]
+}

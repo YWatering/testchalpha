@@ -1,0 +1,654 @@
+{
+  "format": "stage17-official-membership-evidence-v1",
+  "status": "source_evidence_collected_membership_not_verified",
+  "requested_start": "2023-11-24",
+  "all_topics": true,
+  "catalog_boundary_reached": true,
+  "catalog_rows": 400,
+  "catalog_oldest": "2023-10-27",
+  "catalog_latest": "2026-11-30",
+  "catalog_evidence": [
+    {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementByVonew",
+      "method": "POST",
+      "payload": {
+        "lang": "cn",
+        "page": {
+          "key": "",
+          "page": 1,
+          "rows": 200,
+          "desc": "",
+          "sortBy": ""
+        },
+        "classList": [
+          "index"
+        ],
+        "indexList": [],
+        "relatedTopics": [],
+        "typeList": [
+          "announcement"
+        ]
+      },
+      "sha256": "8732d43dcf647e02442989f7fb311b3361a41d76777ae52f78d1f4da64e4f11f",
+      "bytes": 47675,
+      "local_file": "data/raw/stage17/csindex/catalog-all-1.json"
+    },
+    {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementByVonew",
+      "method": "POST",
+      "payload": {
+        "lang": "cn",
+        "page": {
+          "key": "",
+          "page": 2,
+          "rows": 200,
+          "desc": "",
+          "sortBy": ""
+        },
+        "classList": [
+          "index"
+        ],
+        "indexList": [],
+        "relatedTopics": [],
+        "typeList": [
+          "announcement"
+        ]
+      },
+      "sha256": "4fbe8b28433d1bc7f531fcf80f08a9fddefc63536580163b8f4e49ac43bd0881",
+      "bytes": 47281,
+      "local_file": "data/raw/stage17/csindex/catalog-all-2.json"
+    }
+  ],
+  "candidate_announcement_count": 13,
+  "details": [
+    {
+      "id": 3006324,
+      "title": "关于沪深300、中证500、中证1000、中证A500等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006324",
+        "method": "GET",
+        "payload": null,
+        "sha256": "04f294341bf984f011fc12238a1291bd8cd4a7e8306f79e9b23fa7f385f9ca6a",
+        "bytes": 2669,
+        "local_file": "data/raw/stage17/csindex/detail-3006324.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深300、中证500、中证1000、中证A50、中证A100、中证A500等指数样本，于2026年12月11日收市后生效。其中沪深300指数更换30只样本，中证500指数更换50只样本，中证1000指数更换100只样本，中证A50指数更换5只样本，中证A100指数更换12只样本，中证A500指数更换40只样本。上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息，对于本次定期调整的其他指数，投资者后续可直接通过中证指数有限公司官网（www.csindex.com.cn）右上角搜索栏检索指数代码进入各指数页面，并在右侧相关资料中查阅“拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 2026年11月27日",
+      "effective_after_close": "2026-12-11",
+      "contingent_effective_date": false,
+      "publish_date": "2026-11-27",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20261127153013-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "0f44cd518c10ee286980d10859736c37f53f5319aa6c6928b9e72653ff9fa986",
+          "bytes": 165914,
+          "local_file": "data/raw/stage17/csindex/attachment-3006324-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 3006227,
+      "title": "关于沪深300等指数样本临时调整的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006227",
+        "method": "GET",
+        "payload": null,
+        "sha256": "def41ba6a5f2c68ad4c1ca7e1dfa8284c56a41b9bde41a9d76872d23b99165b8",
+        "bytes": 1535,
+        "local_file": "data/raw/stage17/csindex/detail-3006227.json"
+      },
+      "text": "针对中金公司（601995）换股吸收合并东兴证券（601198）、信达证券（601059）事项，根据指数编制规则，中证指数有限公司决定自东兴证券、信达证券退市日起，对沪深300等指数进行样本调整，调整名单见附件。 附件：指数样本调整名单 中证指数有限公司 2026年9月9日",
+      "effective_after_close": null,
+      "contingent_effective_date": true,
+      "publish_date": "2026-09-09",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20261013171630-附件：指数样本调整名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "213f7d73d5715f584c0ba4b930b578d5b6303ad535afd913e66c7459a95a8383",
+          "bytes": 18616,
+          "local_file": "data/raw/stage17/csindex/attachment-3006227-0.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 3006137,
+      "title": "关于沪深300、中证500、中证1000、中证A500等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006137",
+        "method": "GET",
+        "payload": null,
+        "sha256": "e878da9770dd4b9697c019d46816ff6a110386ae2a65eac80294497b64737fe2",
+        "bytes": 2300,
+        "local_file": "data/raw/stage17/csindex/detail-3006137.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深300、中证500、中证1000、中证A50、中证A100、中证A500等指数样本，于2026年6月12日收市后生效。其中沪深300指数更换19只样本，中证500指数更换50只样本，中证1000指数更换100只样本，中证A50指数更换5只样本，中证A100指数更换9只样本，中证A500指数更换34只样本。上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息，对于本次定期调整的其他指数，投资者后续可直接通过中证指数有限公司官网（www.csindex.com.cn）右上角搜索栏检索指数 代码进入各指数页面，并在右侧相关资料中查阅“拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 2026年5月29日",
+      "effective_after_close": "2026-06-12",
+      "contingent_effective_date": false,
+      "publish_date": "2026-05-29",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20260529155822-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "63301b60a2a2040c4bdd97c7db5021afc8425e1f0473b96dc0b472a39ba25d32",
+          "bytes": 149582,
+          "local_file": "data/raw/stage17/csindex/attachment-3006137-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 3006000,
+      "title": "关于沪深300、中证500、中证1000、中证A500等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006000",
+        "method": "GET",
+        "payload": null,
+        "sha256": "3e062839d32df77d94a135db0c9bd7eeae33e68998f1418163452b2e320ef9e5",
+        "bytes": 4051,
+        "local_file": "data/raw/stage17/csindex/detail-3006000.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深 300 、中证 500 、 中证 1 000 、 中证 A50 、中证 A100 、中证 A500 等指数样本，于 202 5 年 12 月 12 日收市后生效。其中沪深 300 指数更换 11 只样本，中证 500 指数更换 50 只样本，中证 1 000 指数更换 100 只样本 ， 中证 A50 指数更换 4 只样本，中证 A100 指数更换 6 只样本，中证 A500 指数更换 20 只样本 。 上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息， 对于本次定期调整的其他指数， 投资者后续可直接通过中证指数有限公司官网（ www.csindex.com.cn ）右上角搜索栏检索指数代码进入各指数页面，并在右侧相关资料中查阅 “拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 20 2 5 年 11 月 28 日",
+      "effective_after_close": "2025-12-12",
+      "contingent_effective_date": false,
+      "publish_date": "2025-11-28",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20251128165753-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e8d0279d40e5e351d16a5e95a7cd177651d7704fe588c318e1af4bd5ac87e268",
+          "bytes": 149868,
+          "local_file": "data/raw/stage17/csindex/attachment-3006000-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 1006022,
+      "title": "关于调整沪深300等指数样本的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=1006022",
+        "method": "GET",
+        "payload": null,
+        "sha256": "78d22f3e382ef4830921a3c6e1156f03c50a714a62794041fd3e625e690d4803",
+        "bytes": 1706,
+        "local_file": "data/raw/stage17/csindex/detail-1006022.json"
+      },
+      "text": "针对中国船舶（600150）换股吸收合并中国重工（601989）事项，根据指数编制规则，中证指数有限公司决定自中国重工退市日起，对沪深300等指数进行样本调整，调整名单见附件。 附件： 指数样本调整名单 中证指数有限公司 2025年7月25日",
+      "effective_after_close": null,
+      "contingent_effective_date": true,
+      "publish_date": "2025-07-25",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250722164043-指数样本调整名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "03219d87e44f9c9e7038e4741d4c22341c7037db70a9d51913e5f9f74dc9a9a5",
+          "bytes": 18734,
+          "local_file": "data/raw/stage17/csindex/attachment-1006022-0.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 15690,
+      "title": "关于沪深300、中证500、中证1000、中证A500等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15690",
+        "method": "GET",
+        "payload": null,
+        "sha256": "87daf25769775ba311954cfd26a9a6fa53f4a01394714a8a66f2b65bc1a6ddcd",
+        "bytes": 2684,
+        "local_file": "data/raw/stage17/csindex/detail-15690.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深300、中证500、中证1000、中证A50、中证A100、中证A500等指数样本，于2025年6月13日收市后生效。其中沪深300指数更换7只样本，中证500指数更换50只样本，中证1000指数更换100只样本，中证A50指数更换4只样本，中证A100指数更换5只样本，中证A500指数更换21只样本。上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息，对于本次定期调整的其他指数，投资者后续可直接通过中证指数有限公司官网（www.csindex.com.cn）右上角搜索栏检索指数代码进入各指数页面，并在右侧相关资料中查阅“拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 2025年5月30日",
+      "effective_after_close": "2025-06-13",
+      "contingent_effective_date": false,
+      "publish_date": "2025-05-30",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250530154409-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "6a114671b42b99264afb5e6d476bbc1bc58249da5424f7cd3882689011b642b8",
+          "bytes": 150026,
+          "local_file": "data/raw/stage17/csindex/attachment-15690-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15546,
+      "title": "关于调整沪深300等指数样本的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15546",
+        "method": "GET",
+        "payload": null,
+        "sha256": "292034c49fde3de7806e956345014a0027b642f9756c49362da1c995cd0b1b92",
+        "bytes": 1701,
+        "local_file": "data/raw/stage17/csindex/detail-15546.json"
+      },
+      "text": "针对国泰君安（证券代码：601211，2611.HK）换股吸收合并海通证券（证券代码：600837，6837.HK）事项，根据指数编制规则，中证指数有限公司决定自海通证券退市日起，对沪深300等指数进行样本调整，调整名单见附件。 附件： 指数样本调整名单 中证指数有限公司 2025年2月6日",
+      "effective_after_close": null,
+      "contingent_effective_date": true,
+      "publish_date": "2025-02-06",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250206175421-指数样本调整名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e7b797f2b203dc8d9bdc93605b4b5def237785980230b0dc3895cb1abf3bb3c1",
+          "bytes": 17548,
+          "local_file": "data/raw/stage17/csindex/attachment-15546-0.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 15516,
+      "title": "关于发布沪深300债券指数系列等11条指数的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15516",
+        "method": "GET",
+        "payload": null,
+        "sha256": "ecf746bad3a57c47423c807db2ff8d6a3f40f41912854438d5a02ffe83a4cdac",
+        "bytes": 4074,
+        "local_file": "data/raw/stage17/csindex/detail-15516.json"
+      },
+      "text": "中证指数有限公司将于2025年1月16日正式发布沪深300债券指数系列、中证地方政府债指数、中证地方政府一般债指数和中证地方政府专项债指数，为市场提供多样化业绩基准与投资标的。 沪深300债券指数系列从交易所或银行间市场上市的债券中，选取沪深300指数样本证券发行人及其子公司所发行的对应期限及信用等级的债券作为指数样本，以反映沪深300指数样本证券发行人及其子公司所发行的对应期限及信用等级债券的整体表现。 中证地方政府债指数、中证地方政府一般债指数和中证地方政府专项债指数分别从交易所或银行间市场上市的债券中，选取地方政府债、地方政府一般债和地方政府专项债作为指数样本，以反映不同类型地方政府债的整体表现。 编制方案见中证指数有限公司网站(www.csindex.com.cn)。 中证指数有限公司 2025年1月15日 沪深300债券指数系列编制方案 中证地方政府债指数系列编制方案 沪深300债券指数系列样本名单 中证地方政府债指数系列样本名单",
+      "effective_after_close": null,
+      "contingent_effective_date": false,
+      "publish_date": "2025-01-15",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250115144442-沪深300债券指数系列编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "210d80c874faf2fda924c9937d82b75fd3f6a6f80f7cbf15fe58a5623c76474b",
+          "bytes": 395828,
+          "local_file": "data/raw/stage17/csindex/attachment-15516-0.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250115144446-中证地方政府债指数系列编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "90ae9c30b6940d71bff5edc3feadfcca75404ab40b264e3fd15216001dbfdbea",
+          "bytes": 433309,
+          "local_file": "data/raw/stage17/csindex/attachment-15516-1.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250115144451-沪深300债券指数系列样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "4ca785c67dbd1e95b005de0966731940c49c3963aaafab17035215ac80684c7a",
+          "bytes": 271310,
+          "local_file": "data/raw/stage17/csindex/attachment-15516-2.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250115144454-中证地方政府债指数系列样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "141710c1d57025f03f32ef752eca9efbd32c8f8b4b9c585a1cbbcec6ed408250",
+          "bytes": 1458397,
+          "local_file": "data/raw/stage17/csindex/attachment-15516-3.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 15504,
+      "title": "关于修订沪深300相对价值指数等8条指数的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15504",
+        "method": "GET",
+        "payload": null,
+        "sha256": "8d228667a3258c305215c60f61d08d67bec766f6035bc03d4c162fd59e8b392b",
+        "bytes": 11930,
+        "local_file": "data/raw/stage17/csindex/detail-15504.json"
+      },
+      "text": "为进一步提升指数可投资性，中证指数有限公司决定修订沪深300相对价值指数、沪深300相对成长指数、中证500相对价值指数、中证500相对成长指数、中证800相对价值指数、中证800相对成长指数、中证500成长指数和中证800成长指数的编制方案，此次修订内容包括： 沪深300相对价值指数、沪深300相对成长指数、中证500相对价值指数、中证500相对成长指数、中证800相对价值指数和中证800相对成长指数修订内容为：（1）选样方法修订为：根据相应样本空间内证券的价值指标和成长指标计算综合价值（或成长）概率，选取综合价值（或成长）概率为正的证券作为相应指数样本；（2）加权方式修订为：综合价值（或成长）概率调整后的自由流通市值加权，且单个样本权重不超过15%，前五大样本权重合计不超过60%。 中证500成长指数修订内容为：（1）选样方法修订为：根据营业收入平均增长率、净利润平均增长率和季度ROE同比三个指标计算成长因子得分，并选取成长因子得分最高的100只证券作为指数样本；（2）加权方式修订为：成长因子得分调整后的自由流通市值加权，单个样本权重不超过10%，单个一级行业权重不超过30%；（3）缓冲区和调样比例修订为：每次样本调整比例一般不超过40%，价值因子得分排名在60名之前的新样本优先进入，排名在140名之前的老样本优先保留。 中证800成长指数修订内容为：（1）选样方法修订为：根据营业收入平均增长率、净利润平均增长率和季度ROE同比三个指标计算成长因子得分，并选取成长因子得分最高的150只证券作为指数样本；（2）加权方式修订为：成长因子得分调整后的自由流通市值加权，单个样本权重不超过10%，单个一级行业权重不超过30%；（3）缓冲区和调样比例修订为：每次样本调整比例一般不超过40%，成长因子得分排名在90名之前的新样本优先进入，排名在210名之前的老样本优先保留。 上述指数的修订将于2025年1月6日实施。修订后的编制方案见中证指数有限公司网站(www.csindex.com.cn)。 中证指数有限公司 2025年1月2日 沪深300相对价值指数编制方案 沪深300相对成长指数编制方案 中证500相对价值指数编制方案 中证500相对成长指数编制方案 中证800相对价值指数编制方案 中证800相对成长指数编制方案 中证500成长指数编制方案 中证800成长指数编制方案 沪深300相对价值指数样本名单 沪深300相对成长指数样本名单 中证500相对价值指数样本名单 中证500相对成长指数样本名单 中证800相对价值指数样本名单 中证800相对成长指数样本名单 中证500成长指数样本名单 中证800成长指数样本名单",
+      "effective_after_close": null,
+      "contingent_effective_date": false,
+      "publish_date": "2025-01-02",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191826-沪深300相对价值指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "22f68b1c1fa3059b2db77c7976f292cf8b5552fcf2ae178e1fca5a98995db320",
+          "bytes": 1163265,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-0.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191832-沪深300相对成长指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "df34605cf73bac91389993160aaf4c40a88125d21b61deac101f0d19d859a177",
+          "bytes": 1164407,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-1.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191901-中证500相对价值指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "0b7c54eefc2a49704eb521ca6974485b27a563bdcc3fba502b2cbde6870a0c10",
+          "bytes": 1163228,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-2.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191923-中证500相对成长指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "edec7e3a26be87e2c8f13724f4144f4480a49eef834d6148ba3d29d97d241ad5",
+          "bytes": 1164454,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-3.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191933-中证800相对价值指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "af77fd5b982c22ca164cfd0e9b30d60d50b74be0edd13ae6f4d908d141e07055",
+          "bytes": 1163739,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-4.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191940-中证800相对成长指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "b3495df75f85a1991ac8ea936b5ce5d999586321dd2bbee0896c100e0bc7b146",
+          "bytes": 1164942,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-5.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191947-中证500成长指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "55799f2680e08406b447f0ab6ebb5bd52ae35535efb1d245349675dc039a19b7",
+          "bytes": 1134922,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-6.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102191952-中证800成长指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "a809c5eaba1e85af8bd9f425dc0c3b94e123b3ff6a31c64d4c8d7edd595adc69",
+          "bytes": 1135802,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-7.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192008-沪深300相对价值指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e3e6b232b9e2f83baad69ab39efa827f131d1a86d4ba8f8a1d9cf0d0a75a0029",
+          "bytes": 31472,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-8.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192014-沪深300相对成长指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "6f68c11543faaea11406f830602478faae499e4b0ae33d6628dfa9cd22759674",
+          "bytes": 31033,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-9.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192020-中证500相对价值指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "938065e148df3034ea85a4866801e5b090eb1b9ea9da6bd763b263165223a4be",
+          "bytes": 41418,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-10.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192028-中证500相对成长指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "bdf37c6cfa2d140d99e1a18ed99568f11c56f066405c98d4874b37aeb2fab2b8",
+          "bytes": 39065,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-11.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192033-中证800相对价值指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "4e2a9c0c23cded899ace666c45ad2b46ddef2a34077f8f5b8f50a9db6c3f0559",
+          "bytes": 53808,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-12.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192037-中证800相对成长指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "ab5c61e5775f88accffcd443dab087f7a071d73afc72a44fb730d8267d6f160d",
+          "bytes": 54424,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-13.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192042-中证500成长指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "78247f7e2e5a47ed011bf1390566b075d3a2d2c908e6638b68c7780334d193aa",
+          "bytes": 26805,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-14.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250102192046-中证800成长指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "d59b5749273b7dc4608c0d27c835eeedafc9dca532aeb7cc1793b4069ed7ce4a",
+          "bytes": 32705,
+          "local_file": "data/raw/stage17/csindex/attachment-15504-15.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 15471,
+      "title": "关于沪深300、中证500、中证1000、中证A500等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15471",
+        "method": "GET",
+        "payload": null,
+        "sha256": "a7eb16b12bac34b883510dd82c221ec4df2c348420dca8a25886edfa4002e90d",
+        "bytes": 2692,
+        "local_file": "data/raw/stage17/csindex/detail-15471.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深300、中证500、中证1000、中证A50、中证A100、中证A500等指数样本，于2024年12月13日收市后生效。其中沪深300指数更换16只样本，中证500指数更换50只样本，中证1000指数更换100只样本，中证A50指数更换7只样本，中证A100指数更换9只样本，中证A500指数更换21只样本。上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息，对于本次定期调整的其他指数，投资者后续可直接通过中证指数有限公司官网（www.csindex.com.cn）右上角搜索栏检索指数代码进入各指数页面，并在右侧相关资料中查阅“拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 2024年11月29日",
+      "effective_after_close": "2024-12-13",
+      "contingent_effective_date": false,
+      "publish_date": "2024-11-29",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241129172348-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e40f15343f472f08a6cb296d7c7bae02fdca90761ec5d19aaf768fe9b09d1e81",
+          "bytes": 170841,
+          "local_file": "data/raw/stage17/csindex/attachment-15471-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15440,
+      "title": "关于发布沪深300自由现金流指数等3条指数的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15440",
+        "method": "GET",
+        "payload": null,
+        "sha256": "b206ee590988cdfe2fb40ee0c2637cec9995d480d6d6e7df336f7c62c80f2de4",
+        "bytes": 4913,
+        "local_file": "data/raw/stage17/csindex/detail-15440.json"
+      },
+      "text": "中证指数有限公司将于2024年11月12日正式发布沪深300自由现金流指数、中证500自由现金流指数和中证1000自由现金流指数，为市场提供更多投资标的。 本次发布的3条自由现金流指数分别从沪深300、中证500和中证1000指数样本中选取自由现金流率较高的上市公司证券作为指数样本，反映相应指数样本中现金流创造能力较强的上市公司证券的整体表现。其中，沪深300自由现金流指数和中证500自由现金流指数样本数量为50只，中证1000自由现金流指数样本数量为100只。 编制方案见中证指数有限公司网站( www.csindex.com.cn )。 中证指数有限公司 2024年11月11日 沪深300自由现金流指数编制方案 中证500自由现金流指数编制方案 中证1000自由现金流指数编制方案 沪深300自由现金流指数样本名单 中证500自由现金流指数样本名单 中证1000自由现金流指数样本名单",
+      "effective_after_close": null,
+      "contingent_effective_date": false,
+      "publish_date": "2024-11-11",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241111161731-沪深300自由现金流指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "deb683a5d20c32e61c47c23d85abcd329eab2e2b7e9f3b4033ca2629c810e2e5",
+          "bytes": 1131084,
+          "local_file": "data/raw/stage17/csindex/attachment-15440-0.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241111161741-中证1000自由现金流指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "95eebadaacb2810f0bc5d3526b9b86e2d33633a36042dce7243e1e184ca179d6",
+          "bytes": 1130869,
+          "local_file": "data/raw/stage17/csindex/attachment-15440-1.pdf"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241111161747-沪深300自由现金流指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "8e032466b4520c87e87b48f82dab0a55bccb238350cb4aa47888cfbcacfb878a",
+          "bytes": 14537,
+          "local_file": "data/raw/stage17/csindex/attachment-15440-2.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241111161751-中证500自由现金流指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "d36447859424a37ef49182bd310b2057966d71f600f9cf2c052069e06a8e19f7",
+          "bytes": 14495,
+          "local_file": "data/raw/stage17/csindex/attachment-15440-3.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241111161754-中证1000自由现金流指数样本名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "4901052d7cb4741f76eee4a4403cede6939caee1a8cc99875680eae46dd96f43",
+          "bytes": 16744,
+          "local_file": "data/raw/stage17/csindex/attachment-15440-4.xlsx"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250219150116-中证500自由现金流指数编制方案.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "3cee2e6ad39ba11f4c334988e056204330f95f8aa88b19e04287cd9a643491fd",
+          "bytes": 132577,
+          "local_file": "data/raw/stage17/csindex/attachment-15440-5.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15267,
+      "title": "关于沪深300、中证500、中证1000等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15267",
+        "method": "GET",
+        "payload": null,
+        "sha256": "4ed0f6f6e62304b1a9934f1ce92ef89f9ab8e66598ee7311462c0b3b27413ea2",
+        "bytes": 2553,
+        "local_file": "data/raw/stage17/csindex/detail-15267.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深300、中证500、中证1000等指数样本，于2024年6月14日收市后生效。其中沪深300指数更换12只样本，中证500指数更换50只样本，中证1000指数更换100只样本。上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息，对于本次定期调整的其他指数，投资者后续可直接通过中证指数有限公司官网（www.csindex.com.cn）右上角搜索栏检索指数代码进入各指数页面，并在右侧相关资料中查阅“拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 2024年5月31日",
+      "effective_after_close": "2024-06-14",
+      "contingent_effective_date": false,
+      "publish_date": "2024-05-31",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20240531170829-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "bfcdac63888f3d85e5b9a802041a21a596a12f5479d6767c8229228f2373423f",
+          "bytes": 180887,
+          "local_file": "data/raw/stage17/csindex/attachment-15267-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15044,
+      "title": "关于沪深300、中证500、中证1000等指数定期调整结果的公告",
+      "evidence": {
+        "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15044",
+        "method": "GET",
+        "payload": null,
+        "sha256": "697aff6dfe1de169d2ac971b17020e5afd3b72c27dad3da9266f4d8fecf24b35",
+        "bytes": 2552,
+        "local_file": "data/raw/stage17/csindex/detail-15044.json"
+      },
+      "text": "根据指数规则，经指数专家委员会审议，中证指数有限公司决定调整沪深300、中证500、中证1000等指数样本，于2023年12月8日收市后生效。其中沪深300指数更换14只样本，中证500指数更换50只样本，中证1000指数更换100只样本。上述指数样本调整名单和备选名单见附件。 为便于投资者获取指数样本调整信息，对于本次定期调整的其他指数，投资者后续可直接通过中证指数有限公司官网（www.csindex.com.cn）右上角搜索栏检索指数代码进入各指数页面，并在右侧相关资料中查阅“拟生效样本”。 附件：部分指数样本调整名单 中证指数有限公司 2023年11月24日",
+      "effective_after_close": "2023-12-08",
+      "contingent_effective_date": false,
+      "publish_date": "2023-11-24",
+      "publication_time_precision": "date_only",
+      "membership_verified": false,
+      "attachments": [
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20231124170025-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "1ccc9012bcb5e539c662232dd26cd7cc17c98923621e2a1970ef4d5bb1fa6ded",
+          "bytes": 181980,
+          "local_file": "data/raw/stage17/csindex/attachment-15044-0.pdf"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "historical_pool_accepted": false,
+  "backtest_performed": false,
+  "delistings": {
+    "evidence": {
+      "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&isPagination=true&STOCK_CODE=&CSRC_CODE=&REG_PROVINCE=&STOCK_TYPE=1%2C2%2C8&COMPANY_STATUS=3&type=inParams&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageSize=500&pageHelp.pageNo=1&pageHelp.endPage=1",
+      "method": "GET",
+      "payload": null,
+      "sha256": "d5e5dec58882aef4aba8be707087e9c3483ee1be9c2d1fcb6070e1ae9abc8990",
+      "bytes": 173775,
+      "local_file": "data/raw/stage17/csindex/sse-delisted.json"
+    },
+    "page_evidence": {
+      "url": "https://www.sse.com.cn/assortment/stock/list/delisting/",
+      "method": "GET",
+      "payload": null,
+      "sha256": "b070afe82a44bb55713f138b960b844cd367f6e57683734e0d1f53140c2f694f",
+      "bytes": 26405,
+      "local_file": "data/raw/stage17/csindex/sse-delisting-page.html"
+    },
+    "rows": 161,
+    "date_field": "DELIST_DATE",
+    "company_status_filter": "3",
+    "records": [
+      {
+        "symbol": "600837",
+        "name": "海通证券",
+        "delisting_date": "2025-03-04"
+      },
+      {
+        "symbol": "601059",
+        "name": "信达证券",
+        "delisting_date": "2026-10-19"
+      },
+      {
+        "symbol": "601989",
+        "name": "中国重工",
+        "delisting_date": "2025-09-05"
+      }
+    ]
+  }
+}

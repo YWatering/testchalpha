@@ -31,6 +31,7 @@ from .retrieval import (
 )
 from .result_cache import RetrievalResultCache
 from .sqlite_store import read_instruments, read_metadata
+from .stage17_prediction import MAX_BATCH_SIZE, Stage17PredictionService
 from .universe import coverage_report, read_universe_symbols
 
 
@@ -38,11 +39,22 @@ class SearchRequest(BaseModel):
     symbol: str = Field(min_length=1)
     date: str
     model: Literal["colproj", "cnn"] = "colproj"
-    month_weight: float = Field(default=1.0, ge=0.0)
-    week_weight: float = Field(default=1.0, ge=0.0)
-    day_weight: float = Field(default=1.0, ge=0.0)
+    mode: Literal["retrieval", "stage17_weekly"] = "retrieval"
+    month_weight: float = Field(default=1.0, ge=0.0, allow_inf_nan=False)
+    week_weight: float = Field(default=1.0, ge=0.0, allow_inf_nan=False)
+    day_weight: float = Field(default=1.0, ge=0.0, allow_inf_nan=False)
     top_k: int = Field(default=20, ge=1, le=100)
     embargo_trading_days: int = Field(default=0, ge=0, le=100)
+
+
+class Stage17BatchRequest(BaseModel):
+    symbols: list[str] = Field(min_length=1, max_length=MAX_BATCH_SIZE)
+    date: str
+    model: Literal["colproj"] = "colproj"
+    month_weight: float = Field(default=1.0, ge=0.0, allow_inf_nan=False)
+    week_weight: float = Field(default=1.0, ge=0.0, allow_inf_nan=False)
+    top_k: int = Field(default=20, ge=1, le=100)
+    embargo_trading_days: int = Field(default=3, ge=0, le=100)
 
 
 def create_app(
@@ -69,6 +81,7 @@ def create_app(
     )
     app.state.retrieval_result_cache = RetrievalResultCache(cache_path)
     app.state.data_reload_lock = RLock()
+    app.state.stage17_service = None
     app.mount("/static", StaticFiles(directory=web_root), name="static")
 
     @app.get("/", include_in_schema=False)
@@ -90,7 +103,60 @@ def create_app(
                     )
                     app.state.market_data_token = token
                     app.state.embedding_cache = SampleEmbeddingCache()
+                    app.state.stage17_service = None
         return app.state.market_data
+
+    def stage17_service() -> Stage17PredictionService:
+        current_market_data()
+        if config.stage17_config_path is None:
+            raise ValueError("当前网站未启用阶段17研究模式")
+        with app.state.data_reload_lock:
+            if app.state.stage17_service is None:
+                app.state.stage17_service = Stage17PredictionService(
+                    root=web_root.parent, config=config, database=resolved_data_path,
+                    indexes={"colproj": app.state.offline_index, "cnn": app.state.cnn_index},
+                    embedder=app.state.cnn_embedder, cache=app.state.retrieval_result_cache,
+                )
+        return app.state.stage17_service
+
+    @app.get("/api/stage17/status")
+    def stage17_status() -> dict:
+        try:
+            return stage17_service().status()
+        except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+            return {"available": False, "formal_backtest_allowed": False, "reason": str(exc)}
+
+    @app.post("/api/stage17/predict-batch")
+    def stage17_predict_batch(request: Stage17BatchRequest) -> dict:
+        try:
+            service = stage17_service()
+            query_date = date.fromisoformat(request.date)
+            if len(set(request.symbols)) != len(request.symbols):
+                raise ValueError("批量预测包含重复股票")
+            queries, errors = [], {}
+            for symbol in request.symbols:
+                try:
+                    if (query_date, symbol) not in service.members:
+                        raise ValueError("该日期不是候选历史池中此股票的周度信号日")
+                    market = service.load_market(symbol)
+                    if request.date not in service.dates(symbol, market):
+                        raise ValueError("当前股票历史窗口不足或信号日行情缺失")
+                    build_query_charts(market, symbol, query_date, config=config)
+                    queries.append((symbol, market))
+                except (MarketDataError, ValueError) as exc:
+                    errors[symbol] = {"symbol": symbol, "status": "query_unavailable",
+                                      "error_type": type(exc).__name__, "reason": str(exc)}
+            found = service.predict_many(
+                queries, query_date=query_date, model=request.model,
+                month_weight=request.month_weight, week_weight=request.week_weight,
+                top_k=request.top_k, embargo_trading_days=request.embargo_trading_days)
+            results = {result["query"]["symbol"]: {"symbol": result["query"]["symbol"],
+                       "status": result["status"], "result": result} for result in found}
+            return {"status": "preview_only", "research": service.status(),
+                    "date": request.date, "rows": [errors.get(symbol) or results[symbol]
+                                                   for symbol in request.symbols]}
+        except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     @app.get("/api/health")
     def health() -> dict[str, object]:
@@ -230,7 +296,19 @@ def create_app(
         return {"symbol": symbol, "dates": [item.isoformat() for item in available_dates]}
 
     @app.get("/api/valid-dates")
-    def valid_dates(symbol: str = Query(min_length=1)) -> dict[str, object]:
+    def valid_dates(symbol: str = Query(min_length=1),
+                    mode: Literal["retrieval", "stage17_weekly"] = "retrieval") -> dict[str, object]:
+        if mode == "stage17_weekly":
+            try:
+                market = _market_data_for_symbol(current_market_data(), resolved_data_path, symbol)
+                dates = stage17_service().dates(symbol, market)
+                return {"symbol": symbol, "dates": dates, "mode": mode,
+                        "required_history": config.monthly_period * config.daily_window,
+                        "required_future": 0, "status": "preview_ready" if dates else "no_eligible_weekly_dates",
+                        "latest_trading_date": market.dates(symbol)[-1].isoformat(),
+                        "latest_valid_date": dates[-1] if dates else None}
+            except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
         try:
             available_dates = _dates_for_symbol(current_market_data(), resolved_data_path, symbol)
         except MarketDataError as exc:
@@ -303,6 +381,29 @@ def create_app(
         market_data = current_market_data()
         if request.day_weight != 1.0:
             raise HTTPException(status_code=400, detail="日线权重必须固定为 1.0")
+        if request.mode == "stage17_weekly":
+            try:
+                market_data = _market_data_for_symbol(market_data, resolved_data_path, request.symbol)
+                result = stage17_service().predict(
+                    market_data, symbol=request.symbol, query_date=date.fromisoformat(request.date),
+                    model=request.model, month_weight=request.month_weight, week_weight=request.week_weight,
+                    top_k=request.top_k, embargo_trading_days=request.embargo_trading_days,
+                )
+                market_data = _market_data_for_symbols(
+                    market_data, resolved_data_path, {row["symbol"] for row in result["matches"]}
+                )
+                result["query"]["charts"] = _encode_charts(build_query_charts(
+                    market_data, request.symbol, request.date, config
+                ).as_dict())
+                for row in result["matches"]:
+                    row["charts"] = _encode_charts(build_query_charts(
+                        market_data, row["symbol"], row["date"], config
+                    ).as_dict())
+                    row["future_chart"] = None
+                result["performance"]["request_ms"] = round((perf_counter() - request_started) * 1000, 3)
+                return result
+            except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
         try:
             market_data = _market_data_for_symbol(market_data, resolved_data_path, request.symbol)
             query_date = date.fromisoformat(request.date)

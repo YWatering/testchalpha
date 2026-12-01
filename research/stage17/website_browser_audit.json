@@ -1,0 +1,46 @@
+{
+  "format": "stage17-browser-smoke-v1",
+  "status": "preview_browser_smoke_passed_not_formal_acceptance",
+  "base_url": "http://127.0.0.1:8017",
+  "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "query": {
+    "symbol": "000001",
+    "signal_date": "2026-11-20",
+    "models": ["colproj", "cnn"],
+    "top_k": 20
+  },
+  "viewports": [
+    {"width": 1440, "height": 1000, "document_scroll_width": 1440},
+    {"width": 390, "height": 844, "document_scroll_width": 390}
+  ],
+  "checks": {
+    "both_models_rendered": true,
+    "query_image_dimensions": [64, 64],
+    "query_image_black_pixels_monthly_weekly_daily": [359, 311, 319],
+    "cnn_loaded_images": 63,
+    "missing_images": 0,
+    "javascript_page_errors": [],
+    "research_headers": ["排名", "样本", "距离", "交易 5D"],
+    "ordinary_headers_restored": ["排名", "样本", "距离", "未来 1D", "未来 5D", "未来 10D", "未来 20D"],
+    "ordinary_mode_research_warning_hidden": true,
+    "model_change_clears_results_and_old_execution_dates": true,
+    "non_weekly_date_2026_11_19_blocked": true,
+    "non_member_000004_blocked": true,
+    "mobile_stat_card_text_fits": true,
+    "mobile_kde_within_svg_bounds": true,
+    "page_horizontal_overflow": false
+  },
+  "local_screenshots": [
+    "tmp/stage17_web_desktop.png",
+    "tmp/stage17_web_mobile.png",
+    "tmp/stage17_web_mobile_analysis.png"
+  ],
+  "screenshots_are_local_only": true,
+  "historical_pool_accepted": false,
+  "formal_backtest_performed": false,
+  "limitations": [
+    "Only bounded real-data UI smoke cases, not full historical coverage or rebalance-boundary acceptance.",
+    "Direct-service/API numerical parity is covered by synthetic tests; real API repeated-call checks are separate evidence.",
+    "Historical membership and CNN point-in-time eligibility remain unaccepted."
+  ]
+}

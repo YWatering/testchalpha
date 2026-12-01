@@ -1,0 +1,41 @@
+{
+  "format": "stage17-membership-source-probe-v1",
+  "status": "historical_membership_not_verified",
+  "sources": [
+    {
+      "source": "csindex_official_snapshot",
+      "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls",
+      "historical_pool_accepted": false,
+      "http_status": 200,
+      "bytes": 67072,
+      "sha256": "e77e9c4e0f7d711901d9a80002d523e32b2dd9815a63ae491ab64579fbc6c380",
+      "local_file": "data/raw/stage17/000300cons.xls",
+      "rows": 300,
+      "snapshot_dates": [
+        "20261130"
+      ],
+      "reason": "single dated snapshot; not a historical membership series",
+      "latest_database_covered": 300,
+      "latest_database_missing": []
+    },
+    {
+      "source": "cni_history_probe",
+      "url": "https://www.cnindex.com.cn/sample-detail/download-history?indexcode=000300",
+      "historical_pool_accepted": false,
+      "http_status": 200,
+      "bytes": 12,
+      "reason": "endpoint returned no data"
+    },
+    {
+      "source": "sina_last_history_page_probe",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vII_HistoryComponent.php?page=7&indexid=000300",
+      "historical_pool_accepted": false,
+      "http_status": 200,
+      "bytes": 28599,
+      "observed_date_min": "2009-01-05",
+      "observed_date_max": "2010-07-01",
+      "reason": "secondary page only; completeness and announcement boundaries not verified"
+    }
+  ],
+  "backtest_performed": false
+}

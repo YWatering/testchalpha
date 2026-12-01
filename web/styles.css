@@ -62,6 +62,9 @@ h3 { margin: 0; font-size: 15px; }
 .query-meta { overflow-wrap: anywhere; }
 
 .query-form { display: grid; grid-template-columns: minmax(150px, 1.2fr) minmax(165px, 1fr) minmax(150px, 1fr) 88px auto; gap: 12px; align-items: end; margin-top: 28px; }
+.field-mode { grid-column: 1 / -1; max-width: 300px; }
+.research-status { padding: 12px 0; margin-bottom: 22px; border-block: 1px solid #cfd9dc; color: #78472b; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.research-status[hidden] { display: none; }
 .field, .range-field, .embargo-field { display: grid; gap: 7px; min-width: 0; }
 .field > span, .range-field > span, .embargo-field > span, .control-label { color: var(--muted); font-size: 11px; font-weight: 700; }
 select, input[type="date"], input[type="number"] { width: 100%; height: 42px; padding: 0 11px; color: var(--ink); background: #fbfcfc; border: 1px solid #cfd9dc; border-radius: 5px; outline: none; }
@@ -113,6 +116,7 @@ select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px r
 .results-table-wrap { overflow-x: auto; border-radius: 6px; }
 .results-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
 .results-table th { padding: 13px 15px; color: var(--muted); background: #f7f9f9; border-bottom: 1px solid var(--line); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.results-table.research-table { min-width: 440px; }
 .results-table td { padding: 14px 15px; border-bottom: 1px solid #edf1f1; font-size: 12px; font-variant-numeric: tabular-nums; }
 .results-table tr:last-child td { border-bottom: 0; }
 .rank-cell { color: var(--accent); font-weight: 800; }

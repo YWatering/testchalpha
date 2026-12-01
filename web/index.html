@@ -28,6 +28,13 @@
           <div class="data-chip" id="data-chip">加载数据中</div>
         </div>
         <form id="search-form" class="query-form">
+          <label class="field field-mode">
+            <span>研究口径</span>
+            <select id="mode-input">
+              <option value="retrieval">普通形态检索</option>
+              <option value="stage17_weekly" disabled>阶段17 · 周频预览</option>
+            </select>
+          </label>
           <label class="field field-symbol">
             <span>股票</span>
             <select id="symbol-input" required></select>
@@ -69,6 +76,7 @@
       </section>
 
       <div class="notice" id="notice" role="status">选择样本后执行检索。</div>
+      <div class="research-status" id="research-status" role="status" hidden></div>
 
       <section class="query-section">
         <div class="section-heading compact-heading">
@@ -136,6 +144,6 @@
     </main>
 
     <footer class="footer">Pattern Atlas · 历史形态统计工具 · 结果用于研究，不构成投资建议</footer>
-    <script src="/static/app.js?v=stage16-20261130" defer></script>
+    <script src="/static/app.js?v=stage17-colproj-preview-v2" defer></script>
   </body>
 </html>

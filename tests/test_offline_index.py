@@ -20,6 +20,7 @@ from kline_retrieval import (  # noqa: E402
 )
 from kline_retrieval.api import create_app  # noqa: E402
 from kline_retrieval.sqlite_store import write_snapshot  # noqa: E402
+from kline_retrieval.offline_index import _top_k_rows  # noqa: E402
 
 
 def make_rows(count: int = 520, symbol: str = "000002", offset: float = 0.0) -> list[dict[str, object]]:
@@ -41,6 +42,15 @@ def make_rows(count: int = 520, symbol: str = "000002", offset: float = 0.0) -> 
 
 
 class OfflineIndexTests(unittest.TestCase):
+    def test_array_topk_matches_list_including_cutoff_ties(self) -> None:
+        import numpy as np
+
+        rows = [('000002', str(i)) for i in range(8)]
+        values = np.asarray([.3, .1, .2, .2, .9, .4, .2, .8], dtype=np.float32)
+        for count in (1, 2, 3, 8, 10):
+            self.assertEqual(_top_k_rows(values, rows, count),
+                             _top_k_rows(values.tolist(), rows, count))
+
     def test_api_reads_isolated_ann_materialized_colproj_result(self) -> None:
         rows = make_rows(symbol="000002") + make_rows(symbol="000004", offset=5.0)
         with TemporaryDirectory() as directory:

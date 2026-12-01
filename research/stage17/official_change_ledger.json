@@ -1,0 +1,1001 @@
+{
+  "format": "stage17-official-change-ledger-v1",
+  "events": [
+    {
+      "id": 3006324,
+      "publish_date": "2026-11-27",
+      "announced_at_conservative": "2026-11-27T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2026-12-11",
+      "effective_from": null,
+      "status": "future_not_applied",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "000002",
+          "out_name": "万科A",
+          "in_symbol": "000958",
+          "in_name": "电投产融"
+        },
+        {
+          "out_symbol": "000596",
+          "out_name": "古井贡酒",
+          "in_symbol": "001248",
+          "in_name": "华润新能源"
+        },
+        {
+          "out_symbol": "000999",
+          "out_name": "华润三九",
+          "in_symbol": "001309",
+          "in_name": "德明利"
+        },
+        {
+          "out_symbol": "001391",
+          "out_name": "国货航",
+          "in_symbol": "001399",
+          "in_name": "惠科股份"
+        },
+        {
+          "out_symbol": "300122",
+          "out_name": "智飞生物",
+          "in_symbol": "002008",
+          "in_name": "大族激光"
+        },
+        {
+          "out_symbol": "300251",
+          "out_name": "光线传媒",
+          "in_symbol": "002080",
+          "in_name": "中材科技"
+        },
+        {
+          "out_symbol": "300413",
+          "out_name": "芒果超媒",
+          "in_symbol": "002128",
+          "in_name": "电投能源"
+        },
+        {
+          "out_symbol": "300628",
+          "out_name": "亿联网络",
+          "in_symbol": "002156",
+          "in_name": "通富微电"
+        },
+        {
+          "out_symbol": "300832",
+          "out_name": "新产业",
+          "in_symbol": "002281",
+          "in_name": "光迅科技"
+        },
+        {
+          "out_symbol": "300896",
+          "out_name": "爱美客",
+          "in_symbol": "002379",
+          "in_name": "宏桥控股"
+        },
+        {
+          "out_symbol": "301236",
+          "out_name": "软通动力",
+          "in_symbol": "300604",
+          "in_name": "长川科技"
+        },
+        {
+          "out_symbol": "600061",
+          "out_name": "国投资本",
+          "in_symbol": "300857",
+          "in_name": "协创数据"
+        },
+        {
+          "out_symbol": "600085",
+          "out_name": "同仁堂",
+          "in_symbol": "301200",
+          "in_name": "大族数控"
+        },
+        {
+          "out_symbol": "600515",
+          "out_name": "海南机场",
+          "in_symbol": "301377",
+          "in_name": "鼎泰高科"
+        },
+        {
+          "out_symbol": "600570",
+          "out_name": "恒生电子",
+          "in_symbol": "301526",
+          "in_name": "国际复材"
+        },
+        {
+          "out_symbol": "600588",
+          "out_name": "用友网络",
+          "in_symbol": "600236",
+          "in_name": "桂冠电力"
+        },
+        {
+          "out_symbol": "600600",
+          "out_name": "青岛啤酒",
+          "in_symbol": "601168",
+          "in_name": "西部矿业"
+        },
+        {
+          "out_symbol": "600845",
+          "out_name": "宝信软件",
+          "in_symbol": "601869",
+          "in_name": "长飞光纤"
+        },
+        {
+          "out_symbol": "600918",
+          "out_name": "中泰证券",
+          "in_symbol": "603228",
+          "in_name": "景旺电子"
+        },
+        {
+          "out_symbol": "601021",
+          "out_name": "春秋航空",
+          "in_symbol": "603256",
+          "in_name": "宏和科技"
+        },
+        {
+          "out_symbol": "601058",
+          "out_name": "赛轮轮胎",
+          "in_symbol": "603268",
+          "in_name": "松发股份"
+        },
+        {
+          "out_symbol": "601117",
+          "out_name": "中国化学",
+          "in_symbol": "688120",
+          "in_name": "华海清科"
+        },
+        {
+          "out_symbol": "601136",
+          "out_name": "首创证券",
+          "in_symbol": "688249",
+          "in_name": "晶合集成"
+        },
+        {
+          "out_symbol": "601607",
+          "out_name": "上海医药",
+          "in_symbol": "688347",
+          "in_name": "华虹宏力"
+        },
+        {
+          "out_symbol": "601878",
+          "out_name": "浙商证券",
+          "in_symbol": "688361",
+          "in_name": "中科飞测"
+        },
+        {
+          "out_symbol": "603369",
+          "out_name": "今世缘",
+          "in_symbol": "688498",
+          "in_name": "源杰科技"
+        },
+        {
+          "out_symbol": "603392",
+          "out_name": "万泰生物",
+          "in_symbol": "688525",
+          "in_name": "佰维存储"
+        },
+        {
+          "out_symbol": "688009",
+          "out_name": "中国通号",
+          "in_symbol": "688702",
+          "in_name": "盛科通信"
+        },
+        {
+          "out_symbol": "688303",
+          "out_name": "大全能源",
+          "in_symbol": "688729",
+          "in_name": "屹唐股份"
+        },
+        {
+          "out_symbol": "688472",
+          "out_name": "阿特斯",
+          "in_symbol": "688783",
+          "in_name": "西安奕材"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006324",
+          "method": "GET",
+          "payload": null,
+          "sha256": "04f294341bf984f011fc12238a1291bd8cd4a7e8306f79e9b23fa7f385f9ca6a",
+          "bytes": 2669,
+          "local_file": "data/raw/stage17/csindex/detail-3006324.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20261127153013-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "0f44cd518c10ee286980d10859736c37f53f5319aa6c6928b9e72653ff9fa986",
+          "bytes": 165914,
+          "local_file": "data/raw/stage17/csindex/attachment-3006324-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 3006227,
+      "publish_date": "2026-09-09",
+      "announced_at_conservative": "2026-09-09T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": null,
+      "effective_from": "2026-10-19",
+      "status": "effective_date_resolved",
+      "date_rule": "official_delisting_date",
+      "pairs": [
+        {
+          "out_symbol": "601059",
+          "out_name": "信达证券",
+          "in_symbol": "002294",
+          "in_name": "信立泰"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006227",
+          "method": "GET",
+          "payload": null,
+          "sha256": "def41ba6a5f2c68ad4c1ca7e1dfa8284c56a41b9bde41a9d76872d23b99165b8",
+          "bytes": 1535,
+          "local_file": "data/raw/stage17/csindex/detail-3006227.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20261013171630-附件：指数样本调整名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "213f7d73d5715f584c0ba4b930b578d5b6303ad535afd913e66c7459a95a8383",
+          "bytes": 18616,
+          "local_file": "data/raw/stage17/csindex/attachment-3006227-0.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 3006137,
+      "publish_date": "2026-05-29",
+      "announced_at_conservative": "2026-05-29T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2026-06-12",
+      "effective_from": "2026-06-15",
+      "status": "effective_date_resolved",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "000661",
+          "out_name": "长春高新",
+          "in_symbol": "000657",
+          "in_name": "中钨高新"
+        },
+        {
+          "out_symbol": "000786",
+          "out_name": "北新建材",
+          "in_symbol": "000988",
+          "in_name": "华工科技"
+        },
+        {
+          "out_symbol": "000876",
+          "out_name": "新希望",
+          "in_symbol": "001280",
+          "in_name": "中国铀业"
+        },
+        {
+          "out_symbol": "000983",
+          "out_name": "山西焦煤",
+          "in_symbol": "002202",
+          "in_name": "金风科技"
+        },
+        {
+          "out_symbol": "002252",
+          "out_name": "上海莱士",
+          "in_symbol": "002353",
+          "in_name": "杰瑞股份"
+        },
+        {
+          "out_symbol": "002459",
+          "out_name": "晶澳科技",
+          "in_symbol": "002532",
+          "in_name": "天山铝业"
+        },
+        {
+          "out_symbol": "002601",
+          "out_name": "龙佰集团",
+          "in_symbol": "002558",
+          "in_name": "巨人网络"
+        },
+        {
+          "out_symbol": "300347",
+          "out_name": "泰格医药",
+          "in_symbol": "002602",
+          "in_name": "世纪华通"
+        },
+        {
+          "out_symbol": "300759",
+          "out_name": "康龙化成",
+          "in_symbol": "002837",
+          "in_name": "英维克"
+        },
+        {
+          "out_symbol": "300782",
+          "out_name": "卓胜微",
+          "in_symbol": "300450",
+          "in_name": "先导智能"
+        },
+        {
+          "out_symbol": "300979",
+          "out_name": "华利集团",
+          "in_symbol": "301165",
+          "in_name": "锐捷网络"
+        },
+        {
+          "out_symbol": "600161",
+          "out_name": "天坛生物",
+          "in_symbol": "301308",
+          "in_name": "江波龙"
+        },
+        {
+          "out_symbol": "600377",
+          "out_name": "宁沪高速",
+          "in_symbol": "600118",
+          "in_name": "中国卫星"
+        },
+        {
+          "out_symbol": "601236",
+          "out_name": "红塔证券",
+          "in_symbol": "600221",
+          "in_name": "海航控股"
+        },
+        {
+          "out_symbol": "601298",
+          "out_name": "青岛港",
+          "in_symbol": "600549",
+          "in_name": "厦门钨业"
+        },
+        {
+          "out_symbol": "601808",
+          "out_name": "中海油服",
+          "in_symbol": "601727",
+          "in_name": "上海电气"
+        },
+        {
+          "out_symbol": "603195",
+          "out_name": "公牛集团",
+          "in_symbol": "688072",
+          "in_name": "拓荆科技"
+        },
+        {
+          "out_symbol": "688169",
+          "out_name": "石头科技",
+          "in_symbol": "688183",
+          "in_name": "生益电子"
+        },
+        {
+          "out_symbol": "688187",
+          "out_name": "时代电气",
+          "in_symbol": "688521",
+          "in_name": "芯原股份"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006137",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e878da9770dd4b9697c019d46816ff6a110386ae2a65eac80294497b64737fe2",
+          "bytes": 2300,
+          "local_file": "data/raw/stage17/csindex/detail-3006137.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20260529155822-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "63301b60a2a2040c4bdd97c7db5021afc8425e1f0473b96dc0b472a39ba25d32",
+          "bytes": 149582,
+          "local_file": "data/raw/stage17/csindex/attachment-3006137-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 3006000,
+      "publish_date": "2025-11-28",
+      "announced_at_conservative": "2025-11-28T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2025-12-12",
+      "effective_from": "2025-12-15",
+      "status": "effective_date_resolved",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "000800",
+          "out_name": "一汽解放",
+          "in_symbol": "002384",
+          "in_name": "东山精密"
+        },
+        {
+          "out_symbol": "001289",
+          "out_name": "龙源电力",
+          "in_symbol": "002625",
+          "in_name": "光启技术"
+        },
+        {
+          "out_symbol": "002129",
+          "out_name": "TCL中环",
+          "in_symbol": "300251",
+          "in_name": "光线传媒"
+        },
+        {
+          "out_symbol": "002180",
+          "out_name": "纳思达",
+          "in_symbol": "300476",
+          "in_name": "胜宏科技"
+        },
+        {
+          "out_symbol": "600332",
+          "out_name": "白云山",
+          "in_symbol": "300803",
+          "in_name": "指南针"
+        },
+        {
+          "out_symbol": "601699",
+          "out_name": "潞安环能",
+          "in_symbol": "300866",
+          "in_name": "安克创新"
+        },
+        {
+          "out_symbol": "601799",
+          "out_name": "星宇股份",
+          "in_symbol": "600522",
+          "in_name": "中天科技"
+        },
+        {
+          "out_symbol": "601865",
+          "out_name": "福莱特",
+          "in_symbol": "600930",
+          "in_name": "华电新能"
+        },
+        {
+          "out_symbol": "603806",
+          "out_name": "福斯特",
+          "in_symbol": "601018",
+          "in_name": "宁波港"
+        },
+        {
+          "out_symbol": "603833",
+          "out_name": "欧派家居",
+          "in_symbol": "601456",
+          "in_name": "国联民生"
+        },
+        {
+          "out_symbol": "688599",
+          "out_name": "天合光能",
+          "in_symbol": "603893",
+          "in_name": "瑞芯微"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006000",
+          "method": "GET",
+          "payload": null,
+          "sha256": "3e062839d32df77d94a135db0c9bd7eeae33e68998f1418163452b2e320ef9e5",
+          "bytes": 4051,
+          "local_file": "data/raw/stage17/csindex/detail-3006000.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20251128165753-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e8d0279d40e5e351d16a5e95a7cd177651d7704fe588c318e1af4bd5ac87e268",
+          "bytes": 149868,
+          "local_file": "data/raw/stage17/csindex/attachment-3006000-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 1006022,
+      "publish_date": "2025-07-25",
+      "announced_at_conservative": "2025-07-25T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": null,
+      "effective_from": "2025-09-05",
+      "status": "effective_date_resolved",
+      "date_rule": "official_delisting_date",
+      "pairs": [
+        {
+          "out_symbol": "601989",
+          "out_name": "中国重工",
+          "in_symbol": "601298",
+          "in_name": "青岛港"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=1006022",
+          "method": "GET",
+          "payload": null,
+          "sha256": "78d22f3e382ef4830921a3c6e1156f03c50a714a62794041fd3e625e690d4803",
+          "bytes": 1706,
+          "local_file": "data/raw/stage17/csindex/detail-1006022.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250722164043-指数样本调整名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "03219d87e44f9c9e7038e4741d4c22341c7037db70a9d51913e5f9f74dc9a9a5",
+          "bytes": 18734,
+          "local_file": "data/raw/stage17/csindex/attachment-1006022-0.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 15690,
+      "publish_date": "2025-05-30",
+      "announced_at_conservative": "2025-05-30T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2025-06-13",
+      "effective_from": "2025-06-16",
+      "status": "effective_date_resolved",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "002007",
+          "out_name": "华兰生物",
+          "in_symbol": "001391",
+          "in_name": "国货航"
+        },
+        {
+          "out_symbol": "002271",
+          "out_name": "东方雨虹",
+          "in_symbol": "002600",
+          "in_name": "领益智造"
+        },
+        {
+          "out_symbol": "002555",
+          "out_name": "三七互娱",
+          "in_symbol": "301236",
+          "in_name": "软通动力"
+        },
+        {
+          "out_symbol": "002812",
+          "out_name": "恩捷股份",
+          "in_symbol": "302132",
+          "in_name": "中航成飞"
+        },
+        {
+          "out_symbol": "300450",
+          "out_name": "先导智能",
+          "in_symbol": "601077",
+          "in_name": "渝农商行"
+        },
+        {
+          "out_symbol": "600745",
+          "out_name": "闻泰科技",
+          "in_symbol": "601825",
+          "in_name": "沪农商行"
+        },
+        {
+          "out_symbol": "603659",
+          "out_name": "璞泰来",
+          "in_symbol": "688047",
+          "in_name": "龙芯中科"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15690",
+          "method": "GET",
+          "payload": null,
+          "sha256": "87daf25769775ba311954cfd26a9a6fa53f4a01394714a8a66f2b65bc1a6ddcd",
+          "bytes": 2684,
+          "local_file": "data/raw/stage17/csindex/detail-15690.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250530154409-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "6a114671b42b99264afb5e6d476bbc1bc58249da5424f7cd3882689011b642b8",
+          "bytes": 150026,
+          "local_file": "data/raw/stage17/csindex/attachment-15690-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15546,
+      "publish_date": "2025-02-06",
+      "announced_at_conservative": "2025-02-06T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": null,
+      "effective_from": "2025-03-04",
+      "status": "effective_date_resolved",
+      "date_rule": "official_delisting_date",
+      "pairs": [
+        {
+          "out_symbol": "600837",
+          "out_name": "海通证券",
+          "in_symbol": "601058",
+          "in_name": "赛轮轮胎"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15546",
+          "method": "GET",
+          "payload": null,
+          "sha256": "292034c49fde3de7806e956345014a0027b642f9756c49362da1c995cd0b1b92",
+          "bytes": 1701,
+          "local_file": "data/raw/stage17/csindex/detail-15546.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20250206175421-指数样本调整名单.xlsx",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e7b797f2b203dc8d9bdc93605b4b5def237785980230b0dc3895cb1abf3bb3c1",
+          "bytes": 17548,
+          "local_file": "data/raw/stage17/csindex/attachment-15546-0.xlsx"
+        }
+      ]
+    },
+    {
+      "id": 15471,
+      "publish_date": "2024-11-29",
+      "announced_at_conservative": "2024-11-29T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2024-12-13",
+      "effective_from": "2024-12-16",
+      "status": "effective_date_resolved",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "000733",
+          "out_name": "振华科技",
+          "in_symbol": "000630",
+          "in_name": "铜陵有色"
+        },
+        {
+          "out_symbol": "002410",
+          "out_name": "广联达",
+          "in_symbol": "000975",
+          "in_name": "山金国际"
+        },
+        {
+          "out_symbol": "002603",
+          "out_name": "以岭药业",
+          "in_symbol": "002028",
+          "in_name": "思源电气"
+        },
+        {
+          "out_symbol": "002821",
+          "out_name": "凯莱英",
+          "in_symbol": "002422",
+          "in_name": "科伦药业"
+        },
+        {
+          "out_symbol": "002841",
+          "out_name": "视源股份",
+          "in_symbol": "002463",
+          "in_name": "沪电股份"
+        },
+        {
+          "out_symbol": "300142",
+          "out_name": "沃森生物",
+          "in_symbol": "300394",
+          "in_name": "天孚通信"
+        },
+        {
+          "out_symbol": "300223",
+          "out_name": "北京君正",
+          "in_symbol": "300502",
+          "in_name": "新易盛"
+        },
+        {
+          "out_symbol": "300454",
+          "out_name": "深信服",
+          "in_symbol": "600066",
+          "in_name": "宇通客车"
+        },
+        {
+          "out_symbol": "300496",
+          "out_name": "中科创达",
+          "in_symbol": "600160",
+          "in_name": "巨化股份"
+        },
+        {
+          "out_symbol": "300751",
+          "out_name": "迈为股份",
+          "in_symbol": "600377",
+          "in_name": "宁沪高速"
+        },
+        {
+          "out_symbol": "300919",
+          "out_name": "中伟股份",
+          "in_symbol": "600482",
+          "in_name": "中国动力"
+        },
+        {
+          "out_symbol": "300957",
+          "out_name": "贝泰妮",
+          "in_symbol": "601127",
+          "in_name": "赛力斯"
+        },
+        {
+          "out_symbol": "600132",
+          "out_name": "重庆啤酒",
+          "in_symbol": "601136",
+          "in_name": "首创证券"
+        },
+        {
+          "out_symbol": "600732",
+          "out_name": "爱旭股份",
+          "in_symbol": "688169",
+          "in_name": "石头科技"
+        },
+        {
+          "out_symbol": "603899",
+          "out_name": "晨光股份",
+          "in_symbol": "688472",
+          "in_name": "阿特斯"
+        },
+        {
+          "out_symbol": "688363",
+          "out_name": "华熙生物",
+          "in_symbol": "688506",
+          "in_name": "百利天恒"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15471",
+          "method": "GET",
+          "payload": null,
+          "sha256": "a7eb16b12bac34b883510dd82c221ec4df2c348420dca8a25886edfa4002e90d",
+          "bytes": 2692,
+          "local_file": "data/raw/stage17/csindex/detail-15471.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20241129172348-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "e40f15343f472f08a6cb296d7c7bae02fdca90761ec5d19aaf768fe9b09d1e81",
+          "bytes": 170841,
+          "local_file": "data/raw/stage17/csindex/attachment-15471-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15267,
+      "publish_date": "2024-05-31",
+      "announced_at_conservative": "2024-05-31T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2024-06-14",
+      "effective_from": "2024-06-17",
+      "status": "effective_date_resolved",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "000069",
+          "out_name": "华侨城A",
+          "in_symbol": "000807",
+          "in_name": "云铝股份"
+        },
+        {
+          "out_symbol": "000877",
+          "out_name": "天山股份",
+          "in_symbol": "001965",
+          "in_name": "招商公路"
+        },
+        {
+          "out_symbol": "002202",
+          "out_name": "金风科技",
+          "in_symbol": "300418",
+          "in_name": "昆仑万维"
+        },
+        {
+          "out_symbol": "300763",
+          "out_name": "锦浪科技",
+          "in_symbol": "300442",
+          "in_name": "润泽科技"
+        },
+        {
+          "out_symbol": "600606",
+          "out_name": "绿地控股",
+          "in_symbol": "300832",
+          "in_name": "新产业"
+        },
+        {
+          "out_symbol": "600754",
+          "out_name": "锦江酒店",
+          "in_symbol": "600026",
+          "in_name": "中远海能"
+        },
+        {
+          "out_symbol": "601155",
+          "out_name": "新城控股",
+          "in_symbol": "600027",
+          "in_name": "华电国际"
+        },
+        {
+          "out_symbol": "601615",
+          "out_name": "明阳智能",
+          "in_symbol": "600161",
+          "in_name": "天坛生物"
+        },
+        {
+          "out_symbol": "603290",
+          "out_name": "斯达半导",
+          "in_symbol": "600415",
+          "in_name": "小商品城"
+        },
+        {
+          "out_symbol": "603486",
+          "out_name": "科沃斯",
+          "in_symbol": "603296",
+          "in_name": "华勤技术"
+        },
+        {
+          "out_symbol": "688065",
+          "out_name": "凯赛生物",
+          "in_symbol": "688009",
+          "in_name": "中国通号"
+        },
+        {
+          "out_symbol": "688561",
+          "out_name": "奇安信",
+          "in_symbol": "688082",
+          "in_name": "盛美上海"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15267",
+          "method": "GET",
+          "payload": null,
+          "sha256": "4ed0f6f6e62304b1a9934f1ce92ef89f9ab8e66598ee7311462c0b3b27413ea2",
+          "bytes": 2553,
+          "local_file": "data/raw/stage17/csindex/detail-15267.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20240531170829-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "bfcdac63888f3d85e5b9a802041a21a596a12f5479d6767c8229228f2373423f",
+          "bytes": 180887,
+          "local_file": "data/raw/stage17/csindex/attachment-15267-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": 15044,
+      "publish_date": "2023-11-24",
+      "announced_at_conservative": "2023-11-24T23:59:59+08:00",
+      "publication_time_precision": "date_only_end_of_day_assumption",
+      "effective_after_close": "2023-12-08",
+      "effective_from": "2023-12-11",
+      "status": "effective_date_resolved",
+      "date_rule": "next_trading_session_after_stated_close",
+      "pairs": [
+        {
+          "out_symbol": "000723",
+          "out_name": "美锦能源",
+          "in_symbol": "000999",
+          "in_name": "华润三九"
+        },
+        {
+          "out_symbol": "002064",
+          "out_name": "华峰化学",
+          "in_symbol": "002603",
+          "in_name": "以岭药业"
+        },
+        {
+          "out_symbol": "002120",
+          "out_name": "韵达股份",
+          "in_symbol": "300308",
+          "in_name": "中际旭创"
+        },
+        {
+          "out_symbol": "002414",
+          "out_name": "高德红外",
+          "in_symbol": "301269",
+          "in_name": "华大九天"
+        },
+        {
+          "out_symbol": "002756",
+          "out_name": "永兴材料",
+          "in_symbol": "600023",
+          "in_name": "浙能电力"
+        },
+        {
+          "out_symbol": "300207",
+          "out_name": "欣旺达",
+          "in_symbol": "600372",
+          "in_name": "中航机载"
+        },
+        {
+          "out_symbol": "300601",
+          "out_name": "康泰生物",
+          "in_symbol": "600489",
+          "in_name": "中金黄金"
+        },
+        {
+          "out_symbol": "300769",
+          "out_name": "德方纳米",
+          "in_symbol": "600515",
+          "in_name": "海南机场"
+        },
+        {
+          "out_symbol": "600383",
+          "out_name": "金地集团",
+          "in_symbol": "600938",
+          "in_name": "中国海油"
+        },
+        {
+          "out_symbol": "600763",
+          "out_name": "通策医疗",
+          "in_symbol": "601059",
+          "in_name": "信达证券"
+        },
+        {
+          "out_symbol": "600884",
+          "out_name": "杉杉股份",
+          "in_symbol": "601916",
+          "in_name": "浙商银行"
+        },
+        {
+          "out_symbol": "601216",
+          "out_name": "君正集团",
+          "in_symbol": "688041",
+          "in_name": "海光信息"
+        },
+        {
+          "out_symbol": "603185",
+          "out_name": "弘元绿能",
+          "in_symbol": "688256",
+          "in_name": "寒武纪-U"
+        },
+        {
+          "out_symbol": "688005",
+          "out_name": "容百科技",
+          "in_symbol": "688271",
+          "in_name": "联影医疗"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15044",
+          "method": "GET",
+          "payload": null,
+          "sha256": "697aff6dfe1de169d2ac971b17020e5afd3b72c27dad3da9266f4d8fecf24b35",
+          "bytes": 2552,
+          "local_file": "data/raw/stage17/csindex/detail-15044.json"
+        },
+        {
+          "url": "https://oss-ch.csindex.com.cn/notice/20231124170025-附件：部分指数样本调整名单.pdf",
+          "method": "GET",
+          "payload": null,
+          "sha256": "1ccc9012bcb5e539c662232dd26cd7cc17c98923621e2a1970ef4d5bb1fa6ded",
+          "bytes": 181980,
+          "local_file": "data/raw/stage17/csindex/attachment-15044-0.pdf"
+        }
+      ]
+    }
+  ],
+  "all_topics_additional_candidates": [
+    {
+      "id": 15516,
+      "title": "关于发布沪深300债券指数系列等11条指数的公告",
+      "publish_date": "2025-01-15"
+    },
+    {
+      "id": 15504,
+      "title": "关于修订沪深300相对价值指数等8条指数的公告",
+      "publish_date": "2025-01-02"
+    },
+    {
+      "id": 15440,
+      "title": "关于发布沪深300自由现金流指数等3条指数的公告",
+      "publish_date": "2024-11-11"
+    }
+  ],
+  "historical_pool_accepted": false,
+  "backtest_performed": false,
+  "limitations": [
+    "Full-catalog additional candidates require explicit classification.",
+    "A reverse-derived baseline is not an independently verified historical anchor.",
+    "Date-only announcements conservatively become available at end of day."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "status": "calendar_prepared_membership_pending",
+  "database": "tmp/stage16_candidate.sqlite3",
+  "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+  "reconstructed_source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "calendar_requested_start": "2024-01-01",
+  "calendar_requested_end": "2026-11-27",
+  "signal_weeks": 150,
+  "complete_five_session_weeks": 149,
+  "last_signal_date": "2026-11-27",
+  "last_complete_signal_date": "2026-11-20",
+  "research_interval_finalized": false,
+  "backtest_performed": false,
+  "label_and_next_execution_overlaps": 25,
+  "overlap_cases": [
+    {
+      "signal_date": "2024-02-02",
+      "label_exit_date": "2024-02-19",
+      "next_entry_date": "2024-02-19",
+      "portfolio_valuation_date": "2024-02-08"
+    },
+    {
+      "signal_date": "2024-03-29",
+      "label_exit_date": "2024-04-09",
+      "next_entry_date": "2024-04-08",
+      "portfolio_valuation_date": "2024-04-03"
+    },
+    {
+      "signal_date": "2024-04-26",
+      "label_exit_date": "2024-05-08",
+      "next_entry_date": "2024-05-06",
+      "portfolio_valuation_date": "2024-04-30"
+    },
+    {
+      "signal_date": "2024-06-07",
+      "label_exit_date": "2024-06-17",
+      "next_entry_date": "2024-06-17",
+      "portfolio_valuation_date": "2024-06-14"
+    },
+    {
+      "signal_date": "2024-09-13",
+      "label_exit_date": "2024-09-24",
+      "next_entry_date": "2024-09-23",
+      "portfolio_valuation_date": "2024-09-20"
+    },
+    {
+      "signal_date": "2024-09-27",
+      "label_exit_date": "2024-10-11",
+      "next_entry_date": "2024-10-08",
+      "portfolio_valuation_date": "2024-09-30"
+    },
+    {
+      "signal_date": "2024-09-30",
+      "label_exit_date": "2024-10-14",
+      "next_entry_date": "2024-10-14",
+      "portfolio_valuation_date": "2024-10-11"
+    },
+    {
+      "signal_date": "2024-12-27",
+      "label_exit_date": "2025-01-06",
+      "next_entry_date": "2025-01-06",
+      "portfolio_valuation_date": "2025-01-03"
+    },
+    {
+      "signal_date": "2025-01-24",
+      "label_exit_date": "2025-02-10",
+      "next_entry_date": "2025-02-05",
+      "portfolio_valuation_date": "2025-01-27"
+    },
+    {
+      "signal_date": "2025-01-27",
+      "label_exit_date": "2025-02-11",
+      "next_entry_date": "2025-02-10",
+      "portfolio_valuation_date": "2025-02-07"
+    },
+    {
+      "signal_date": "2025-03-28",
+      "label_exit_date": "2025-04-07",
+      "next_entry_date": "2025-04-07",
+      "portfolio_valuation_date": "2025-04-03"
+    },
+    {
+      "signal_date": "2025-04-25",
+      "label_exit_date": "2025-05-07",
+      "next_entry_date": "2025-05-06",
+      "portfolio_valuation_date": "2025-04-30"
+    },
+    {
+      "signal_date": "2025-04-30",
+      "label_exit_date": "2025-05-12",
+      "next_entry_date": "2025-05-12",
+      "portfolio_valuation_date": "2025-05-09"
+    },
+    {
+      "signal_date": "2025-05-30",
+      "label_exit_date": "2025-06-09",
+      "next_entry_date": "2025-06-09",
+      "portfolio_valuation_date": "2025-06-06"
+    },
+    {
+      "signal_date": "2025-09-26",
+      "label_exit_date": "2025-10-13",
+      "next_entry_date": "2025-10-09",
+      "portfolio_valuation_date": "2025-09-30"
+    },
+    {
+      "signal_date": "2025-09-30",
+      "label_exit_date": "2025-10-15",
+      "next_entry_date": "2025-10-13",
+      "portfolio_valuation_date": "2025-10-10"
+    },
+    {
+      "signal_date": "2025-12-26",
+      "label_exit_date": "2026-01-06",
+      "next_entry_date": "2026-01-05",
+      "portfolio_valuation_date": "2025-12-31"
+    },
+    {
+      "signal_date": "2026-02-13",
+      "label_exit_date": "2026-03-02",
+      "next_entry_date": "2026-03-02",
+      "portfolio_valuation_date": "2026-02-27"
+    },
+    {
+      "signal_date": "2026-04-03",
+      "label_exit_date": "2026-04-13",
+      "next_entry_date": "2026-04-13",
+      "portfolio_valuation_date": "2026-04-10"
+    },
+    {
+      "signal_date": "2026-04-24",
+      "label_exit_date": "2026-05-06",
+      "next_entry_date": "2026-05-06",
+      "portfolio_valuation_date": "2026-04-30"
+    },
+    {
+      "signal_date": "2026-04-30",
+      "label_exit_date": "2026-05-12",
+      "next_entry_date": "2026-05-11",
+      "portfolio_valuation_date": "2026-05-08"
+    },
+    {
+      "signal_date": "2026-06-12",
+      "label_exit_date": "2026-06-22",
+      "next_entry_date": "2026-06-22",
+      "portfolio_valuation_date": "2026-06-18"
+    },
+    {
+      "signal_date": "2026-09-18",
+      "label_exit_date": "2026-09-28",
+      "next_entry_date": "2026-09-28",
+      "portfolio_valuation_date": "2026-09-24"
+    },
+    {
+      "signal_date": "2026-09-24",
+      "label_exit_date": "2026-10-09",
+      "next_entry_date": "2026-10-08",
+      "portfolio_valuation_date": "2026-09-30"
+    },
+    {
+      "signal_date": "2026-09-30",
+      "label_exit_date": "2026-10-14",
+      "next_entry_date": "2026-10-12",
+      "portfolio_valuation_date": "2026-10-09"
+    }
+  ],
+  "portfolio_valuation_rule": "next_signal_close_terminal_fifth_session_close",
+  "limitations": [
+    "Calendar coverage is not historical membership or model-time eligibility.",
+    "Incomplete terminal labels are marked, not silently assigned zero returns."
+  ]
+}

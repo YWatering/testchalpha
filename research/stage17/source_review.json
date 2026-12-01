@@ -1,0 +1,36 @@
+{
+  "format": "stage17-membership-source-review-v1",
+  "status": "candidate_sources_reviewed_independent_anchor_pending",
+  "index_code": "000300",
+  "review_scope": "official catalogs back through 2023-11-24, adjustment details and attachments",
+  "regular_adjustment_announcement_ids": [15044, 15267, 15471, 15690, 3006000, 3006137, 3006324],
+  "conditional_adjustment_announcement_ids": [15546, 1006022, 3006227],
+  "additional_all_topics_candidates": [
+    {"id": 15516, "classification": "bond_index_launch_not_parent_equity_index_change"},
+    {"id": 15504, "classification": "style_subindex_methodology_not_parent_equity_index_change"},
+    {"id": 15440, "classification": "free_cash_flow_subindex_launch_not_parent_equity_index_change"}
+  ],
+  "other_adjustment_title_categories_observed": [
+    "NEEQ and Beijing index changes",
+    "SSE50/SSE180/SSE380 regular and temporary changes",
+    "STAR50 quarterly changes",
+    "CSI100 name changes, not CSI300 constituent changes"
+  ],
+  "publication_time_policy": "date-only announcements conservatively available at 23:59:59 Shanghai time",
+  "attachment_version_warning": {
+    "id": 3006227,
+    "announcement_date": "2026-09-09",
+    "attachment_path_date_string": "20261013",
+    "warning": "Current attachment is not proven to be the original announcement version; path date is not a verified publication timestamp."
+  },
+  "required_before_acceptance": [
+    "independent starting historical list and intermediate-date cross-check",
+    "complete catalog review, including titles that do not explicitly name CSI300",
+    "source availability and attachment revision review",
+    "600745 missing-history treatment and remaining market/image/index coverage audit"
+  ],
+  "baseline_verified": false,
+  "regular_and_temporary_changes_verified": false,
+  "historical_pool_accepted": false,
+  "backtest_performed": false
+}

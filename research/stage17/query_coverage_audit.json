@@ -1,0 +1,3198 @@
+{
+  "format": "stage17-coverage-audit-v1",
+  "formal_backtest_performed": false,
+  "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+  "reconstructed_source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5",
+  "status": "full_candidate_query_render_and_key_audit_not_full_prediction",
+  "historical_pool_accepted": false,
+  "membership_sha256": "5e6e3ae9e73c59f4ea6f595083b84b0fd13eaa4a824fbd80761dbbfda7f2d2d5",
+  "summary": {
+    "stock_weeks": 45000,
+    "symbols": 366,
+    "raw_signal_bar_present": 44853,
+    "query_charts_valid": 44531,
+    "colproj_index_key_present": 43326,
+    "cnn_index_key_present": 43326,
+    "query_features_can_be_built": 44531,
+    "query_future_label_available": 44529,
+    "query_errors": {
+      "UnknownTradingDateError": 72,
+      "InsufficientHistoryError": 322,
+      "DataValidationError": 75
+    },
+    "entry_qualification": {
+      "eligible": 44634,
+      "pending_market_calendar": 300,
+      "known_removal": 66
+    },
+    "missing_index_key_reasons": {
+      "future20_builder_requirement": 1205
+    },
+    "index_key_disagreements": 0,
+    "renderable_but_missing_both_index_keys": 1205
+  },
+  "weeks": [
+    {
+      "signal_date": "2024-01-05",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-01-12",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-01-19",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-01-26",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-02-02",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-02-08",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-02-23",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-03-01",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-03-08",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-03-15",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-03-22",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-03-29",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-04-03",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-04-12",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-04-19",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-04-26",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-04-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-05-10",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-05-17",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-05-24",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-05-31",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-06-07",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-06-14",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 288,
+        "known_removal": 12
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-06-21",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-06-28",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-07-05",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-07-12",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-07-19",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-07-26",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-08-02",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-08-09",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-08-16",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-08-23",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-08-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 294,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-09-06",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 295,
+      "query_charts_valid": 293,
+      "colproj_index_key_present": 293,
+      "cnn_index_key_present": 293,
+      "query_features_can_be_built": 293,
+      "query_future_label_available": 295,
+      "query_errors": {
+        "UnknownTradingDateError": 4,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-09-13",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 295,
+      "query_charts_valid": 293,
+      "colproj_index_key_present": 293,
+      "cnn_index_key_present": 293,
+      "query_features_can_be_built": 293,
+      "query_future_label_available": 295,
+      "query_errors": {
+        "UnknownTradingDateError": 4,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-09-20",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-09-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-09-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-10-11",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-10-18",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-10-25",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-11-01",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-11-08",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-11-15",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-11-22",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-11-29",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-12-06",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-12-13",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 284,
+        "known_removal": 16
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-12-20",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2024-12-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-01-03",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-01-10",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-01-17",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-01-24",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-01-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-02-07",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-02-14",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-02-21",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-02-28",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-03-07",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-03-14",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-03-21",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "UnknownTradingDateError": 2,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-03-28",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "UnknownTradingDateError": 1,
+        "DataValidationError": 1,
+        "InsufficientHistoryError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-04-03",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-04-11",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-04-18",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-04-25",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-04-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-05-09",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-05-16",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-05-23",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-05-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-06-06",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "DataValidationError": 1,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-06-13",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 299,
+      "colproj_index_key_present": 299,
+      "cnn_index_key_present": 299,
+      "query_features_can_be_built": 299,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "DataValidationError": 1
+      },
+      "entry_qualification": {
+        "eligible": 293,
+        "known_removal": 7
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-06-20",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-06-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-07-04",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-07-11",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-07-18",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-07-25",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-08-01",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-08-08",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2025-08-15",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-08-22",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-08-29",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-09-05",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-09-12",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-09-19",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-09-26",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-09-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-10-10",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-10-17",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-10-24",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-10-31",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-11-07",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-11-14",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-11-21",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-11-28",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-12-05",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-12-12",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 289,
+        "known_removal": 11
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-12-19",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-12-26",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2025-12-31",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-01-09",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-01-16",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-01-23",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-01-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-02-06",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-02-13",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-02-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-03-06",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-03-13",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-03-20",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-03-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-04-03",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-04-10",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-04-17",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-04-24",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-04-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-05-08",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-05-15",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-05-22",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-05-29",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-06-05",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-06-12",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 281,
+        "known_removal": 19
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-06-18",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-06-26",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-07-03",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-07-10",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-07-17",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-07-24",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-07-31",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-08-07",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-08-14",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-08-21",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 4
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2026-08-28",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2026-09-04",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2026-09-11",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "InsufficientHistoryError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 1
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 1
+    },
+    {
+      "signal_date": "2026-09-18",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 297,
+      "query_charts_valid": 294,
+      "colproj_index_key_present": 294,
+      "cnn_index_key_present": 294,
+      "query_features_can_be_built": 294,
+      "query_future_label_available": 297,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 3
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-09-24",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 298,
+      "query_charts_valid": 295,
+      "colproj_index_key_present": 295,
+      "cnn_index_key_present": 295,
+      "query_features_can_be_built": 295,
+      "query_future_label_available": 298,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-09-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 296,
+      "colproj_index_key_present": 296,
+      "cnn_index_key_present": 296,
+      "query_features_can_be_built": 296,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 3,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-10-09",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-10-16",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 299,
+      "query_charts_valid": 297,
+      "colproj_index_key_present": 297,
+      "cnn_index_key_present": 297,
+      "query_features_can_be_built": 297,
+      "query_future_label_available": 299,
+      "query_errors": {
+        "InsufficientHistoryError": 2,
+        "UnknownTradingDateError": 1
+      },
+      "entry_qualification": {
+        "eligible": 299,
+        "known_removal": 1
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-10-23",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-10-30",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 298,
+      "cnn_index_key_present": 298,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {},
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 0
+    },
+    {
+      "signal_date": "2026-11-06",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 0,
+      "cnn_index_key_present": 0,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 298
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 298
+    },
+    {
+      "signal_date": "2026-11-13",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 0,
+      "cnn_index_key_present": 0,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 298
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 298
+    },
+    {
+      "signal_date": "2026-11-20",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 0,
+      "cnn_index_key_present": 0,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 300,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "eligible": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 298
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 298
+    },
+    {
+      "signal_date": "2026-11-27",
+      "stock_weeks": 300,
+      "symbols": 300,
+      "raw_signal_bar_present": 300,
+      "query_charts_valid": 298,
+      "colproj_index_key_present": 0,
+      "cnn_index_key_present": 0,
+      "query_features_can_be_built": 298,
+      "query_future_label_available": 0,
+      "query_errors": {
+        "InsufficientHistoryError": 2
+      },
+      "entry_qualification": {
+        "pending_market_calendar": 300
+      },
+      "missing_index_key_reasons": {
+        "future20_builder_requirement": 298
+      },
+      "index_key_disagreements": 0,
+      "renderable_but_missing_both_index_keys": 298
+    }
+  ],
+  "detail_file": "data/processed/stage17/query_coverage.csv",
+  "detail_sha256": "1e0b9b8d898d94269dd86aac4f537794b49acb43af3442436f42333ded73be75",
+  "limitations": [
+    "All three charts rendered per available query; no model inference or full retrieval performed.",
+    "Exact key presence is not vector-content integrity verification.",
+    "Absent query index keys do not block on-the-fly query embedding.",
+    "Index builders currently require future-20 observations for historical candidate inclusion.",
+    "Query future actual-label availability does not filter query eligibility.",
+    "Candidate membership and source semantics remain unaccepted."
+  ]
+}

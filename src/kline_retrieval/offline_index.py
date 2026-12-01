@@ -12,7 +12,7 @@ from functools import cached_property
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
-from typing import Iterable, Sequence
+from typing import Callable, Iterable, Sequence
 
 from .analytics import calculate_forward_returns
 from .config import DEFAULT_CONFIG, ProjectConfig
@@ -315,6 +315,8 @@ class OfflineFeatureIndex:
         day_weight: float = 1.0,
         top_k: int = 20,
         embargo_trading_days: int = 0,
+        eligible_candidate_dates: set[date] | None = None,
+        eligible_candidate_keys: Callable[[Sequence[tuple[str, str]]], set[tuple[str, str]]] | None = None,
     ) -> tuple[list[SimilarityMatch], dict[str, int | float]]:
         started = perf_counter()
         if top_k <= 0:
@@ -327,11 +329,19 @@ class OfflineFeatureIndex:
         ranked_rows: list[tuple[float, tuple[str, str, bytes, bytes, bytes]]] = []
         candidate_count = 0
         with sqlite3.connect(self.path) as connection:
+            date_join = ""
+            if eligible_candidate_dates is not None:
+                connection.execute("PRAGMA temp_store=MEMORY")
+                connection.execute("CREATE TEMP TABLE eligible_dates (date TEXT PRIMARY KEY)")
+                connection.executemany("INSERT INTO eligible_dates VALUES (?)", (
+                    (item.isoformat(),) for item in sorted(eligible_candidate_dates)
+                ))
+                date_join = "JOIN eligible_dates e ON e.date = s.date"
             cursor = connection.execute(
-                """
-                SELECT symbol, date, monthly, weekly, daily
-                FROM samples
-                WHERE version_id = ? AND date < ?
+                f"""
+                SELECT s.symbol, s.date, s.monthly, s.weekly, s.daily
+                FROM samples s {date_join}
+                WHERE s.version_id = ? AND s.date < ?
                 """,
                 (self.version_id, query.date.isoformat()),
             )
@@ -339,9 +349,13 @@ class OfflineFeatureIndex:
                 rows = cursor.fetchmany(INDEX_SCAN_CHUNK_SIZE)
                 if not rows:
                     break
+                eligible_keys = (eligible_candidate_keys([(row[0], row[1]) for row in rows])
+                                 if eligible_candidate_keys is not None else None)
                 candidate_rows: list[tuple[str, str, bytes, bytes, bytes]] = []
                 for row in rows:
                     symbol, date_text = row[0], row[1]
+                    if eligible_keys is not None and (symbol, date_text) not in eligible_keys:
+                        continue
                     if symbol == query.symbol:
                         candidate_index = query_positions.get(date.fromisoformat(date_text))
                         if candidate_index is None:
@@ -369,40 +383,102 @@ class OfflineFeatureIndex:
         if not ranked_rows:
             return [], {"index_candidate_count": 0, "index_ms": round((perf_counter() - started) * 1000, 3)}
 
-        ranked = ranked_rows
-        matches: list[SimilarityMatch] = []
-        for rank, (distance, row) in enumerate(ranked, 1):
-            symbol, date_text, monthly, weekly, daily = row
-            sample = RetrievalSample(
-                symbol=symbol,
-                date=date.fromisoformat(date_text),
-                embeddings=SampleEmbeddings(
-                    monthly=_unpack_vector(monthly),
-                    weekly=_unpack_vector(weekly),
-                    daily=_unpack_vector(daily),
-                ),
-            )
-            total, month_distance, week_distance, day_distance = weighted_distance(
-                query.embeddings,
-                sample.embeddings,
-                month_weight=month_weight,
-                week_weight=week_weight,
-                day_weight=day_weight,
-            )
-            matches.append(
-                SimilarityMatch(
-                    rank=rank,
-                    sample=sample,
-                    distance=total,
-                    monthly_distance=month_distance,
-                    weekly_distance=week_distance,
-                    daily_distance=day_distance,
-                )
-            )
+        matches = _ranked_matches(query.embeddings, ranked_rows, month_weight, week_weight, day_weight)
         return matches, {
             "index_candidate_count": candidate_count,
             "index_ms": round((perf_counter() - started) * 1000, 3),
         }
+
+    def search_many(
+        self,
+        queries: Sequence[tuple[RetrievalSample, MarketData]],
+        *,
+        month_weight: float = 1.0,
+        week_weight: float = 1.0,
+        day_weight: float = 1.0,
+        top_k: int = 20,
+        embargo_trading_days: int = 0,
+        eligible_candidate_dates: set[date] | None = None,
+        eligible_candidate_keys: Callable[[Sequence[tuple[str, str]]], set[tuple[str, str]]] | None = None,
+    ) -> list[tuple[list[SimilarityMatch], dict[str, int | float]]]:
+        """Share one bounded scan for queries with the same information cutoff.
+
+        Keep per-query matrix-vector arithmetic identical to ``search``. Only
+        database reads, label eligibility and decoding of vectors are shared.
+        """
+        if not queries:
+            return []
+        if len({query.date for query, _ in queries}) != 1:
+            raise ValueError("批量检索必须使用相同信号日期")
+        if top_k <= 0:
+            raise ValueError("top_k 必须大于 0")
+        options = dict(month_weight=month_weight, week_weight=week_weight,
+                       day_weight=day_weight, top_k=top_k,
+                       embargo_trading_days=embargo_trading_days,
+                       eligible_candidate_dates=eligible_candidate_dates,
+                       eligible_candidate_keys=eligible_candidate_keys)
+        try:
+            import numpy as np
+        except ImportError:
+            return [self.search(query, market, **options) for query, market in queries]
+        started = perf_counter()
+        positions = []
+        for query, market in queries:
+            lookup = {day.isoformat(): i for i, day in enumerate(market.dates(query.symbol))}
+            if query.date.isoformat() not in lookup:
+                raise ValueError(f"查询日期不在行情数据中: {query.symbol} {query.date}")
+            positions.append(lookup)
+        ranked = [[] for _ in queries]
+        counts = [0 for _ in queries]
+        with sqlite3.connect(self.path) as connection:
+            date_join = ""
+            if eligible_candidate_dates is not None:
+                connection.execute("PRAGMA temp_store=MEMORY")
+                connection.execute("CREATE TEMP TABLE eligible_dates (date TEXT PRIMARY KEY)")
+                connection.executemany("INSERT INTO eligible_dates VALUES (?)", (
+                    (day.isoformat(),) for day in sorted(eligible_candidate_dates)
+                ))
+                date_join = "JOIN eligible_dates e ON e.date=s.date"
+            cursor = connection.execute(f"""
+                SELECT s.symbol,s.date,s.monthly,s.weekly,s.daily
+                FROM samples s {date_join} WHERE s.version_id=? AND s.date<?
+            """, (self.version_id, queries[0][0].date.isoformat()))
+            while True:
+                rows = cursor.fetchmany(INDEX_SCAN_CHUNK_SIZE)
+                if not rows:
+                    break
+                if eligible_candidate_keys is not None:
+                    allowed = eligible_candidate_keys([(row[0], row[1]) for row in rows])
+                    rows = [row for row in rows if (row[0], row[1]) in allowed]
+                if not rows:
+                    continue
+                matrices = _vector_matrices(rows)
+                chunk_symbols = {row[0] for row in rows}
+                for number, (query, _) in enumerate(queries):
+                    candidate_rows, candidate_matrices = rows, matrices
+                    if query.symbol in chunk_symbols:
+                        lookup = positions[number]
+                        current = lookup[query.date.isoformat()]
+                        selected = [i for i, row in enumerate(rows) if row[0] != query.symbol or
+                                    (row[1] in lookup and current - lookup[row[1]] > embargo_trading_days)]
+                        if not selected:
+                            continue
+                        # Only same-security embargoes can change this chunk.
+                        if len(selected) != len(rows):
+                            candidate_rows = [rows[i] for i in selected]
+                            selection = np.asarray(selected)
+                            candidate_matrices = tuple(values[selection] for values in matrices)
+                    distances = _matrix_distances(query.embeddings, candidate_matrices,
+                                                  month_weight, week_weight, day_weight)
+                    counts[number] += len(candidate_rows)
+                    ranked[number].extend(_top_k_rows(distances, candidate_rows, top_k))
+                    ranked[number].sort(key=lambda item: (item[0], item[1][0], item[1][1]))
+                    del ranked[number][top_k:]
+        elapsed = round((perf_counter() - started) * 1000, 3)
+        return [(_ranked_matches(query.embeddings, rows, month_weight, week_weight, day_weight), {
+            "index_candidate_count": count, "index_ms": elapsed,
+            "shared_scan_queries": len(queries),
+        }) for (query, _), rows, count in zip(queries, ranked, counts)]
 
 
 class CompositeOfflineFeatureIndex:
@@ -462,6 +538,8 @@ class CompositeOfflineFeatureIndex:
         day_weight: float = 1.0,
         top_k: int = 20,
         embargo_trading_days: int = 0,
+        eligible_candidate_dates: set[date] | None = None,
+        eligible_candidate_keys: Callable[[Sequence[tuple[str, str]]], set[tuple[str, str]]] | None = None,
     ) -> tuple[list[SimilarityMatch], dict[str, int | float]]:
         started = perf_counter()
         def search_shard(
@@ -475,6 +553,8 @@ class CompositeOfflineFeatureIndex:
                 day_weight=day_weight,
                 top_k=top_k,
                 embargo_trading_days=embargo_trading_days,
+                eligible_candidate_dates=eligible_candidate_dates,
+                eligible_candidate_keys=eligible_candidate_keys,
             )
 
         with ThreadPoolExecutor(max_workers=min(4, len(self.indexes))) as executor:
@@ -509,6 +589,52 @@ class CompositeOfflineFeatureIndex:
             "index_ms": round((perf_counter() - started) * 1000, 3),
         }
 
+    def search_many(self, queries, **options):
+        if not queries:
+            return []
+        started = perf_counter()
+        with ThreadPoolExecutor(max_workers=min(4, len(self.indexes))) as executor:
+            results = list(executor.map(lambda index: index.search_many(queries, **options), self.indexes))
+        output = []
+        for number in range(len(queries)):
+            matches = [match for shard in results for match in shard[number][0]]
+            matches.sort(key=lambda item: (item.distance, item.sample.symbol, item.sample.date))
+            matches = [SimilarityMatch(rank, item.sample, item.distance, item.monthly_distance,
+                                       item.weekly_distance, item.daily_distance)
+                       for rank, item in enumerate(matches[:options.get("top_k", 20)], 1)]
+            output.append((matches, {
+                "index_candidate_count": sum(int(shard[number][1]["index_candidate_count"]) for shard in results),
+                "index_shard_count": len(self.indexes), "shared_scan_queries": len(queries),
+                "index_ms": round((perf_counter() - started) * 1000, 3),
+            }))
+        return output
+
+
+def _ranked_matches(query, rows, month_weight, week_weight, day_weight):
+    matches = []
+    for rank, (_, row) in enumerate(rows, 1):
+        sample = RetrievalSample(row[0], date.fromisoformat(row[1]), SampleEmbeddings(
+            *(_unpack_vector(value) for value in row[2:])))
+        total, monthly, weekly, daily = weighted_distance(
+            query, sample.embeddings, month_weight=month_weight,
+            week_weight=week_weight, day_weight=day_weight)
+        matches.append(SimilarityMatch(rank, sample, total, monthly, weekly, daily))
+    return matches
+
+
+def _vector_matrices(rows):
+    import numpy as np
+    return tuple(np.vstack([np.frombuffer(row[column], dtype="<f4") for row in rows])
+                 for column in (2, 3, 4))
+
+
+def _matrix_distances(query, matrices, month_weight, week_weight, day_weight):
+    import numpy as np
+    monthly, weekly, daily = (1.0 - matrix @ np.asarray(vector, dtype=np.float32)
+                             for matrix, vector in zip(matrices, (query.monthly, query.weekly, query.daily)))
+    return ((month_weight * monthly + week_weight * weekly + day_weight * daily)
+            / (month_weight + week_weight + day_weight))
+
 
 def _distance_rows(
     query: SampleEmbeddings,
@@ -517,7 +643,7 @@ def _distance_rows(
     month_weight: float,
     week_weight: float,
     day_weight: float,
-) -> list[float]:
+) -> Sequence[float]:
     try:
         import numpy as np
     except ImportError:
@@ -536,20 +662,7 @@ def _distance_rows(
             for row in rows
         ]
 
-    monthly = np.vstack([np.frombuffer(row[2], dtype="<f4") for row in rows])
-    weekly = np.vstack([np.frombuffer(row[3], dtype="<f4") for row in rows])
-    daily = np.vstack([np.frombuffer(row[4], dtype="<f4") for row in rows])
-    query_monthly = np.asarray(query.monthly, dtype=np.float32)
-    query_weekly = np.asarray(query.weekly, dtype=np.float32)
-    query_daily = np.asarray(query.daily, dtype=np.float32)
-    monthly_distance = 1.0 - monthly @ query_monthly
-    weekly_distance = 1.0 - weekly @ query_weekly
-    daily_distance = 1.0 - daily @ query_daily
-    total_weight = month_weight + week_weight + day_weight
-    return (
-        (month_weight * monthly_distance + week_weight * weekly_distance + day_weight * daily_distance)
-        / total_weight
-    ).tolist()
+    return _matrix_distances(query, _vector_matrices(rows), month_weight, week_weight, day_weight)
 
 
 def _top_k_rows(

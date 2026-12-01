@@ -1,0 +1,54 @@
+{
+  "format": "stage17-continuous-replay-audit-v1",
+  "status": "preview_only",
+  "historical_pool_accepted": false,
+  "formal_backtest_performed": false,
+  "preview_returns_generated": true,
+  "threshold_selection_performed": false,
+  "provenance": {
+    "identity": {
+      "format": "stage17-preview-batch-v1",
+      "index_version": "composite-e5681456cbb0f6e4",
+      "parameters": {
+        "day_weight": 1,
+        "embargo_trading_days": 3,
+        "model": "colproj",
+        "month_weight": 1,
+        "prediction_label": "next_open_to_fifth_session_close",
+        "retrieval_engine": "stage17-weekly-exact-preview-v1",
+        "similarity_temperature": 0.25,
+        "top_k": 20,
+        "week_weight": 1
+      },
+      "research": {
+        "formal_backtest_allowed": false,
+        "historical_pool_accepted": false,
+        "membership_sha256": "5e6e3ae9e73c59f4ea6f595083b84b0fd13eaa4a824fbd80761dbbfda7f2d2d5",
+        "prediction_label": "next_open_to_fifth_session_close",
+        "raw_source_hash": "0b0c2ac5b11fefd5165485f8fbc23fdb40d6bf58898e0fc104bb8c6e82a018d6",
+        "retrieval_engine": "stage17-weekly-exact-preview-v1",
+        "source_hash": "e4c4052b07cb4b12709c022dd77b2862768dc4a1338a2d11fbafa113d2822ec5"
+      }
+    },
+    "journal": "data/processed/stage17/colproj-preview-batch.sqlite3",
+    "selected_payloads_sha256": "41ea505fa69dc778f07a89ad9cf82fb593b466c608ddf865af3434c03a2bb93f",
+    "start": "2026-09-18",
+    "end": "2026-11-20",
+    "valuation_end": "2026-11-27",
+    "inactive_raw_rows_excluded": 0,
+    "raw_bars_loaded": 13491
+  },
+  "recorded_stock_weeks": 3000,
+  "prediction_status_counts": {
+    "preview_ok": 2969,
+    "query_unavailable": 31
+  },
+  "week_count": 10,
+  "account_run_count": 14,
+  "account_week_checks": 140,
+  "daily_weekly_nav_parity_passed": true,
+  "daily_sessions_per_account": 45,
+  "maximum_account_error_yuan": 2.0954757928848267e-09,
+  "all_account_checks_passed": true,
+  "local_ledgers": "data/processed/stage17/continuous-preview-2026-09-18_2026-11-20"
+}
