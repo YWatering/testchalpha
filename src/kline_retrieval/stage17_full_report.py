@@ -52,6 +52,38 @@ def allocation_cases(runs):
     return [cases[key] for key in sorted(cases)]
 
 
+def weekly_threshold_selection_counts(runs, prediction_only_dates):
+    """Return one audited selection-count row per signal week and threshold."""
+    strategy_runs = [run for run in runs if run['name'] == 'colproj']
+    if not strategy_runs:
+        raise ValueError('weekly selection counts require ColProj strategy runs')
+    by_threshold = {}
+    for run in strategy_runs:
+        threshold = run['threshold']
+        observations = [(week['signal_date'], week['selected_count'])
+                        for week in run['result']['weekly']]
+        if threshold in by_threshold and by_threshold[threshold] != observations:
+            raise ValueError('selection counts differ across total-weight caps')
+        by_threshold[threshold] = observations
+    thresholds = sorted(by_threshold)
+    reference_dates = [day for day, _ in by_threshold[thresholds[0]]]
+    if any([day for day, _ in by_threshold[value]] != reference_dates for value in thresholds):
+        raise ValueError('threshold runs use different signal calendars')
+    counts = {value: dict(by_threshold[value]) for value in thresholds}
+    rows = [{'signal_date': day, 'label_complete': True,
+             'counts': [{'threshold': value, 'selected_count': counts[value][day]}
+                        for value in thresholds]}
+            for day in reference_dates]
+    known_dates = set(reference_dates)
+    for day in prediction_only_dates:
+        if day in known_dates:
+            raise ValueError('prediction-only date is already present in evaluated strategy weeks')
+        rows.append({'signal_date': day, 'label_complete': False,
+                     'counts': [{'threshold': value, 'selected_count': None}
+                                for value in thresholds]})
+    return sorted(rows, key=lambda row: row['signal_date'])
+
+
 def annual_returns(result):
     previous = result['parameters']['initial_capital']
     years = {}
@@ -179,6 +211,7 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                 writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
                 writer.writeheader()
                 writer.writerows(rows)
+    weekly_selection_counts = weekly_threshold_selection_counts(result['runs'], prediction_only_dates)
     manifest = {'format': 'stage17-full-preview-report-v1',
                 'status': ('full_verified_membership_preview_formal_execution_pending'
                            if historical_pool_accepted else 'full_candidate_preview_only'),
@@ -191,6 +224,7 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                 'membership_validation': (str(validation_path.relative_to(root))
                                           if historical_pool_accepted else None),
                 'small_selection_cases': allocation_cases(result['runs']),
+                'weekly_threshold_selection_counts': weekly_selection_counts,
                 'unresolved': ['ST-filter survivorship and missing member 600745',
                                'share adjustments and cash-dividend total returns',
                                'historical trading status and board-specific order rules',
@@ -278,6 +312,19 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                        f"{sum(week['selected_count'] == 0 for week in weeks)} | "
                        f"{sum(1 <= week['selected_count'] <= 5 for week in weeks)} | "
                        f"{metric['executed_trade_count']:,} | {metric['blocked_trade_count']:,} |")
+    selection_thresholds = [item['threshold'] for item in weekly_selection_counts[0]['counts']]
+    content.extend(['', '## 每周各阈值入选股票数量', '',
+                    '入选指预测有效、下一执行日资格允许，且预测5日收益率达到对应阈值。组合目标上限100%和90%只影响目标仓位，不改变入选数量，因此本表只列一套计数。最后一个仅有预测、下一执行日资格尚未确认的信号周以“—”表示，不填0。'])
+    for year in sorted({row['signal_date'][:4] for row in weekly_selection_counts}):
+        content.extend(['', f'### {year}年', '',
+                        '| 信号日 | ' + ' | '.join(f'≥{value:.1%}' for value in selection_thresholds) + ' |',
+                        '| --- | ' + ' | '.join('---' for _ in selection_thresholds) + ' |'])
+        for row in weekly_selection_counts:
+            if not row['signal_date'].startswith(year):
+                continue
+            values = [('—' if item['selected_count'] is None else str(item['selected_count']))
+                      for item in row['counts']]
+            content.append(f"| {row['signal_date']} | " + ' | '.join(values) + ' |')
     content.extend(['', '## 少量入选的真实案例', '',
                     '每个组合上限、每种0至5只达标情形最多列一例。目标金额按开盘调仓前净资产计算，不包含费用；本周买入额是增量成交，不等于全部目标持仓市值。期末现金已受费用及买卖影响。没有出现的情形不伪造为真实案例，边界另由合成测试覆盖。', '',
                     '| 总上限 | 信号日 | 阈值 | 达标数 | 调仓前权益元 | 目标投入元 | 目标现金元 | 买入成交元 | 成交后股票占比 | 期末现金元 | 受阻笔数 |',

@@ -19,7 +19,8 @@ from kline_retrieval.stage17_replay import (
 )
 from kline_retrieval.stage17_batch import BatchJournal
 from kline_retrieval.stage17_full_report import (
-    annual_returns, prediction_diagnostics, simulate_etf_control, verify_complete_journal, write_complete_report,
+    annual_returns, prediction_diagnostics, simulate_etf_control, verify_complete_journal,
+    weekly_threshold_selection_counts, write_complete_report,
 )
 
 FIRST, SECOND = date(2024, 1, 5), date(2024, 1, 12)
@@ -299,13 +300,31 @@ class Stage17ReplayTests(unittest.TestCase):
             self.assertFalse(manifest['historical_pool_accepted'])
             self.assertTrue(manifest['full_candidate_prediction_completed'])
             self.assertEqual(manifest['prediction_only_dates'], [str(END)])
+            weekly_counts = manifest['weekly_threshold_selection_counts']
+            self.assertEqual([row['signal_date'] for row in weekly_counts],
+                             [str(FIRST), str(SECOND), str(END)])
+            self.assertEqual([item['selected_count'] for item in weekly_counts[0]['counts']], [1, 0])
+            self.assertEqual([item['selected_count'] for item in weekly_counts[-1]['counts']], [None, None])
             self.assertEqual({case['selected_count'] for case in manifest['small_selection_cases']}, {0, 1})
             single = next(case for case in manifest['small_selection_cases']
                           if case['selected_count'] == 1 and case['total_weight'] == 1)
             self.assertEqual(single['target_amount'], 100_000)
             self.assertEqual(single['target_cash'], 900_000)
             self.assertIn('入选信号按股票—周计数', path.read_text())
+            self.assertIn('## 每周各阈值入选股票数量', path.read_text())
+            self.assertIn(f'| {END} | — | — |', path.read_text())
             self.assertIn(f'仅作预测、未计入已实现收益评价的信号日：{END}', path.read_text())
+
+    def test_weekly_selection_counts_reject_cap_dependent_signal_counts(self):
+        rows, members, bars = fixture()
+        result = self.replay(rows, members, bars)
+        counts = weekly_threshold_selection_counts(result['runs'], [str(END)])
+        self.assertEqual(len(counts), 3)
+        wrong = copy.deepcopy(result['runs'])
+        changed = next(run for run in wrong if run['name'] == 'colproj' and run['total_weight'] == .9)
+        changed['result']['weekly'][0]['selected_count'] += 1
+        with self.assertRaisesRegex(ValueError, 'differ across'):
+            weekly_threshold_selection_counts(wrong, [str(END)])
 
     def test_prediction_evaluation_never_zero_fills_or_changes_saved_selection(self):
         rows, _, bars = fixture()

@@ -237,6 +237,24 @@ def build(manifest, output, *, node, sharp):
                 f"{row['metrics']['executed_trade_count']:,}", f"{row['metrics']['blocked_trade_count']:,}"]
                for row in summaries], [2.6, 3.8, 2.6, 3.8, 3.8])
     paragraph(doc, '超额百分点为两组累计净收益之差，不是相对净值比；年化按每年52个周度观察折算。实际单股占比取各日收盘市值除净资产的最大值，不是调仓目标。')
+    weekly_counts = manifest['weekly_threshold_selection_counts']
+    thresholds = [item['threshold'] for item in weekly_counts[0]['counts']]
+    paragraph(doc, '每周各阈值入选股票数量', heading=True)
+    paragraph(doc, '入选指预测有效、下一执行日资格允许，且预测5日收益率达到对应阈值。100%和90%组合目标上限只影响目标仓位，不改变入选数量，因此只列一套计数。最后一个仅有预测、下一执行日资格尚未确认的信号周以“—”表示，不填0。')
+    for year in sorted({row['signal_date'][:4] for row in weekly_counts}):
+        yearly_rows = [
+            [row['signal_date'],
+             *['—' if item['selected_count'] is None else item['selected_count']
+               for item in row['counts']]]
+            for row in weekly_counts if row['signal_date'].startswith(year)
+        ]
+        for start in range(0, len(yearly_rows), 20):
+            doc.add_page_break()
+            suffix = '' if start == 0 else '（续）'
+            paragraph(doc, f'{year}年{suffix}', heading=True)
+            table(doc, ['信号日', *[f'≥{value:.1%}' for value in thresholds]],
+                  yearly_rows[start:start + 20],
+                  [3.0, *([13.5 / len(thresholds)] * len(thresholds))])
     paragraph(doc, '自然年收益分解', heading=True)
     paragraph(doc, '按日度净值分自然年，跨年衔接上年末收盘净值。2024年从首次信号日开始，2026年截至11月27日，首末年不是全年收益。这是完整区间描述，不新增切分验证。')
     years = sorted({item['year'] for run in runs for item in run['annual_returns']})
