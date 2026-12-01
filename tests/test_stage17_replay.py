@@ -311,8 +311,9 @@ class Stage17ReplayTests(unittest.TestCase):
             self.assertEqual(single['target_amount'], 100_000)
             self.assertEqual(single['target_cash'], 900_000)
             self.assertIn('入选信号按股票—周计数', path.read_text())
-            self.assertIn('## 每周各阈值入选股票数量', path.read_text())
-            self.assertIn(f'| {END} | — | — |', path.read_text())
+            self.assertIn('## 逐周入选数量说明', path.read_text())
+            self.assertIn('阶段十七逐周阈值入选数量明细报告', path.read_text())
+            self.assertNotIn(f'| {END} | — | — |', path.read_text())
             self.assertIn(f'仅作预测、未计入已实现收益评价的信号日：{END}', path.read_text())
 
     def test_weekly_selection_counts_reject_cap_dependent_signal_counts(self):

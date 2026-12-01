@@ -312,19 +312,9 @@ def write_complete_report(root, result, provenance, coverage, *, prediction_only
                        f"{sum(week['selected_count'] == 0 for week in weeks)} | "
                        f"{sum(1 <= week['selected_count'] <= 5 for week in weeks)} | "
                        f"{metric['executed_trade_count']:,} | {metric['blocked_trade_count']:,} |")
-    selection_thresholds = [item['threshold'] for item in weekly_selection_counts[0]['counts']]
-    content.extend(['', '## 每周各阈值入选股票数量', '',
-                    '入选指预测有效、下一执行日资格允许，且预测5日收益率达到对应阈值。组合目标上限100%和90%只影响目标仓位，不改变入选数量，因此本表只列一套计数。最后一个仅有预测、下一执行日资格尚未确认的信号周以“—”表示，不填0。'])
-    for year in sorted({row['signal_date'][:4] for row in weekly_selection_counts}):
-        content.extend(['', f'### {year}年', '',
-                        '| 信号日 | ' + ' | '.join(f'≥{value:.1%}' for value in selection_thresholds) + ' |',
-                        '| --- | ' + ' | '.join('---' for _ in selection_thresholds) + ' |'])
-        for row in weekly_selection_counts:
-            if not row['signal_date'].startswith(year):
-                continue
-            values = [('—' if item['selected_count'] is None else str(item['selected_count']))
-                      for item in row['counts']]
-            content.append(f"| {row['signal_date']} | " + ' | '.join(values) + ' |')
+    content.extend(['', '## 逐周入选数量说明', '',
+                    '入选数量是预测有效、下一执行日资格允许且预测5日收益率达到阈值的股票数。它是信号形成口径，不等于实际成交数、期末持仓数或最终盈利股票数。组合目标上限100%和90%只影响目标仓位，不改变入选数量。',
+                    '150个信号日、六档阈值的完整逐周数量表已移至独立Word附件《阶段十七逐周阈值入选数量明细报告》。附件同时列出汇总统计、年度均值、极值、零信号周和少量入选周说明。2026-11-27的下一执行日资格尚未确认，附件以“—”表示，不填0。'])
     content.extend(['', '## 少量入选的真实案例', '',
                     '每个组合上限、每种0至5只达标情形最多列一例。目标金额按开盘调仓前净资产计算，不包含费用；本周买入额是增量成交，不等于全部目标持仓市值。期末现金已受费用及买卖影响。没有出现的情形不伪造为真实案例，边界另由合成测试覆盖。', '',
                     '| 总上限 | 信号日 | 阈值 | 达标数 | 调仓前权益元 | 目标投入元 | 目标现金元 | 买入成交元 | 成交后股票占比 | 期末现金元 | 受阻笔数 |',

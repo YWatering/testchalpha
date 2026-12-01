@@ -191,6 +191,9 @@ def build(manifest, output, *, node, sharp):
     paragraph(doc, f"月周日权重分别为{params['month_weight']:g}、{params['week_weight']:g}、{params['day_weight']:g}，"
               f"取最近{params['top_k']}个合格历史样本，形态距离经温度{params['similarity_temperature']:g}的指数函数转换并归一化为相似权重。"
               '预测为历史交易5日收益的相似度加权均值。本轮不额外以稳定性指标筛选股票；稳定性和近似均值区间不等于已校准的未来收益置信保证。')
+    paragraph(doc, '研究执行链', heading=True)
+    paragraph(doc, '第一步，在每个周度信号日从当时已经生效的沪深300历史成员中确定300只候选；第二步，用截至信号日可见的重建OHLC绘制月、周、日三尺度图像；第三步，通过网站共享ColProj服务检索历史相似样本，并只保留其未来5日标签在查询日已经完整可见的样本；第四步，将相似样本的交易5日收益按形态距离转换的权重加权，得到每只股票的预测收益；第五步，按预设阈值形成入选集合，再进入仓位分配、成交限制、费用和连续账户模拟。实际未来收益只在事后评价阶段读取，不参与前四步。')
+    paragraph(doc, '预测、入选、目标仓位、实际成交、期末持仓和最终收益是六个不同层次。预测值达到阈值只说明形成了候选信号；资金上限决定目标金额；整手、行情缺失和交易限制决定能否成交；旧持仓和价格变化决定期末持仓；最终收益还取决于买卖价格、费用和后续市场表现。报告中的表格按这一顺序解释，不能把“入选”直接等同于“买入成功”或“盈利”。')
     paragraph(doc, '二 股票池与覆盖', heading=True)
     paragraph(doc, '每周使用按时点生效的300只历史成员，不把当前名单直接倒填历史。官方调整公告链已与2024年1月独立归档起点、7个中间或末端快照及2026年11月官方锚交叉核验，150周正式名单与预测使用名单完全一致。起点归档上游为WGLH二级来源，需要披露；最新行情剔除ST且600745缺行情，价格覆盖仍存在生存者偏差风险。')
     paragraph(doc, '覆盖审计中1,205个可绘图查询没有旧索引键，网页可现场生成查询特征，因此不直接判为不可预测。但既有索引构建要求未来20日数据可得，而本轮交易标签仅需5日；历史相似候选范围仍受该旧门槛限制，本轮未重建索引消除此限制。')
@@ -237,24 +240,9 @@ def build(manifest, output, *, node, sharp):
                 f"{row['metrics']['executed_trade_count']:,}", f"{row['metrics']['blocked_trade_count']:,}"]
                for row in summaries], [2.6, 3.8, 2.6, 3.8, 3.8])
     paragraph(doc, '超额百分点为两组累计净收益之差，不是相对净值比；年化按每年52个周度观察折算。实际单股占比取各日收盘市值除净资产的最大值，不是调仓目标。')
-    weekly_counts = manifest['weekly_threshold_selection_counts']
-    thresholds = [item['threshold'] for item in weekly_counts[0]['counts']]
-    paragraph(doc, '每周各阈值入选股票数量', heading=True)
-    paragraph(doc, '入选指预测有效、下一执行日资格允许，且预测5日收益率达到对应阈值。100%和90%组合目标上限只影响目标仓位，不改变入选数量，因此只列一套计数。最后一个仅有预测、下一执行日资格尚未确认的信号周以“—”表示，不填0。')
-    for year in sorted({row['signal_date'][:4] for row in weekly_counts}):
-        yearly_rows = [
-            [row['signal_date'],
-             *['—' if item['selected_count'] is None else item['selected_count']
-               for item in row['counts']]]
-            for row in weekly_counts if row['signal_date'].startswith(year)
-        ]
-        for start in range(0, len(yearly_rows), 20):
-            doc.add_page_break()
-            suffix = '' if start == 0 else '（续）'
-            paragraph(doc, f'{year}年{suffix}', heading=True)
-            table(doc, ['信号日', *[f'≥{value:.1%}' for value in thresholds]],
-                  yearly_rows[start:start + 20],
-                  [3.0, *([13.5 / len(thresholds)] * len(thresholds))])
+    paragraph(doc, '逐周入选数量附件', heading=True)
+    paragraph(doc, '逐周入选数量已移至独立Word附件《阶段十七逐周阈值入选数量明细报告》。附件覆盖150个信号日和0%、0.5%、1%、1.5%、2%、5%六档阈值，并给出总量、均值、中位数、最小值、最大值、零信号周、少量入选周和年度均值。综合报告只保留累计口径，避免150行明细打断收益、风险和基准比较。')
+    paragraph(doc, '入选数量使用预测有效且下一执行日资格允许的股票，并采用“预测5日收益率大于等于阈值”的比较符号。100%和90%组合目标上限不会改变是否入选，只改变入选后的目标权重，因此附件只列一套逐周计数。2026-11-27只有预测、下一执行日资格尚未确认，以“—”表示而不是0。')
     paragraph(doc, '自然年收益分解', heading=True)
     paragraph(doc, '按日度净值分自然年，跨年衔接上年末收盘净值。2024年从首次信号日开始，2026年截至11月27日，首末年不是全年收益。这是完整区间描述，不新增切分验证。')
     years = sorted({item['year'] for run in runs for item in run['annual_returns']})
@@ -274,6 +262,7 @@ def build(manifest, output, *, node, sharp):
                 *[f"{row[key]:.2%}" if row[key] is not None else '无样本'
                   for key in ('predicted_mean', 'realized_gross_mean', 'realized_positive_fraction')]]
                for row in diagnostics['thresholds']], [2.2, 3.7, 3.4, 3.5, 3.8])
+        paragraph(doc, '预测均值随阈值提高而上升是筛选规则的机械结果，不代表真实收益也必然同步提高。实际毛收益均值、正收益比例、扣费后组合收益和回撤必须分别观察。所有股票—周并非相互独立，同一周共同市场冲击和相邻周持有区间会形成相关性，因此该表属于描述性诊断，不能单独用来证明阈值有效。')
     paragraph(doc, '五 集中度与独立宽基对照', heading=True)
     controls = {run['threshold']: run for run in manifest.get('uncapped_runs', []) if run['name'] == 'colproj'}
     if controls:
@@ -287,6 +276,10 @@ def build(manifest, output, *, node, sharp):
     paragraph(doc, f"510300 ETF从首次执行日开盘买入并持有，单一宽基ETF豁免10%单股上限，印花税假设为零，其余资金、佣金、滑点和整手口径相同。"
               f"区间净收益{etf['cumulative_return']:.2%}，日度收盘最大回撤{etf['daily_max_drawdown']:.2%}，交易成本{etf['total_transaction_cost']:,.2f}元。"
               'ETF和股票账户均是原始价格收益，未包含现金分红总回报。')
+    paragraph(doc, '结果解读要点', heading=True)
+    paragraph(doc, '本区间内，5%阈值组合的累计净收益在六档阈值中较高，但它平均每周仅入选约5只股票，存在5个零信号周，并在大量周保留较高现金。该结果同时受到少数股票表现、现金时点、交易成本和样本区间影响，不能据此认定5%是最优或未来可复现阈值。')
+    paragraph(doc, '0%至2%阈值形成更宽的持仓集合，分散度较高但换手和交易成本也更高。阈值提高会机械地减少入选数量，却不保证回撤下降或收益提高；例如2%组合在本区间的累计收益和回撤均弱于部分更低或更高阈值。阈值应结合收益、回撤、现金利用、持仓集中度、交易成本和统计稳定性共同评价。')
+    paragraph(doc, '同池等权用于回答“如果不使用预测筛选，按相同候选池和账户规则会怎样”；510300用于提供独立宽基参照。两者目的不同。当前所有ColProj组合都没有在本区间超过510300累计净收益，而且ETF与股票账户均未包含现金分红总回报，因此这里只能报告相对表现，不能直接推出策略不具研究价值或已经具备投资价值。')
     paragraph(doc, '六 净值与现金曲线', heading=True)
     chart_dir = ROOT / 'research/stage17/charts'
     chart_dir.mkdir(exist_ok=True)
